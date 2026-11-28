@@ -21,11 +21,11 @@ Prices at the 25 Nov 2026 close · data for 28 Nov 2026. Page with charts: https
 | Savings, national average | 0.39% | 16 Nov 2026 | $39 | −3.4% |
 | High-yield savings, best rate | 4.40% | 28 Nov 2026 | $440 | +0.7% |
 | 12-month CD, best rate | 4.65% (national average 1.81%) | 28 Nov 2026 | $465 | +0.9% |
-| Money market fund | 3.61% | 25 Nov 2026 | $361 | −0.1% |
+| Money market fund | 3.62% | 27 Nov 2026 | $362 | −0.1% |
 | 4-week T-bill | 4.19% | 27 Nov 2026 | $419 | +0.5% |
 | Municipal bond fund | 3.81% | 25 Nov 2026 | $381 | +0.1% |
 
-Digital credit is dividends only, before tax, price change left out; yield = yearly dividend on $100 / today's price. Past year: 28 Nov 2025 to 25 Nov 2026. Inflation 3.7% (US CPI, Sep 2026). Rates: FDIC 16 Nov (https://www.fdic.gov/national-rates-and-rate-caps), Bankrate 28 Nov (https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/), Fidelity 25 Nov (https://www.fidelity.com/investing/cash-management), Treasury 27 Nov (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202611), iShares 25 Nov (https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf-mub).
+Digital credit is dividends only, before tax, price change left out; yield = yearly dividend on $100 / today's price. Past year: 28 Nov 2025 to 25 Nov 2026. Inflation 3.7% (US CPI, Sep 2026). Rates: FDIC 16 Nov (https://www.fdic.gov/national-rates-and-rate-caps), Bankrate 28 Nov (https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/), Fidelity 27 Nov (https://www.fidelity.com/investing/cash-management), Treasury 27 Nov (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202611), iShares 25 Nov (https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf-mub).
 
 ## Liquid and steady
 
