@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-28",
-  "built_at": "2026-11-28T20:38:26Z",
+  "date": "2026-11-29",
+  "built_at": "2026-11-29T20:59:20Z",
   "sources": {
     "nasdaq": "ok",
     "strategy": "ok",
@@ -20,6 +20,6 @@
     "coverage.issuers[1].dividend_reserve_months"
   ],
   "held": [],
-  "snapshot_sha256": "9ded80067e9b764e5320deb2d9ed3e38533bd7c2e04f79a57b2e7ef18afe13e3",
-  "stamp": "skipped (day file already existed)"
+  "snapshot_sha256": "b8fcc19ef1a4c170a355478ad2997b8fee66b43d28f619ba4ce6d4f5b0fd8914",
+  "stamp": "stamped; 6 earlier stamp(s) confirmed in bitcoin"
 }

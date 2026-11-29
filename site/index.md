@@ -4,7 +4,7 @@ Cash you can leave for three months or more can earn a dividend every business d
 
 [See what you could earn](https://datproof.com/#calc) · [Connect your agent](https://datproof.com/#agent)
 
-Prices at the 25 Nov 2026 close · data for 28 Nov 2026. Page with charts: https://datproof.com/
+Prices at the 25 Nov 2026 close · data for 29 Nov 2026. Page with charts: https://datproof.com/
 
 ## Income every business day
 
@@ -19,13 +19,13 @@ Prices at the 25 Nov 2026 close · data for 28 Nov 2026. Page with charts: https
 | SATS (Strive) | 16.9% | 25 Nov 2026 | $1,695 | +13.2% |
 | Checking, national average | 0.07% | 16 Nov 2026 | $7 | −3.7% |
 | Savings, national average | 0.39% | 16 Nov 2026 | $39 | −3.4% |
-| High-yield savings, best rate | 4.40% | 28 Nov 2026 | $440 | +0.7% |
-| 12-month CD, best rate | 4.65% (national average 1.81%) | 28 Nov 2026 | $465 | +0.9% |
+| High-yield savings, best rate | 4.40% | 29 Nov 2026 | $440 | +0.7% |
+| 12-month CD, best rate | 4.65% (national average 1.81%) | 29 Nov 2026 | $465 | +0.9% |
 | Money market fund | 3.62% | 27 Nov 2026 | $362 | −0.1% |
 | 4-week T-bill | 4.19% | 27 Nov 2026 | $419 | +0.5% |
 | Municipal bond fund | 3.81% | 25 Nov 2026 | $381 | +0.1% |
 
-Digital credit is dividends only, before tax, price change left out; yield = yearly dividend on $100 / today's price. Past year: 28 Nov 2025 to 25 Nov 2026. Inflation 3.7% (US CPI, Sep 2026). Rates: FDIC 16 Nov (https://www.fdic.gov/national-rates-and-rate-caps), Bankrate 28 Nov (https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/), Fidelity 27 Nov (https://www.fidelity.com/investing/cash-management), Treasury 27 Nov (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202611), iShares 25 Nov (https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf-mub).
+Digital credit is dividends only, before tax, price change left out; yield = yearly dividend on $100 / today's price. Past year: 28 Nov 2025 to 25 Nov 2026. Inflation 3.7% (US CPI, Sep 2026). Rates: FDIC 16 Nov (https://www.fdic.gov/national-rates-and-rate-caps), Bankrate 29 Nov (https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/), Fidelity 27 Nov (https://www.fidelity.com/investing/cash-management), Treasury 27 Nov (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202611), iShares 25 Nov (https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf-mub).
 
 ## Liquid and steady
 
@@ -60,7 +60,7 @@ Each day of the past year: buy, hold, collect the dividends, sell. Dividends plu
 | SATA | 6 months | 90% | 6% | +8.6% | −8.2% |
 | SATS | | no record yet; 3-month results begin around 7 Apr 2027 | | | |
 
-Closes from 28 Nov 2025 to 28 Nov 2026.
+Closes from 28 Nov 2025 to 29 Nov 2026.
 
 ## More return, Sharpe a little higher or lower
 
@@ -72,8 +72,8 @@ Assets behind each $1 owed, counting everything ahead in line.
 
 | Name | Assets behind each $1 owed | What and when |
 |---|---|---|
-| STRC | $3.58 | Strategy · $55.8B of bitcoin and cash |
-| SATA | $2.18 | Strive · $3.1B of bitcoin and cash |
+| STRC | $3.60 | Strategy · $56.0B of bitcoin and cash |
+| SATA | $2.19 | Strive · $3.1B of bitcoin and cash |
 | Ares Capital | $1.88 | business development company · 30 Sep 2026 (https://www.sec.gov/Archives/edgar/data/1287750/000162828026067383/arcc-20260930.htm) |
 | Blue Owl Capital | $1.84 | business development company · 30 Sep 2026 (https://www.sec.gov/Archives/edgar/data/1655888/000165588826000069/obdc-20260930.htm) |
 | SATS | $1.45 | Strive · $3.1B of bitcoin and cash |
@@ -83,11 +83,11 @@ Assets behind each $1 owed, counting everything ahead in line.
 
 | Issue | Bitcoin can fall, from today | From its record | Cash set aside |
 |---|---|---|---|
-| STRC | 79%, to $12,642 | 90% | 2.7 years (USD Reserve $3.73B, 22 Nov 2026) |
+| STRC | 79%, to $12,643 | 90% | 2.7 years (USD Reserve $3.73B, 22 Nov 2026) |
 | SATA | 64%, to $21,671 | 83% | 1.5 years (Strive's stated 18 months, 20 Nov 2026) |
-| SATS | 36%, to $38,124 | 70% | 1.5 years (Strive's stated 18 months, 20 Nov 2026) |
+| SATS | 37%, to $38,124 | 70% | 1.5 years (Strive's stated 18 months, 20 Nov 2026) |
 
-Municipal bonds have no such figure: they are backed by taxing power or project revenue, not by a pool of assets. Fall to where assets equal what is owed, at stated amounts. Bitcoin $59,907 (28 Nov 2026), record $126,080. Holdings from issuer dashboards, Strategy debt from its 10-Q (30 Sep 2026), other rows from filings as dated.
+Municipal bonds have no such figure: they are backed by taxing power or project revenue, not by a pool of assets. Fall to where assets equal what is owed, at stated amounts. Bitcoin $60,168 (29 Nov 2026), record $126,080. Holdings from issuer dashboards, Strategy debt from its 10-Q (30 Sep 2026), other rows from filings as dated.
 
 ## What can go wrong
 
@@ -112,7 +112,7 @@ Worked example: $10,000 that can sit for 3 months, now in high-yield savings. Th
 | Past 3-month holds | 69% (came out ahead · typical +3.1% · worst −22.5%) | 90% (came out ahead · typical +4.7% · worst −11.8%) | No record yet; results begin around 7 Apr 2027. |
 | Whole shares | 101 (at $98.04, $1.96 under $100) | 110 (at $90.62, $9.38 under $100) | 112 (at $88.50, $11.50 under $100) |
 
-Dividends at today's yield, before tax, price change left out. Past holds are dividends plus price change. High-yield savings, top widely available: 4.40%, 28 Nov 2026. What can go wrong is above. Where to buy: see below.
+Dividends at today's yield, before tax, price change left out. Past holds are dividends plus price change. High-yield savings, top widely available: 4.40%, 29 Nov 2026. What can go wrong is above. Where to buy: see below.
 
 ## Where to buy
 
@@ -128,7 +128,7 @@ All three trade on Nasdaq under their tickers, so a US stock broker can place th
 | SoFi | https://www.sofi.com/invest/stock/STRC/ | https://www.sofi.com/invest/stock/SATA/ | https://www.sofi.com/invest/stock/SATS/ |
 | Webull | https://www.webull.com/quote/nasdaq-strc | https://www.webull.com/quote/nasdaq-sata | https://www.webull.com/quote/nasdaq-sats |
 
-A sale of a US-listed stock settles the next business day (T+1) (FINRA). Links checked 28 Nov 2026. Alphabetical; DATproof has no tie to any broker. Settlement source: https://www.finra.org/investors/insights/understanding-settlement-cycles
+A sale of a US-listed stock settles the next business day (T+1) (FINRA). Links checked 29 Nov 2026. Alphabetical; DATproof has no tie to any broker. Settlement source: https://www.finra.org/investors/insights/understanding-settlement-cycles
 
 ## Questions
 
@@ -142,7 +142,7 @@ Of 3-month holds started each day over the past year, dividends plus price chang
 
 ### What happens if bitcoin crashes?
 
-Bitcoin could fall 79% (STRC), 64% (SATA) and 36% (SATS) from today's price before assets equal what is owed; from its record, 90%, 83% and 70%. Cash set aside covers 2.7 years of dividends and interest at Strategy and 1.5 years of dividends and interest at Strive.
+Bitcoin could fall 79% (STRC), 64% (SATA) and 37% (SATS) from today's price before assets equal what is owed; from its record, 90%, 83% and 70%. Cash set aside covers 2.7 years of dividends and interest at Strategy and 1.5 years of dividends and interest at Strive.
 
 ### How are the dividends taxed?
 
@@ -168,7 +168,7 @@ Example. You ask: "I have $8,000 sitting idle for about three months. What are m
 
 > Here is where you can buy them: Coinbase, Interactive Brokers, Kraken (US), Public, Robinhood, SoFi and Webull.
 
-Example from today's data, 28 Nov 2026.
+Example from today's data, 29 Nov 2026.
 
 - JSON feed: https://datproof.com/v1/instruments.json
 - For AI readers: https://datproof.com/llms.txt
