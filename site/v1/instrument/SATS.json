@@ -1,40 +1,40 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-12-01",
   "ticker": "SATS",
   "name": "Strive Series S preferred",
   "issuer": "Strive",
   "kind": "preferred",
   "par_usd": 100,
   "close_usd": {
-    "value": 88.5,
+    "value": 86.92,
     "unit": "usd",
-    "as_of": "2026-11-25",
-    "source": "https://api.nasdaq.com/api/quote/SATS/historical?assetclass=stocks&fromdate=2025-11-28&todate=2026-11-29&limit=400",
-    "fetched_at": "2026-11-29T20:59:02Z",
+    "as_of": "2026-11-30",
+    "source": "https://api.nasdaq.com/api/quote/SATS/historical?assetclass=stocks&fromdate=2025-11-30&todate=2026-12-01&limit=400",
+    "fetched_at": "2026-12-01T03:15:48Z",
     "stale": false,
     "reason": null
   },
   "avg_volume_30d": {
-    "value": 335359.7,
+    "value": 311305.5,
     "unit": "shares",
-    "as_of": "2026-11-25",
-    "source": "https://api.nasdaq.com/api/quote/SATS/historical?assetclass=stocks&fromdate=2025-11-28&todate=2026-11-29&limit=400",
-    "fetched_at": "2026-11-29T20:59:02Z",
+    "as_of": "2026-11-30",
+    "source": "https://api.nasdaq.com/api/quote/SATS/historical?assetclass=stocks&fromdate=2025-11-30&todate=2026-12-01&limit=400",
+    "fetched_at": "2026-12-01T03:15:48Z",
     "stale": false,
     "reason": null
   },
-  "volume_rows": 29,
+  "volume_rows": 30,
   "stated_rate_pct": {
     "value": 15.0,
     "unit": "pct",
-    "as_of": "2026-11-29",
+    "as_of": "2026-12-01",
     "source": "https://www.sec.gov/Archives/edgar/data/1920406/000095010326015849/dp255260_8k.htm",
-    "fetched_at": "2026-11-29T20:59:02Z",
+    "fetched_at": "2026-12-01T03:15:49Z",
     "stale": false,
     "reason": null
   },
   "yield_pct": {
-    "value": 16.949,
+    "value": 17.257,
     "unit": "pct",
     "formula": "stated_rate_pct*par_usd/close_usd",
     "inputs": [
@@ -54,11 +54,11 @@
     "stale": false,
     "reason": null
   },
-  "trading_days": 29,
+  "trading_days": 31,
   "closes": {
-    "source": "https://api.nasdaq.com/api/quote/SATS/historical?assetclass=stocks&fromdate=2025-11-28&todate=2026-11-29&limit=400",
-    "fetched_at": "2026-11-29T20:59:02Z",
-    "from": "2025-11-28",
+    "source": "https://api.nasdaq.com/api/quote/SATS/historical?assetclass=stocks&fromdate=2025-11-30&todate=2026-12-01&limit=400",
+    "fetched_at": "2026-12-01T03:15:48Z",
+    "from": "2025-11-30",
     "rows": [
       [
         "2026-10-16",
@@ -175,16 +175,24 @@
       [
         "2026-11-25",
         88.5
+      ],
+      [
+        "2026-11-27",
+        90.51
+      ],
+      [
+        "2026-11-30",
+        86.92
       ]
     ]
   },
   "schedule": "every business day",
-  "next_pay_date": "2026-11-30",
+  "next_pay_date": "2026-12-02",
   "payments": {
-    "paid": 13,
-    "in_a_row": 13,
+    "paid": 15,
+    "in_a_row": 15,
     "gaps": [],
-    "last_paid": "2026-11-27",
+    "last_paid": "2026-12-01",
     "since": "2026-11-09",
     "schedules": [
       "daily"
@@ -417,14 +425,14 @@
   ],
   "dividends_source": "https://api.nasdaq.com/api/quote/SATS/dividends?assetclass=stocks",
   "avg_value_30d_usd": {
-    "value": 29679333,
+    "value": 27058674,
     "unit": "usd",
     "formula": "avg_volume_30d * close_usd",
     "inputs": [
       "avg_volume_30d",
       "close_usd"
     ],
-    "as_of": "2026-11-25",
+    "as_of": "2026-11-30",
     "stale": false,
     "reason": null
   },
@@ -442,103 +450,103 @@
   "hold_odds": {
     "7": {
       "days": 7,
-      "reason": "not enough history: 24 past holds of 7 days fit in 29 trading days of closes; 60 are needed",
-      "first_results_around": "2027-01-14"
+      "reason": "not enough history: 27 past holds of 7 days fit in 31 trading days of closes; 60 are needed",
+      "first_results_around": "2027-01-15"
     },
     "30": {
       "days": 30,
-      "reason": "not enough history: 7 past holds of 30 days fit in 29 trading days of closes; 60 are needed",
-      "first_results_around": "2027-02-06"
+      "reason": "not enough history: 11 past holds of 30 days fit in 31 trading days of closes; 60 are needed",
+      "first_results_around": "2027-02-07"
     },
     "90": {
       "days": 90,
-      "reason": "not enough history: 0 past holds of 90 days fit in 29 trading days of closes; 60 are needed",
-      "first_results_around": "2027-04-07"
+      "reason": "not enough history: 0 past holds of 90 days fit in 31 trading days of closes; 60 are needed",
+      "first_results_around": "2027-04-08"
     },
     "180": {
       "days": 180,
-      "reason": "not enough history: 0 past holds of 180 days fit in 29 trading days of closes; 60 are needed",
-      "first_results_around": "2027-07-06"
+      "reason": "not enough history: 0 past holds of 180 days fit in 31 trading days of closes; 60 are needed",
+      "first_results_around": "2027-07-07"
     },
     "365": {
       "days": 365,
-      "reason": "not enough history: 0 past holds of 365 days fit in 29 trading days of closes; 60 are needed",
-      "first_results_around": "2028-01-07"
+      "reason": "not enough history: 0 past holds of 365 days fit in 31 trading days of closes; 60 are needed",
+      "first_results_around": "2028-01-08"
     }
   },
   "by_buy_price": {
     "issuer_aims_price_near_100": false,
     "30": {
       "days": 30,
-      "first_results_around": "2027-02-06",
-      "reason": "not enough history: 7 past holds of 30 days fit in 29 trading days of closes; 60 are needed"
+      "first_results_around": "2027-02-07",
+      "reason": "not enough history: 11 past holds of 30 days fit in 31 trading days of closes; 60 are needed"
     },
     "90": {
       "days": 90,
-      "first_results_around": "2027-04-07",
-      "reason": "not enough history: 0 past holds of 90 days fit in 29 trading days of closes; 60 are needed"
+      "first_results_around": "2027-04-08",
+      "reason": "not enough history: 0 past holds of 90 days fit in 31 trading days of closes; 60 are needed"
     },
     "180": {
       "days": 180,
-      "first_results_around": "2027-07-06",
-      "reason": "not enough history: 0 past holds of 180 days fit in 29 trading days of closes; 60 are needed"
+      "first_results_around": "2027-07-07",
+      "reason": "not enough history: 0 past holds of 180 days fit in 31 trading days of closes; 60 are needed"
     }
   },
   "sharpe": {
-    "returns": 28,
-    "reason": "not enough history: 28 daily returns in 29 trading days of closes; 60 are needed",
-    "first_results_around": "2027-01-07"
+    "returns": 30,
+    "reason": "not enough history: 30 daily returns in 31 trading days of closes; 60 are needed",
+    "first_results_around": "2027-01-08"
   },
   "backing": {
     "issuer": "Strive",
     "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
     "backing_x": 1.45,
-    "assets_usd": 3073941188,
-    "claims_usd": 2117121300,
+    "assets_usd": 3079975270,
+    "claims_usd": 2120401400,
     "debt_usd": 0.0,
     "ahead": [
       "SATA"
     ],
     "ahead_usd": 1403017600,
-    "own_usd": 714103700,
-    "break_even_btc_usd": 38124,
-    "below_today_pct": 36.6,
-    "below_record_pct": 69.8,
+    "own_usd": 717383800,
+    "break_even_btc_usd": 38171,
+    "below_today_pct": 36.7,
+    "below_record_pct": 69.7,
     "cash_years": 1.5,
     "cash_years_meaning": "cash set aside for dividends and interest, in years of the yearly bill; not the issuer's own years-covered figure, which counts bitcoin too",
     "cash_years_basis": "Strive's own stated dividend reserve, in months / 12",
     "inputs": {
       "btc_usd": {
-        "value": 60168.305,
+        "value": 60254.255,
         "unit": "usd",
-        "as_of": "2026-11-29",
+        "as_of": "2026-12-01",
         "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-        "fetched_at": "2026-11-29T20:58:27Z",
+        "fetched_at": "2026-12-01T03:15:13Z",
         "reason": null
       },
       "btc_record_usd": {
         "value": 126080.0,
         "unit": "usd",
-        "as_of": "2026-11-29",
+        "as_of": "2026-12-01",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-11-29T20:58:27Z",
+        "fetched_at": "2026-12-01T03:15:13Z",
         "reason": null
       },
       "btc_held": {
-        "value": 43403.934809050006,
+        "value": 43452.12251324001,
         "unit": "btc",
-        "as_of": "2026-11-13",
+        "as_of": "2026-11-27",
         "source": "https://strive.com/treasury/api/dashboard/base-data",
-        "fetched_at": "2026-11-29T20:58:27Z",
+        "fetched_at": "2026-12-01T03:15:13Z",
         "reason": null,
-        "filing": "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001920406/000162828026074004/asst-20261116.htm"
+        "filing": "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001920406/000162828026076123/asst-20261130.htm"
       },
       "cash_usd": {
-        "value": 462400000.0,
+        "value": 461800000.0,
         "unit": "usd",
-        "as_of": "2026-11-20",
+        "as_of": "2026-11-27",
         "source": "https://strive.com/treasury/api/dashboard/base-data",
-        "fetched_at": "2026-11-29T20:58:27Z",
+        "fetched_at": "2026-12-01T03:15:13Z",
         "reason": null
       }
     }

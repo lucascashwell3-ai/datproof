@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-29",
-  "fetched_at": "2026-11-29T20:58:29Z",
+  "date": "2026-12-01",
+  "fetched_at": "2026-12-01T03:15:15Z",
   "note": "Comparison rates for idle cash, each from its own public page with its own date. A rate that could not be refreshed keeps its last good value and date and is marked stale.",
   "rates": [
     {
@@ -11,7 +11,7 @@
         "unit": "pct",
         "as_of": "2026-11-16",
         "source": "https://www.fdic.gov/national-rates-and-rate-caps",
-        "fetched_at": "2026-11-29T20:58:29Z",
+        "fetched_at": "2026-12-01T03:15:15Z",
         "stale": false,
         "reason": null
       }
@@ -24,7 +24,7 @@
         "unit": "pct",
         "as_of": "2026-11-16",
         "source": "https://www.fdic.gov/national-rates-and-rate-caps",
-        "fetched_at": "2026-11-29T20:58:29Z",
+        "fetched_at": "2026-12-01T03:15:15Z",
         "stale": false,
         "reason": null
       }
@@ -35,9 +35,9 @@
       "yield_pct": {
         "value": 4.4,
         "unit": "pct",
-        "as_of": "2026-11-29",
+        "as_of": "2026-12-01",
         "source": "https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/",
-        "fetched_at": "2026-11-29T20:58:29Z",
+        "fetched_at": "2026-12-01T03:15:15Z",
         "stale": false,
         "reason": null
       }
@@ -48,9 +48,9 @@
       "yield_pct": {
         "value": 4.65,
         "unit": "pct",
-        "as_of": "2026-11-29",
+        "as_of": "2026-12-01",
         "source": "https://www.bankrate.com/banking/cds/best-1-year-cd-rates/",
-        "fetched_at": "2026-11-29T20:58:29Z",
+        "fetched_at": "2026-12-01T03:15:15Z",
         "stale": false,
         "reason": null
       }
@@ -63,7 +63,7 @@
         "unit": "pct",
         "as_of": "2026-11-16",
         "source": "https://www.fdic.gov/national-rates-and-rate-caps",
-        "fetched_at": "2026-11-29T20:58:29Z",
+        "fetched_at": "2026-12-01T03:15:15Z",
         "stale": false,
         "reason": null
       }
@@ -76,7 +76,7 @@
         "unit": "pct",
         "as_of": "2026-11-27",
         "source": "https://www.fidelity.com/investing/cash-management",
-        "fetched_at": "2026-11-29T20:58:29Z",
+        "fetched_at": "2026-12-01T03:15:15Z",
         "stale": false,
         "reason": null
       }
@@ -87,9 +87,9 @@
       "yield_pct": {
         "value": 4.19,
         "unit": "pct",
-        "as_of": "2026-11-27",
+        "as_of": "2026-11-30",
         "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202611",
-        "fetched_at": "2026-11-29T20:58:29Z",
+        "fetched_at": "2026-12-01T03:15:15Z",
         "stale": false,
         "reason": null
       }
@@ -100,9 +100,9 @@
       "yield_pct": {
         "value": 3.81,
         "unit": "pct",
-        "as_of": "2026-11-25",
+        "as_of": "2026-11-27",
         "source": "https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf-mub",
-        "fetched_at": "2026-11-29T20:58:29Z",
+        "fetched_at": "2026-12-01T03:15:15Z",
         "stale": false,
         "reason": null
       }
@@ -116,7 +116,7 @@
         "unit": "pct",
         "as_of": "2026-09-17",
         "source": "https://robinhood.com/us/en/support/articles/cash-program-interest-rate/",
-        "fetched_at": "2026-11-29T20:58:29Z",
+        "fetched_at": "2026-12-01T03:15:15Z",
         "stale": false,
         "reason": null
       }

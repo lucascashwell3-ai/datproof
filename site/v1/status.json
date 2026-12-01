@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-29",
-  "built_at": "2026-11-29T20:59:20Z",
+  "date": "2026-12-01",
+  "built_at": "2026-12-01T03:16:07Z",
   "sources": {
     "nasdaq": "ok",
     "strategy": "ok",
@@ -13,13 +13,8 @@
   "source_errors": {},
   "problems": [],
   "nulls": [],
-  "stale": [
-    "SATA.stated_rate_pct",
-    "SATA.yield_pct",
-    "coverage.issuers[1].btc_held",
-    "coverage.issuers[1].dividend_reserve_months"
-  ],
+  "stale": [],
   "held": [],
-  "snapshot_sha256": "b8fcc19ef1a4c170a355478ad2997b8fee66b43d28f619ba4ce6d4f5b0fd8914",
+  "snapshot_sha256": "7151b884fae1d0997446a1baf532742e7ada9149241ed19eef940582d58c79b7",
   "stamp": "stamped; 6 earlier stamp(s) confirmed in bitcoin"
 }
