@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-01",
-  "fetched_at": "2026-12-01T03:15:15Z",
+  "date": "2026-12-02",
+  "fetched_at": "2026-12-02T11:21:46Z",
   "note": "Comparison rates for idle cash, each from its own public page with its own date. A rate that could not be refreshed keeps its last good value and date and is marked stale.",
   "rates": [
     {
@@ -11,7 +11,7 @@
         "unit": "pct",
         "as_of": "2026-11-16",
         "source": "https://www.fdic.gov/national-rates-and-rate-caps",
-        "fetched_at": "2026-12-01T03:15:15Z",
+        "fetched_at": "2026-12-02T11:21:46Z",
         "stale": false,
         "reason": null
       }
@@ -24,7 +24,7 @@
         "unit": "pct",
         "as_of": "2026-11-16",
         "source": "https://www.fdic.gov/national-rates-and-rate-caps",
-        "fetched_at": "2026-12-01T03:15:15Z",
+        "fetched_at": "2026-12-02T11:21:46Z",
         "stale": false,
         "reason": null
       }
@@ -35,9 +35,9 @@
       "yield_pct": {
         "value": 4.4,
         "unit": "pct",
-        "as_of": "2026-12-01",
+        "as_of": "2026-12-02",
         "source": "https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/",
-        "fetched_at": "2026-12-01T03:15:15Z",
+        "fetched_at": "2026-12-02T11:21:46Z",
         "stale": false,
         "reason": null
       }
@@ -46,11 +46,11 @@
       "id": "cd12_top",
       "label": "12-month CD, top widely available",
       "yield_pct": {
-        "value": 4.65,
+        "value": 5.0,
         "unit": "pct",
-        "as_of": "2026-12-01",
+        "as_of": "2026-12-02",
         "source": "https://www.bankrate.com/banking/cds/best-1-year-cd-rates/",
-        "fetched_at": "2026-12-01T03:15:15Z",
+        "fetched_at": "2026-12-02T11:21:46Z",
         "stale": false,
         "reason": null
       }
@@ -63,7 +63,7 @@
         "unit": "pct",
         "as_of": "2026-11-16",
         "source": "https://www.fdic.gov/national-rates-and-rate-caps",
-        "fetched_at": "2026-12-01T03:15:15Z",
+        "fetched_at": "2026-12-02T11:21:46Z",
         "stale": false,
         "reason": null
       }
@@ -72,11 +72,11 @@
       "id": "mmf_spaxx",
       "label": "Money market fund (Fidelity SPAXX, 7-day yield)",
       "yield_pct": {
-        "value": 3.62,
+        "value": 3.63,
         "unit": "pct",
-        "as_of": "2026-11-27",
+        "as_of": "2026-11-30",
         "source": "https://www.fidelity.com/investing/cash-management",
-        "fetched_at": "2026-12-01T03:15:15Z",
+        "fetched_at": "2026-12-02T11:21:46Z",
         "stale": false,
         "reason": null
       }
@@ -90,19 +90,19 @@
         "as_of": "2026-11-30",
         "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202611",
         "fetched_at": "2026-12-01T03:15:15Z",
-        "stale": false,
-        "reason": null
+        "stale": true,
+        "reason": "fetch failed, last good value kept: HTTPStatusError: Client error '404 Not Found' for url 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202611'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
       }
     },
     {
       "id": "muni_mub",
       "label": "Municipal bond fund (iShares MUB, 30-day SEC yield)",
       "yield_pct": {
-        "value": 3.81,
+        "value": 3.82,
         "unit": "pct",
-        "as_of": "2026-11-27",
+        "as_of": "2026-11-30",
         "source": "https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf-mub",
-        "fetched_at": "2026-12-01T03:15:15Z",
+        "fetched_at": "2026-12-02T11:21:46Z",
         "stale": false,
         "reason": null
       }
@@ -116,11 +116,13 @@
         "unit": "pct",
         "as_of": "2026-09-17",
         "source": "https://robinhood.com/us/en/support/articles/cash-program-interest-rate/",
-        "fetched_at": "2026-12-01T03:15:15Z",
+        "fetched_at": "2026-12-02T11:21:46Z",
         "stale": false,
         "reason": null
       }
     }
   ],
-  "failed_checks": []
+  "failed_checks": [
+    "tbill_4w: fetch failed, last good value kept: HTTPStatusError: Client error '404 Not Found' for url 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202611'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+  ]
 }

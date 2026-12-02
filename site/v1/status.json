@@ -1,20 +1,35 @@
 {
-  "date": "2026-12-01",
-  "built_at": "2026-12-01T03:16:07Z",
+  "date": "2026-12-02",
+  "built_at": "2026-12-02T11:22:43Z",
   "sources": {
     "nasdaq": "ok",
     "strategy": "ok",
     "strive": "ok",
     "sec": "ok",
-    "treasury": "ok",
+    "treasury": "failed",
     "llama": "ok",
     "bls": "ok"
   },
-  "source_errors": {},
+  "source_errors": {
+    "treasury": [
+      "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_bill_rates&field_tdr_date_value=2026&page&_format=csv: HTTPStatusError: Client error '404 Not Found' for url 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_bill_rates&field_tdr_date_value=2026&page&_format=csv'\nFor more information check: https://developer.mozilla.org/en-",
+      "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_bill_rates&field_tdr_date_value=2025&page&_format=csv: HTTPStatusError: Client error '404 Not Found' for url 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_bill_rates&field_tdr_date_value=2025&page&_format=csv'\nFor more information check: https://developer.mozilla.org/en-"
+    ]
+  },
   "problems": [],
-  "nulls": [],
-  "stale": [],
+  "nulls": [
+    {
+      "path": "tbill_4w.yield_pct",
+      "reason": "HTTPStatusError: Client error '404 Not Found' for url 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_bill_rates&field_tdr_date_value=2025&page&_format=csv'\nFor more information check: https://developer.mozilla.org/en-"
+    }
+  ],
+  "stale": [
+    "SATA.stated_rate_pct",
+    "SATA.yield_pct",
+    "coverage.issuers[1].btc_held",
+    "coverage.issuers[1].dividend_reserve_months"
+  ],
   "held": [],
-  "snapshot_sha256": "7151b884fae1d0997446a1baf532742e7ada9149241ed19eef940582d58c79b7",
+  "snapshot_sha256": "c1672ab13bd214e09e1a170a0eeda761507bc5869af7e6a341988853fe29cccc",
   "stamp": "stamped; 6 earlier stamp(s) confirmed in bitcoin"
 }
