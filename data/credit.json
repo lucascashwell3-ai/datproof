@@ -1,58 +1,58 @@
 {
   "dcap": {
-    "as_of": "2026-12-04",
-    "net_assets_usd": 2080463.0,
-    "nav": 18.9133,
+    "as_of": "2026-12-07",
+    "net_assets_usd": 2095489.0,
+    "nav": 19.0499,
     "shares_outstanding": 110000.0,
     "inception": "2026-09-24",
     "exchange": "Cboe BZX Exchange, Inc.",
     "lines": [
       {
-        "label": "STRC",
-        "kind": "held",
-        "weight_pct": 53.1959,
-        "market_value_usd": 1129516.44,
-        "name": "MICROSTRATEGY INC PREFERRED STOCK 9"
-      },
-      {
         "label": "SATA",
         "kind": "swap_receive",
-        "weight_pct": 49.3095,
-        "market_value_usd": 1046996.0,
+        "weight_pct": 47.3464,
+        "market_value_usd": 1012257.6,
         "name": "RECV DCAP TRS SATA EQ"
+      },
+      {
+        "label": "STRC",
+        "kind": "held",
+        "weight_pct": 46.6848,
+        "market_value_usd": 998112.96,
+        "name": "MICROSTRATEGY INC PREFERRED STOCK 9"
       },
       {
         "label": "Cash",
         "kind": "cash",
-        "weight_pct": 24.6668,
-        "market_value_usd": 523753.94,
+        "weight_pct": 32.7758,
+        "market_value_usd": 700741.25,
         "name": "CASH AND CASH EQUIVALENTS"
       },
       {
         "label": "Microstrategy Inc 8% Pc Perp",
         "kind": "other",
-        "weight_pct": 14.4641,
-        "market_value_usd": 307118.91,
+        "weight_pct": 14.7152,
+        "market_value_usd": 314608.21,
         "name": "MICROSTRATEGY INC 8% PC PERP"
       },
       {
         "label": "Microstrategy Inc Perp Pfd",
         "kind": "other",
-        "weight_pct": 13.3535,
-        "market_value_usd": 283536.54,
+        "weight_pct": 13.2081,
+        "market_value_usd": 282387.0,
         "name": "MICROSTRATEGY INC PERP PFD"
       },
       {
         "label": "Strive Inc A 15% Perp Pfd",
         "kind": "other",
-        "weight_pct": 4.8134,
-        "market_value_usd": 102203.85,
+        "weight_pct": 4.6627,
+        "market_value_usd": 99687.0,
         "name": "STRIVE INC A 15% PERP PFD"
       },
       {
         "label": "SATA",
         "kind": "swap_pay",
-        "weight_pct": -59.8032,
+        "weight_pct": -59.3929,
         "market_value_usd": -1269810.1,
         "name": "PAYB DCAP TRS SATA EQ"
       }
@@ -62,10 +62,10 @@
   },
   "strc": {
     "rate_pct": 12.0,
-    "price": 90.54,
-    "price_time": "2026-12-07T21:00:00Z",
+    "price": 89.79,
+    "price_time": "2026-12-08T21:00:00Z",
     "size_usd": 7011904100.0,
-    "next_pay": "2026-12-08",
+    "next_pay": "2026-12-09",
     "pays": "every business day",
     "source": "https://www.strategy.com/strc",
     "feed": "https://api.strategy.com/btc/strcKpiData"
@@ -74,10 +74,10 @@
     "btc": 853000.0,
     "usd_assets": 4510000000,
     "annual_obligation": 1340823356.5,
-    "their_btc_price": 47319.11,
-    "their_price_time": "2026-12-08T02:38:08Z",
-    "published_years": 33.4669,
-    "published_btc_years": 30.10329484068769,
+    "their_btc_price": 47358.65,
+    "their_price_time": "2026-12-08T23:48:21Z",
+    "published_years": 33.4921,
+    "published_btc_years": 30.12844925035433,
     "source": "https://www.strategy.com/",
     "feed": "https://api.strategy.com/btc/bitcoinKpis"
   },
@@ -88,7 +88,7 @@
     "strive": "ok",
     "strategy": "ok"
   },
-  "fetched_at": "2026-12-08T02:38:16Z",
+  "fetched_at": "2026-12-08T23:48:35Z",
   "sata": {
     "rate_pct": 13.25,
     "shares": 14030176.0,
@@ -102,7 +102,7 @@
   },
   "strive": {
     "btc": 44210.235942850006,
-    "btc_as_of": "2026-12-05",
+    "btc_as_of": "2026-12-07",
     "cash": 454200000.0,
     "securities": 43965000.0,
     "cash_as_of": "2026-12-04",
@@ -110,7 +110,7 @@
     "sata_rate": 0.1325,
     "as_of": "2026-12-04",
     "filing": "https://www.sec.gov/Archives/edgar/data/0001920406/000162828026077537/asst-20261207.htm",
-    "their_btc_price": 47307.09,
+    "their_btc_price": 47505.99,
     "their_price_date": "2026-12-08",
     "source": "https://strive.com/treasury",
     "feed": "https://strive.com/treasury/api/dashboard/base-data"
