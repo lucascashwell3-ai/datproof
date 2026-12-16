@@ -1,8 +1,8 @@
 {
   "dcap": {
-    "as_of": "2026-12-14",
-    "net_assets_usd": 2071300.0,
-    "nav": 18.83,
+    "as_of": "2026-12-15",
+    "net_assets_usd": 2030952.0,
+    "nav": 18.4632,
     "shares_outstanding": 110000.0,
     "inception": "2026-09-24",
     "exchange": "Cboe BZX Exchange, Inc.",
@@ -10,49 +10,49 @@
       {
         "label": "SATA",
         "kind": "swap_receive",
-        "weight_pct": 51.1331,
-        "market_value_usd": 1080110.12,
+        "weight_pct": 52.0643,
+        "market_value_usd": 1065642.94,
         "name": "RECV DCAP TRS SATA EQ"
       },
       {
         "label": "STRC",
         "kind": "held",
-        "weight_pct": 48.8066,
-        "market_value_usd": 1030964.48,
+        "weight_pct": 49.7829,
+        "market_value_usd": 1018948.32,
         "name": "MICROSTRATEGY INC PREFERRED STOCK 9"
       },
       {
         "label": "Cash",
         "kind": "cash",
-        "weight_pct": 32.1492,
-        "market_value_usd": 679102.31,
+        "weight_pct": 33.2045,
+        "market_value_usd": 679623.5,
         "name": "CASH AND CASH EQUIVALENTS"
       },
       {
         "label": "Microstrategy Inc 8% Pc Perp",
         "kind": "other",
-        "weight_pct": 16.8168,
-        "market_value_usd": 355230.14,
+        "weight_pct": 16.364,
+        "market_value_usd": 334936.53,
         "name": "MICROSTRATEGY INC 8% PC PERP"
       },
       {
         "label": "Microstrategy Inc Perp Pfd",
         "kind": "other",
-        "weight_pct": 13.9434,
-        "market_value_usd": 294532.14,
+        "weight_pct": 13.6037,
+        "market_value_usd": 278438.58,
         "name": "MICROSTRATEGY INC PERP PFD"
       },
       {
         "label": "Strive Inc A 15% Perp Pfd",
         "kind": "other",
-        "weight_pct": 4.4142,
-        "market_value_usd": 93243.3,
+        "weight_pct": 4.3985,
+        "market_value_usd": 90028.5,
         "name": "STRIVE INC A 15% PERP PFD"
       },
       {
         "label": "SATA",
         "kind": "swap_pay",
-        "weight_pct": -67.2633,
+        "weight_pct": -69.4179,
         "market_value_usd": -1420834.35,
         "name": "PAYB DCAP TRS SATA EQ"
       }
@@ -62,8 +62,8 @@
   },
   "strc": {
     "rate_pct": 12.0,
-    "price": 92.43,
-    "price_time": "2026-12-15T21:00:00Z",
+    "price": 89.55,
+    "price_time": "2026-12-16T21:00:00Z",
     "size_usd": 6677723100.0,
     "next_pay": "2026-12-17",
     "pays": "every business day",
@@ -74,10 +74,10 @@
     "btc": 853500.0,
     "usd_assets": 4529000000,
     "annual_obligation": 1300233386.5,
-    "their_btc_price": 44668.66,
-    "their_price_time": "2026-12-16T06:08:37Z",
-    "published_years": 32.8047,
-    "published_btc_years": 29.321429295570546,
+    "their_btc_price": 43832.41,
+    "their_price_time": "2026-12-16T21:25:37Z",
+    "published_years": 32.2557,
+    "published_btc_years": 28.772497555768616,
     "source": "https://www.strategy.com/",
     "feed": "https://api.strategy.com/btc/bitcoinKpis"
   },
@@ -88,7 +88,7 @@
     "strive": "ok",
     "strategy": "ok"
   },
-  "fetched_at": "2026-12-16T06:08:52Z",
+  "fetched_at": "2026-12-16T21:25:46Z",
   "sata": {
     "rate_pct": 13.25,
     "shares": 14030176.0,
