@@ -87,11 +87,11 @@
   "strategy": {
     "btc": 853500.0,
     "usd_assets": 4529000000,
-    "annual_obligation": 1300233386.5,
-    "their_btc_price": 46929.33,
-    "their_price_time": "2026-12-19T17:20:53Z",
-    "published_years": 34.2886,
-    "published_btc_years": 30.80537968865638,
+    "annual_obligation": 1300232590.25,
+    "their_btc_price": 46761.44,
+    "their_price_time": "2026-12-20T17:31:09Z",
+    "published_years": 34.1784,
+    "published_btc_years": 30.695192028932457,
     "source": "https://www.strategy.com/",
     "feed": "https://api.strategy.com/btc/bitcoinKpis"
   },
@@ -102,7 +102,7 @@
     "strive": "ok",
     "strategy": "ok"
   },
-  "fetched_at": "2026-12-19T17:21:02Z",
+  "fetched_at": "2026-12-20T17:31:22Z",
   "sata": {
     "rate_pct": 13.25,
     "shares": 14030176.0,
@@ -124,8 +124,8 @@
     "sata_rate": 0.1325,
     "as_of": "2026-12-11",
     "filing": "https://www.sec.gov/Archives/edgar/data/0001920406/000162828026078732/asst-20261214.htm",
-    "their_btc_price": 46927.0,
-    "their_price_date": "2026-12-19",
+    "their_btc_price": 46787.4,
+    "their_price_date": "2026-12-20",
     "source": "https://strive.com/treasury",
     "feed": "https://strive.com/treasury/api/dashboard/base-data"
   }
