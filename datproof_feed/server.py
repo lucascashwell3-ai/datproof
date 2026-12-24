@@ -571,6 +571,9 @@ def handle(msg: dict) -> dict | None:
     mid, method, params = msg.get("id"), msg.get("method"), msg.get("params") or {}
     if "id" not in msg:
         return None  # notifications/initialized and any other notification
+    if not isinstance(params, dict) or not isinstance(params.get("arguments") or {}, dict):
+        return {"jsonrpc": "2.0", "id": mid,
+                "error": {"code": -32602, "message": "invalid params: params and arguments must be JSON objects"}}
 
     def ok(result):
         return {"jsonrpc": "2.0", "id": mid, "result": result}
@@ -601,6 +604,9 @@ def handle(msg: dict) -> dict | None:
                                    {"type": "text", "text": NOTICE}], "isError": False})
         except ToolError as e:
             return ok({"content": [{"type": "text", "text": str(e)}], "isError": True})
+        except Exception:  # noqa: BLE001 - one odd argument must not stop the server or show its insides
+            return ok({"content": [{"type": "text", "text": "the tool could not answer with those arguments; "
+                                    "tools/list gives each argument's type and allowed values"}], "isError": True})
     return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32601, "message": f"method not found: {method}"}}
 
 
@@ -608,7 +614,7 @@ def reply_to_text(text: str) -> dict | None:
     """One message as text in, one reply out (None for notifications). Shared by stdio and the web."""
     try:
         msg = json.loads(text)
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, RecursionError):  # RecursionError: thousands of nested brackets
         return {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "parse error"}}
     if not isinstance(msg, dict):
         return {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "invalid request"}}

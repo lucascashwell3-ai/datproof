@@ -11,6 +11,7 @@ the end; result = price change plus dividends whose ex-date falls inside the hol
 from __future__ import annotations
 
 import datetime as dt
+import math
 
 KINDS = ("preferred", "tbill", "money_market", "usdc_lending")
 
@@ -582,7 +583,7 @@ def situation(feed: dict, amount_usd=None, hold=None, sits_in=None) -> dict:
     amount = SITUATION_DEFAULT["amount_usd"] if amount_usd is None else amount_usd
     hold = hold or SITUATION_DEFAULT["hold"]
     sits_in = sits_in or SITUATION_DEFAULT["sits_in"]
-    if isinstance(amount, bool) or not isinstance(amount, (int, float)) or amount <= 0:
+    if isinstance(amount, bool) or not isinstance(amount, (int, float)) or not math.isfinite(amount) or amount <= 0:
         raise ValueError("amount_usd must be a number above 0")
     if hold not in HOLDS:
         raise ValueError(f"hold must be one of {list(HOLDS)}")

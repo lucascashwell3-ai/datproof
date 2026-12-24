@@ -1,0 +1,48 @@
+# Lists the hosted plug-in in the official MCP Registry from server.json. By hand only: no schedule, no push.
+# A listed version cannot be changed, so a new listing needs a new version in server.json.
+name: List the plug-in in the MCP Registry
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the listing (off: only check server.json)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write  # proves to the registry that this repository is asking; no stored key
+    env:
+      PUBLISHER: github.com/modelcontextprotocol/registry/cmd/publisher@v1.8.42
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # Built from the tagged source; Go checks it against the public checksum database.
+      - name: Get the registry's publisher
+        run: GOBIN="$RUNNER_TEMP" go install "$PUBLISHER"
+      - name: Check server.json
+        run: '"$RUNNER_TEMP/publisher" validate'
+      - name: Check that the hosted plug-in answers and its figures are fresh
+        run: |
+          curl -fsS -m 60 -X POST https://mcp.datproof.com/mcp -H 'Content-Type: application/json' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"check","arguments":{"ticker":"STRC","limits":{"max_age_business_days":2}}}}' \
+            -o reply.json
+          python3 - <<'PY'
+          import json
+          out = json.loads(json.load(open("reply.json"))["result"]["content"][0]["text"])
+          age = next(c for c in out["checks"] if c["id"] == "feed_age")
+          print("feed date", out["feed_date"], "-", age["result"])
+          raise SystemExit(0 if age["result"] == "pass" else "the feed is too old to list")
+          PY
+      - name: Publish
+        if: inputs.publish && github.ref == 'refs/heads/main'
+        run: |
+          "$RUNNER_TEMP/publisher" login github-oidc
+          "$RUNNER_TEMP/publisher" publish

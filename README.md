@@ -1,5 +1,7 @@
 # DATproof
 
+[![DATproof MCP server](https://glama.ai/mcp/servers/lucascashwell3-ai/datproof/badges/score.svg)](https://glama.ai/mcp/servers/lucascashwell3-ai/datproof)
+
 **Where idle cash can earn more than a savings account, with the record and the risks.**
 
 A free daily page and data feed for anyone with idle cash at a US broker or bank, and the AI
