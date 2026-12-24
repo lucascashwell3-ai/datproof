@@ -614,7 +614,11 @@ def odds_table(feed: dict) -> tuple[str, str]:
         body_note = "No record yet" + (f"; 3-month results begin around {day(c['first_results_around'])}" if c.get("first_results_around") else "") + "."
         table = table.replace("</tbody>", f'<tr class="od-none"><th scope="row" class="od-tk">{e(t)}</th><td colspan="{len(SPANS)}"><span class="od-s">{e(body_note)}</span></td></tr></tbody>')
     last = rws[0][1][0]
-    return table, f"Closes from {day(last['closes_from'])} to {day(feed['date'])}."
+    note = f"Closes from {day(last['closes_from'])} to {day(feed['date'])}."
+    tb = (bench(feed, "tbill_4w") or {}).get("yield_pct") or {}
+    if tb.get("stale") and tb.get("as_of"):
+        note += f" T-bill rate as of {day(tb['as_of'])}."
+    return table, note
 
 
 # ---------- more return, about the same Sharpe ratio ----------
@@ -675,7 +679,7 @@ def lift_bars(feed: dict) -> str:
 def lift_line(feed: dict) -> str:
     label, r, d = comparison_name(feed)
     dc = lead(feed)
-    return (f"{usd(AMOUNT)} account, {rnd(CASH_SHARE * 100)}% idle, before tax: {label} at {pct(r, 2)}; dividends at the "
+    return (f"{usd(AMOUNT)} account, {rnd(CASH_SHARE * 100)}% idle, before tax: {f'{label} at {pct(r, 2)}; ' if r is not None else ''}dividends at the "
             f"average yield today, {pct(avg_yield(feed))}, price change left out.")
 
 
@@ -1742,6 +1746,11 @@ def inject(page: str, parts: dict[str, str]) -> str:
 BAD = re.compile(r"\bNone\b|\bnan\b|\bNaN\b|\bundefined\b|\binf%")
 
 
+def blank_parts(page: str) -> list[str]:
+    """Sections of a rendered page with nothing in them today. "counter" may be empty by choice (site/config.json)."""
+    return [m.group(2) for m in MARK.finditer(page) if not m.group(3).strip() and m.group(2) != "counter"]
+
+
 def render(feed: dict, next_html: str, config: dict | None = None) -> dict[str, str]:
     """Every output file as text, keyed by its path under site/. Raises PageError on any gap."""
     if feed.get("problems"):
@@ -1796,6 +1805,9 @@ def main(argv: list[str] | None = None) -> int:
         tmp.write_text(text)
         os.replace(tmp, p)
         changed += 1
+    blank = blank_parts(files["index.html"])
+    if blank:  # written anyway: a gap in one section must not hold back the rest
+        print(f"::warning::sections with nothing to show today: {', '.join(blank)}")
     print(f"pages: {len(files)} rendered for {feed['date']}, {changed} changed, in {dest}")
     return 0
 

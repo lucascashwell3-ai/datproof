@@ -941,8 +941,7 @@ def marker_mismatches(html_: str) -> list[str]:
 
 
 def empty_markers(html_: str) -> list[str]:
-    # "counter" is empty by design until site/config.json names a counter
-    return [m.group(2) for m in pages.MARK.finditer(html_) if not m.group(3).strip() and m.group(2) != "counter"]
+    return pages.blank_parts(html_)
 
 
 @functools.lru_cache(maxsize=1)
@@ -964,7 +963,8 @@ def test_the_test_template_carries_exactly_the_page_markers():
 
 
 def test_every_marker_in_the_real_page_is_known_and_filled():
-    raw, rendered, _, _ = _real()
+    raw = (SITE / "index.html").read_text()  # the real page, filled from the fixture feed: one day's gap is not a page fault
+    rendered = pages.render(loaded(make_feed()), raw)["index.html"]
     assert marker_mismatches(raw) == []
     assert empty_markers(rendered) == []
     assert sorted(marker_names(rendered)) == sorted(pages.MARKERS)

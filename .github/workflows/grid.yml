@@ -106,16 +106,18 @@ jobs:
           python -m datproof_feed.brokers || code=$?
           [ "$code" = 0 ] || echo "::warning::where-to-buy links: a link check failed (exit $code); see the build job log"
           echo "brokers_code=$code" >> "$GITHUB_OUTPUT"
-      # Idle-cash feed (/v1/ files): tests first, then the build. A failure here never stops
-      # this job or the site deploy; the feed-check job below turns the run red instead.
-      # A dry run builds into a temp folder and never stamps.
-      - name: Idle-cash feed (tests + /v1/ build)
+      # Idle-cash feed (/v1/ files). No test runs ahead of it: some tests read the files already published,
+      # so a gap in one day's files would fail them, block the rebuild that fills the gap, and freeze
+      # the feed. The build checks its own figures (snapshot.validate, the one-day limits); the tests run in the
+      # feed-tests job below. A failure here never stops this job or the site deploy; the feed-check job
+      # turns the run red instead. A dry run builds into a temp folder and never stamps.
+      - name: Idle-cash feed (/v1/ build)
         id: feed
         run: |
           flag=""
           [ "$DRY_RUN" = "true" ] && flag="--dry-run"
           code=0
-          python -m pytest tests/test_feed_*.py -q && python -m datproof_feed.build $flag || code=$?
+          python -m datproof_feed.build $flag || code=$?
           [ "$code" = 0 ] || echo "::warning::idle-cash feed failed (exit $code); last published /v1/ files stay up"
           echo "feed_code=$code" >> "$GITHUB_OUTPUT"
       # Today's figures written into the home page (site/index.html) as plain text, from the /v1/
@@ -174,6 +176,25 @@ jobs:
         run: |
           git status --short data/ site/
           echo "DRY RUN — pulls + build + checks passed, nothing committed or deployed" >> "$GITHUB_STEP_SUMMARY"
+
+  # The feed and page tests, on the files just built. A failure turns the run red and nothing else: no job
+  # waits for this one, so a test can never hold back the day's figures.
+  feed-tests:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.ref }}  # the branch as it is now, with the build job's data commit
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - run: pip install httpx requests beautifulsoup4 lxml pypdf pytest pillow "opentimestamps-client==0.8.0"
+      - name: Feed and page tests
+        run: python -m pytest tests/test_feed_*.py -q
 
   # Red run when the idle-cash feed, the crash-test inputs, the comparison rates, the where-to-buy links
   # or the plain-text page failed, without holding
