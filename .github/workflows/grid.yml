@@ -118,7 +118,7 @@ jobs:
           [ "$DRY_RUN" = "true" ] && flag="--dry-run"
           code=0
           python -m datproof_feed.build $flag || code=$?
-          [ "$code" = 0 ] || echo "::warning::idle-cash feed failed (exit $code); last published /v1/ files stay up"
+          [ "$code" = 0 ] || echo "::warning::idle-cash feed: a figure or the build failed (exit $code); see this log for what was kept"
           echo "feed_code=$code" >> "$GITHUB_OUTPUT"
       # Today's figures written into the home page (site/index.html) as plain text, from the /v1/
       # files, so a reader that runs no script still gets them; also index.md, llms.txt, sitemap.xml.

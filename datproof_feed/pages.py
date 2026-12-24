@@ -614,7 +614,8 @@ def odds_table(feed: dict) -> tuple[str, str]:
         body_note = "No record yet" + (f"; 3-month results begin around {day(c['first_results_around'])}" if c.get("first_results_around") else "") + "."
         table = table.replace("</tbody>", f'<tr class="od-none"><th scope="row" class="od-tk">{e(t)}</th><td colspan="{len(SPANS)}"><span class="od-s">{e(body_note)}</span></td></tr></tbody>')
     last = rws[0][1][0]
-    note = f"Closes from {day(last['closes_from'])} to {day(feed['date'])}."
+    ends = [cl[-1][0] for cl in (feed["_closes"].get(t) for t, _ in rws) if cl]
+    note = f"Closes from {day(last['closes_from'])} to {day(min(ends) if ends else feed['date'])}."
     tb = (bench(feed, "tbill_4w") or {}).get("yield_pct") or {}
     if tb.get("stale") and tb.get("as_of"):
         note += f" T-bill rate as of {day(tb['as_of'])}."
