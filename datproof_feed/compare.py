@@ -152,7 +152,8 @@ METHOD = {
                                   "to the day it was set, so it reads as stale until the next reset.",
         "stated_rate_pct (SATS)": "the SEC 8-K filing that set its terms; as_of is the day the filing "
                                   "was read",
-        "tbill_4w": "US Treasury daily bill rates (coupon-equivalent, 4 weeks), home.treasury.gov",
+        "tbill_4w": "US Treasury daily bill rates (coupon-equivalent, 4 weeks), home.treasury.gov. On a day it "
+                    "cannot be read, the last good rate is kept with its own date and marked stale.",
         "mmf_vmfxx": "Nasdaq fund summary for VMFXX, 7-day yield. The response carries no date, so "
                      "as_of is the day it was fetched.",
         "usdc_aave_v3": "DefiLlama yields chart for the Aave v3 USDC pool on Ethereum, newest row",

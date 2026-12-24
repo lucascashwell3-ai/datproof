@@ -102,6 +102,8 @@ def lookback_instrument(ins: dict, end: dt.date, days: int, amount: float) -> di
         return _skip(base, f"daily closes start {earliest.isoformat()}, after the {days}-day window "
                            f"start {start.isoformat()}: the instrument has not traded that long")
     window = [r for r in rows if r[0] >= start]
+    if not window:
+        return _skip(base, f"the newest daily close, {rows[-1][0].isoformat()}, is older than the {days}-day window")
     (d0, c0), (d1, c1) = window[0], rows[-1]
     shares = math.floor(amount / c0)
     if shares == 0:

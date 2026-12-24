@@ -130,8 +130,8 @@ def parse_sata(calc: dict, agg: dict, base: dict, today: dt.date) -> dict:
     last = max(bars, key=lambda b: b["t"])
     # bar time is ET midnight (04:00Z) — the date is the trading day
     price_date = dt.datetime.fromtimestamp(last["t"] / 1000, dt.timezone.utc).date().isoformat()
-    pays = pays_label([d["payDate"] for d in base["data"]["preferredDividends"]
-                       if d.get("ticker") == "SATA"], today)
+    paid = [d["payDate"] for d in base["data"].get("preferredDividends") or [] if d.get("ticker") == "SATA"]
+    pays = pays_label(paid, today) if paid else None  # Strive's payment list can be empty; the rate does not need it
     return {"rate_pct": round(rate * 100, 4), "shares": shares, "shares_as_of": p["date"],
             "size_usd": shares * 100, "price": num(last["c"]), "price_date": price_date, "pays": pays,
             "source": STRIVE_PAGE, "feed": STRIVE_AGG.split("?")[0]}

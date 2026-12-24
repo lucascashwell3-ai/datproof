@@ -106,29 +106,32 @@ jobs:
           python -m datproof_feed.brokers || code=$?
           [ "$code" = 0 ] || echo "::warning::where-to-buy links: a link check failed (exit $code); see the build job log"
           echo "brokers_code=$code" >> "$GITHUB_OUTPUT"
-      # Idle-cash feed (/v1/ files): tests first, then the build. A failure here never stops
-      # this job or the site deploy; the feed-check job below turns the run red instead.
-      # A dry run builds into a temp folder and never stamps.
-      - name: Idle-cash feed (tests + /v1/ build)
+      # Idle-cash feed (/v1/ files). No test runs ahead of it: some tests read the files already published,
+      # so a gap in one day's files would fail them, block the rebuild that fills the gap, and freeze
+      # the feed. The build checks its own figures (snapshot.validate, the one-day limits); the tests run in the
+      # feed-tests job below. A failure here never stops this job or the site deploy; the feed-check job
+      # turns the run red instead. A dry run builds the feed and the pages into a copy of the site, so what it
+      # prints is what a real run would publish, and never stamps.
+      - name: Idle-cash feed (/v1/ build)
         id: feed
         run: |
-          flag=""
-          [ "$DRY_RUN" = "true" ] && flag="--dry-run"
+          out=site
+          if [ "$DRY_RUN" = "true" ]; then out="$RUNNER_TEMP/site"; cp -r site "$out"; export DATPROOF_STAMP=off; fi
           code=0
-          python -m pytest tests/test_feed_*.py -q && python -m datproof_feed.build $flag || code=$?
-          [ "$code" = 0 ] || echo "::warning::idle-cash feed failed (exit $code); last published /v1/ files stay up"
+          python -m datproof_feed.build --out "$out/v1" || code=$?
+          [ "$code" = 0 ] || echo "::warning::idle-cash feed: a figure or the build failed (exit $code); see this log for what was kept"
           echo "feed_code=$code" >> "$GITHUB_OUTPUT"
       # Today's figures written into the home page (site/index.html) as plain text, from the /v1/
       # files, so a reader that runs no script still gets them; also index.md, llms.txt, sitemap.xml.
       # /next/ is a fixed page that sends readers home; nothing here writes it.
-      # Same rule as the feed: a failure leaves yesterday's pages up and the feed-check job turns the run red. A dry run writes to a temp folder.
+      # Same rule as the feed: a failure leaves yesterday's pages up and the feed-check job turns the run red.
       - name: Plain-text home page (figures + index.md + llms.txt + sitemap)
         id: pages
         run: |
-          flag=""
-          [ "$DRY_RUN" = "true" ] && flag="--dry-run"
+          out=site
+          [ "$DRY_RUN" = "true" ] && out="$RUNNER_TEMP/site"
           code=0
-          python -m datproof_feed.pages $flag || code=$?
+          python -m datproof_feed.pages --site "$out" || code=$?
           [ "$code" = 0 ] || echo "::warning::pages not rebuilt (exit $code); yesterday's pages stay up"
           echo "pages_code=$code" >> "$GITHUB_OUTPUT"
       # The picture shown when the home page is shared (site/og.png), drawn from the same /v1/ files.
@@ -173,7 +176,27 @@ jobs:
         if: env.DRY_RUN == 'true'
         run: |
           git status --short data/ site/
+          cat "$RUNNER_TEMP/site/index.md"
           echo "DRY RUN — pulls + build + checks passed, nothing committed or deployed" >> "$GITHUB_STEP_SUMMARY"
+
+  # The feed and page tests, on the files just built. A failure turns the run red and nothing else: no job
+  # waits for this one, so a test can never hold back the day's figures.
+  feed-tests:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.ref }}  # the branch as it is now, with the build job's data commit
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - run: pip install httpx requests beautifulsoup4 lxml pypdf pytest pillow "opentimestamps-client==0.8.0"
+      - name: Feed and page tests
+        run: python -m pytest tests/test_feed_*.py -q
 
   # Red run when the idle-cash feed, the crash-test inputs, the comparison rates, the where-to-buy links
   # or the plain-text page failed, without holding
