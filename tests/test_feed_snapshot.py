@@ -96,8 +96,8 @@ def test_nulls_are_listed_with_reasons(tmp_path):
 def test_planted_failure_a_number_without_its_source_stops_the_build(tmp_path, monkeypatch):
     real = sources.gather
 
-    def gather(today, fetch):
-        snap = real(today, fetch=fetch)
+    def gather(today, fetch, prev=None):
+        snap = real(today, fetch=fetch, prev=prev)
         del snap["instruments"][0]["close_usd"]["source"]
         return snap
     monkeypatch.setattr(sources, "gather", gather)

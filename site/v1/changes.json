@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-24",
+    "ticker": null,
+    "field": "sources.nasdaq",
+    "from": "ok",
+    "to": "failed"
+  },
+  {
+    "date": "2026-12-24",
+    "ticker": null,
+    "field": "sources.treasury",
+    "from": "failed",
+    "to": "ok"
+  },
+  {
     "date": "2026-12-02",
     "ticker": "SATA",
     "field": "stated_rate_pct",

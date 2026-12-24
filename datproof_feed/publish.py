@@ -110,6 +110,19 @@ def side_files() -> dict:
     return out
 
 
+def keep_tbill(snap: dict, rates: dict | None) -> dict:
+    """When the day's Treasury read failed, publish the last good 4-week rate instead of a blank: the one the
+    comparison-rates file kept, with its own source and date, marked stale. The hold odds, the past-year results
+    and the page sentences are all measured against it, so a blank here empties them too. The day file is
+    left as read (null, with the reason)."""
+    kept = next((r.get("yield_pct") for r in (rates or {}).get("rates") or [] if r.get("id") == "tbill_4w"), None)
+    if not isinstance(kept, dict) or kept.get("value") is None:
+        return snap
+    return {**snap, "benchmarks": [
+        {**b, "yield_pct": kept} if b.get("id") == "tbill_4w" and _v(b.get("yield_pct")) is None else b
+        for b in snap.get("benchmarks") or []]}
+
+
 def _coverage_meanings(snap: dict) -> dict:
     cov = snap.get("coverage")
     if not isinstance(cov, dict):
@@ -173,6 +186,8 @@ def publish(snap: dict, out, prev: dict | None) -> None:
     out = pathlib.Path(out)
     (out / "instrument").mkdir(parents=True, exist_ok=True)
 
+    side = side_files()
+    snap = keep_tbill(snap, side.get("comparison_rates"))
     tbill = _tbill_pct(snap)
     crash = backing.table(snap.get("backing"))
     try:
@@ -180,7 +195,6 @@ def publish(snap: dict, out, prev: dict | None) -> None:
     except Exception:  # noqa: BLE001 - listings are extra; their absence must not stop the feed
         listings = {}
     snap = _coverage_meanings({**snap, "instruments": [tidy(i, snap["date"], listings) for i in snap.get("instruments", [])]})
-    side = side_files()
     cmp_rows = side.pop("_backing_comparison", None)
     if cmp_rows and isinstance(snap.get("backing"), dict) and isinstance(snap["backing"].get("static"), dict):
         # the comparison rows are reference figures, not day data: the current file wins

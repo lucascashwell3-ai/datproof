@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-24",
   "ticker": "STRC",
   "name": "Strategy Stretch preferred",
   "issuer": "Strategy",
   "kind": "preferred",
   "par_usd": 100,
   "close_usd": {
-    "value": 98.71,
+    "value": 98.76,
     "unit": "usd",
-    "as_of": "2026-12-01",
-    "source": "https://api.nasdaq.com/api/quote/STRC/historical?assetclass=stocks&fromdate=2025-12-01&todate=2026-12-02&limit=400",
-    "fetched_at": "2026-12-02T11:22:11Z",
+    "as_of": "2026-12-24",
+    "source": "https://api.strategy.com/btc/strcKpiData",
+    "fetched_at": "2026-12-24T23:10:06Z",
     "stale": false,
     "reason": null
   },
@@ -20,21 +20,26 @@
     "as_of": "2026-12-01",
     "source": "https://api.nasdaq.com/api/quote/STRC/historical?assetclass=stocks&fromdate=2025-12-01&todate=2026-12-02&limit=400",
     "fetched_at": "2026-12-02T11:22:11Z",
-    "stale": false,
-    "reason": null
+    "stale": true,
+    "reason": null,
+    "kept": {
+      "since": "2026-12-24",
+      "reason": "ReadTimeout: The read operation timed out"
+    }
   },
   "volume_rows": 30,
+  "price_backup": "ReadTimeout: The read operation timed out",
   "stated_rate_pct": {
     "value": 12.0,
     "unit": "pct",
-    "as_of": "2026-12-01",
+    "as_of": "2026-12-24",
     "source": "https://api.strategy.com/btc/strcKpiData",
-    "fetched_at": "2026-12-02T11:22:10Z",
+    "fetched_at": "2026-12-24T23:10:06Z",
     "stale": false,
     "reason": null
   },
   "yield_pct": {
-    "value": 12.157,
+    "value": 12.151,
     "unit": "pct",
     "formula": "stated_rate_pct*par_usd/close_usd",
     "inputs": [
@@ -54,76 +59,12 @@
     "stale": false,
     "reason": null
   },
-  "trading_days": 252,
+  "trading_days": 236,
   "closes": {
     "source": "https://api.nasdaq.com/api/quote/STRC/historical?assetclass=stocks&fromdate=2025-12-01&todate=2026-12-02&limit=400",
     "fetched_at": "2026-12-02T11:22:11Z",
-    "from": "2025-12-01",
+    "from": "2025-12-23",
     "rows": [
-      [
-        "2025-12-01",
-        96.41
-      ],
-      [
-        "2025-12-02",
-        97.8
-      ],
-      [
-        "2025-12-03",
-        98.2
-      ],
-      [
-        "2025-12-04",
-        98.2
-      ],
-      [
-        "2025-12-05",
-        98.19
-      ],
-      [
-        "2025-12-08",
-        98.53
-      ],
-      [
-        "2025-12-09",
-        99.09
-      ],
-      [
-        "2025-12-10",
-        98.98
-      ],
-      [
-        "2025-12-11",
-        99.07
-      ],
-      [
-        "2025-12-12",
-        99.06
-      ],
-      [
-        "2025-12-15",
-        97.7
-      ],
-      [
-        "2025-12-16",
-        97.84
-      ],
-      [
-        "2025-12-17",
-        97.33
-      ],
-      [
-        "2025-12-18",
-        97.9
-      ],
-      [
-        "2025-12-19",
-        98.74
-      ],
-      [
-        "2025-12-22",
-        98.94
-      ],
       [
         "2025-12-23",
         99.0
@@ -1070,24 +1011,21 @@
       ]
     ]
   },
+  "dividends_reason": "ReadTimeout: The read operation timed out",
+  "dividends_kept_from": "2026-12-02",
   "schedule": "every business day",
-  "next_pay_date": "2026-12-03",
+  "next_pay_date": null,
   "payments": {
-    "paid": 40,
-    "in_a_row": 40,
+    "paid": null,
+    "in_a_row": null,
     "gaps": [],
-    "last_paid": "2026-12-02",
-    "since": "2025-08-31",
-    "schedules": [
-      "monthly",
-      "twice a month",
-      "daily"
-    ]
+    "last_paid": null
   },
-  "cross_check": "ok",
+  "cross_check": "skipped: no Nasdaq dividends",
   "flags": [
     "price_moves",
-    "issuer_sets_rate"
+    "issuer_sets_rate",
+    "stale"
   ],
   "profile": {
     "issuer": "Strategy",
@@ -1431,7 +1369,7 @@
   ],
   "dividends_source": "https://api.nasdaq.com/api/quote/STRC/dividends?assetclass=stocks",
   "avg_value_30d_usd": {
-    "value": 210402744,
+    "value": 210509320,
     "unit": "usd",
     "formula": "avg_volume_30d * close_usd",
     "inputs": [
@@ -1439,7 +1377,7 @@
       "close_usd"
     ],
     "as_of": "2026-12-01",
-    "stale": false,
+    "stale": true,
     "reason": null
   },
   "listing": {
@@ -1456,90 +1394,90 @@
   "hold_odds": {
     "7": {
       "days": 7,
-      "holds": 248,
-      "bought_from": "2025-12-01",
+      "holds": 232,
+      "bought_from": "2025-12-23",
       "bought_to": "2026-11-24",
-      "closes_from": "2025-12-01",
-      "tbill_pct": null,
-      "tbill_hold_pct": null,
-      "beat_tbill": null,
-      "beat_tbill_pct": null,
-      "lost": 65,
-      "lost_pct": 26.2,
-      "ahead": 177,
-      "ahead_pct": 71.4,
-      "median_pct": 0.25,
+      "closes_from": "2025-12-23",
+      "tbill_pct": 4.23,
+      "tbill_hold_pct": 0.081,
+      "beat_tbill": 139,
+      "beat_tbill_pct": 59.9,
+      "lost": 61,
+      "lost_pct": 26.3,
+      "ahead": 165,
+      "ahead_pct": 71.1,
+      "median_pct": 0.23,
       "worst_pct": -14.56,
       "worst_bought": "2026-06-18"
     },
     "30": {
       "days": 30,
-      "holds": 231,
-      "bought_from": "2025-12-01",
+      "holds": 215,
+      "bought_from": "2025-12-23",
       "bought_to": "2026-10-30",
-      "closes_from": "2025-12-01",
-      "tbill_pct": null,
-      "tbill_hold_pct": null,
-      "beat_tbill": null,
-      "beat_tbill_pct": null,
+      "closes_from": "2025-12-23",
+      "tbill_pct": 4.23,
+      "tbill_hold_pct": 0.348,
+      "beat_tbill": 155,
+      "beat_tbill_pct": 72.1,
       "lost": 49,
-      "lost_pct": 21.2,
-      "ahead": 182,
-      "ahead_pct": 78.8,
-      "median_pct": 1.0,
+      "lost_pct": 22.8,
+      "ahead": 166,
+      "ahead_pct": 77.2,
+      "median_pct": 0.95,
       "worst_pct": -23.84,
       "worst_bought": "2026-05-27"
     },
     "90": {
       "days": 90,
-      "holds": 190,
-      "bought_from": "2025-12-01",
+      "holds": 174,
+      "bought_from": "2025-12-23",
       "bought_to": "2026-09-02",
-      "closes_from": "2025-12-01",
-      "tbill_pct": null,
-      "tbill_hold_pct": null,
-      "beat_tbill": null,
-      "beat_tbill_pct": null,
+      "closes_from": "2025-12-23",
+      "tbill_pct": 4.23,
+      "tbill_hold_pct": 1.043,
+      "beat_tbill": 113,
+      "beat_tbill_pct": 64.9,
       "lost": 58,
-      "lost_pct": 30.5,
-      "ahead": 132,
-      "ahead_pct": 69.5,
-      "median_pct": 3.16,
+      "lost_pct": 33.3,
+      "ahead": 116,
+      "ahead_pct": 66.7,
+      "median_pct": 2.83,
       "worst_pct": -22.53,
       "worst_bought": "2026-03-30"
     },
     "180": {
       "days": 180,
-      "holds": 128,
-      "bought_from": "2025-12-01",
+      "holds": 112,
+      "bought_from": "2025-12-23",
       "bought_to": "2026-06-04",
-      "closes_from": "2025-12-01",
-      "tbill_pct": null,
-      "tbill_hold_pct": null,
-      "beat_tbill": null,
-      "beat_tbill_pct": null,
-      "lost": 33,
-      "lost_pct": 25.8,
-      "ahead": 95,
-      "ahead_pct": 74.2,
-      "median_pct": 3.53,
+      "closes_from": "2025-12-23",
+      "tbill_pct": 4.23,
+      "tbill_hold_pct": 2.086,
+      "beat_tbill": 71,
+      "beat_tbill_pct": 63.4,
+      "lost": 29,
+      "lost_pct": 25.9,
+      "ahead": 83,
+      "ahead_pct": 74.1,
+      "median_pct": 4.04,
       "worst_pct": -18.92,
       "worst_bought": "2025-12-30"
     },
     "365": {
       "days": 365,
-      "reason": "not enough history: 1 past holds of 365 days fit in 252 trading days of closes; 60 are needed",
-      "first_results_around": "2027-02-26"
+      "reason": "not enough history: 0 past holds of 365 days fit in 236 trading days of closes; 60 are needed",
+      "first_results_around": "2027-03-20"
     }
   },
   "by_buy_price": {
     "issuer_aims_price_near_100": true,
     "30": {
       "days": 30,
-      "holds": 231,
-      "bought_from": "2025-12-01",
+      "holds": 215,
+      "bought_from": "2025-12-23",
       "bought_to": "2026-10-30",
-      "closes_from": "2025-12-01",
+      "closes_from": "2025-12-23",
       "bands": [
         {
           "band": "under_90",
@@ -1568,9 +1506,9 @@
           "label": "$95 to $100",
           "from_usd": 95.0,
           "under_usd": 100.0,
-          "buys": 155,
+          "buys": 139,
           "lost": 36,
-          "avg_pct": -0.46,
+          "avg_pct": -0.79,
           "worst_pct": -23.84,
           "reason": null
         },
@@ -1594,10 +1532,10 @@
     },
     "90": {
       "days": 90,
-      "holds": 190,
-      "bought_from": "2025-12-01",
+      "holds": 174,
+      "bought_from": "2025-12-23",
       "bought_to": "2026-09-02",
-      "closes_from": "2025-12-01",
+      "closes_from": "2025-12-23",
       "bands": [
         {
           "band": "under_90",
@@ -1626,9 +1564,9 @@
           "label": "$95 to $100",
           "from_usd": 95.0,
           "under_usd": 100.0,
-          "buys": 114,
+          "buys": 98,
           "lost": 38,
-          "avg_pct": 0.22,
+          "avg_pct": -0.48,
           "worst_pct": -22.53,
           "reason": null
         },
@@ -1652,10 +1590,10 @@
     },
     "180": {
       "days": 180,
-      "holds": 128,
-      "bought_from": "2025-12-01",
+      "holds": 112,
+      "bought_from": "2025-12-23",
       "bought_to": "2026-06-04",
-      "closes_from": "2025-12-01",
+      "closes_from": "2025-12-23",
       "bands": [
         {
           "band": "under_90",
@@ -1684,9 +1622,9 @@
           "label": "$95 to $100",
           "from_usd": 95.0,
           "under_usd": 100.0,
-          "buys": 94,
-          "lost": 27,
-          "avg_pct": 1.27,
+          "buys": 78,
+          "lost": 23,
+          "avg_pct": 1.08,
           "worst_pct": -18.92,
           "reason": null
         },
@@ -1710,58 +1648,79 @@
     }
   },
   "sharpe": {
-    "returns": 251,
-    "reason": "no 4-week T-bill rate today"
+    "returns": 235,
+    "from": "2025-12-23",
+    "to": "2026-12-01",
+    "tbill_pct": 4.23,
+    "total_return_pct": 11.32,
+    "swings_pct": 23.16,
+    "sharpe": 0.43,
+    "example": {
+      "bot_sharpe": 1.0,
+      "cash_share": 0.6,
+      "slice_of_cash": 1.0,
+      "bot_swings_pct": [
+        10.0,
+        20.0
+      ],
+      "correlation": 0.0,
+      "slice_of_account": 0.6,
+      "sharpe_by_bot_swings": {
+        "10": 0.83,
+        "20": 1.0
+      },
+      "extra_return_points": 4.25
+    }
   },
   "backing": {
     "issuer": "Strategy",
     "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
-    "backing_x": 3.61,
-    "assets_usd": 55425141862,
-    "claims_usd": 15349188700,
+    "backing_x": 3.25,
+    "assets_usd": 46732520184,
+    "claims_usd": 14358681600,
     "debt_usd": 6750000000,
     "ahead": [
       "STRF"
     ],
     "ahead_usd": 1283968900,
-    "own_usd": 7315219800,
-    "break_even_btc_usd": 12696,
-    "below_today_pct": 78.7,
-    "below_record_pct": 89.9,
-    "cash_years": 2.71,
+    "own_usd": 6324712700,
+    "break_even_btc_usd": 11253,
+    "below_today_pct": 77.1,
+    "below_record_pct": 91.1,
+    "cash_years": 2.97,
     "cash_years_meaning": "cash set aside for dividends and interest, in years of the yearly bill; not the issuer's own years-covered figure, which counts bitcoin too",
     "cash_years_basis": "USD Reserve set aside for dividends and interest / Strategy's own yearly bill (all dividends plus interest)",
     "inputs": {
       "btc_usd": {
-        "value": 59705.675,
+        "value": 49116.72,
         "unit": "usd",
-        "as_of": "2026-12-02",
+        "as_of": "2026-12-24",
         "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-        "fetched_at": "2026-12-02T11:21:43Z",
+        "fetched_at": "2026-12-24T23:09:56Z",
         "reason": null
       },
       "btc_record_usd": {
         "value": 126080.0,
         "unit": "usd",
-        "as_of": "2026-12-02",
+        "as_of": "2026-12-24",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-02T11:21:43Z",
+        "fetched_at": "2026-12-24T23:09:56Z",
         "reason": null
       },
       "btc_held": {
-        "value": 852500.0,
+        "value": 855000.0,
         "unit": "btc",
-        "as_of": "2026-12-02",
+        "as_of": "2026-12-24",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-02T11:21:43Z",
+        "fetched_at": "2026-12-24T23:09:56Z",
         "reason": null
       },
       "cash_usd": {
-        "value": 4526053925,
+        "value": 4737724584,
         "unit": "usd",
-        "as_of": "2026-12-02",
+        "as_of": "2026-12-24",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-02T11:21:43Z",
+        "fetched_at": "2026-12-24T23:09:56Z",
         "reason": null,
         "formula": "totalReserve - btcNav (the dashboard's dollars on hand)"
       }

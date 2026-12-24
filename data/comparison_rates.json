@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-20",
-  "fetched_at": "2026-12-20T17:31:24Z",
+  "date": "2026-12-24",
+  "fetched_at": "2026-12-24T23:09:57Z",
   "note": "Comparison rates for idle cash, each from its own public page with its own date. A rate that could not be refreshed keeps its last good value and date and is marked stale.",
   "rates": [
     {
@@ -35,9 +35,9 @@
       "yield_pct": {
         "value": 4.6,
         "unit": "pct",
-        "as_of": "2026-12-20",
+        "as_of": "2026-12-24",
         "source": "https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/",
-        "fetched_at": "2026-12-20T17:31:24Z",
+        "fetched_at": "2026-12-24T23:09:57Z",
         "stale": false,
         "reason": null
       }
@@ -46,11 +46,11 @@
       "id": "cd12_top",
       "label": "12-month CD, top widely available",
       "yield_pct": {
-        "value": 4.85,
+        "value": 4.9,
         "unit": "pct",
-        "as_of": "2026-12-20",
+        "as_of": "2026-12-24",
         "source": "https://www.bankrate.com/banking/cds/best-1-year-cd-rates/",
-        "fetched_at": "2026-12-20T17:31:24Z",
+        "fetched_at": "2026-12-24T23:09:57Z",
         "stale": false,
         "reason": null
       }
@@ -72,11 +72,11 @@
       "id": "mmf_spaxx",
       "label": "Money market fund (Fidelity SPAXX, 7-day yield)",
       "yield_pct": {
-        "value": 3.77,
+        "value": 3.79,
         "unit": "pct",
-        "as_of": "2026-12-18",
+        "as_of": "2026-12-23",
         "source": "https://www.fidelity.com/investing/cash-management",
-        "fetched_at": "2026-12-20T17:31:24Z",
+        "fetched_at": "2026-12-24T23:09:57Z",
         "stale": false,
         "reason": null
       }
@@ -85,11 +85,11 @@
       "id": "tbill_4w",
       "label": "4-week Treasury bill",
       "yield_pct": {
-        "value": 4.2,
+        "value": 4.23,
         "unit": "pct",
-        "as_of": "2026-12-18",
+        "as_of": "2026-12-24",
         "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202612",
-        "fetched_at": "2026-12-20T17:31:24Z",
+        "fetched_at": "2026-12-24T23:09:57Z",
         "stale": false,
         "reason": null
       }
@@ -98,11 +98,11 @@
       "id": "muni_mub",
       "label": "Municipal bond fund (iShares MUB, 30-day SEC yield)",
       "yield_pct": {
-        "value": 3.98,
+        "value": 4.03,
         "unit": "pct",
-        "as_of": "2026-12-17",
+        "as_of": "2026-12-23",
         "source": "https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf-mub",
-        "fetched_at": "2026-12-20T17:31:24Z",
+        "fetched_at": "2026-12-24T23:09:57Z",
         "stale": false,
         "reason": null
       }
@@ -116,7 +116,7 @@
         "unit": "pct",
         "as_of": "2026-12-10",
         "source": "https://robinhood.com/us/en/support/articles/cash-program-interest-rate/",
-        "fetched_at": "2026-12-20T17:31:24Z",
+        "fetched_at": "2026-12-24T23:09:57Z",
         "stale": false,
         "reason": null
       }
