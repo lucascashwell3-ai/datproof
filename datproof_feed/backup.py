@@ -13,7 +13,7 @@ import datetime as dt
 
 KEEP = ("close_usd", "stated_rate_pct", "avg_volume_30d")
 SETTLED = dt.timedelta(hours=1)     # a quote this old no longer moves: the session is over
-BAR_CLOSED = dt.timedelta(hours=17)  # a daily bar is stamped midnight New York; 17 hours on, the session is over
+SESSION_OVER = dt.time(21, 15)       # UTC; 4:15 pm New York in winter, 5:15 in summer
 
 
 def _utc() -> dt.datetime:
@@ -29,7 +29,7 @@ def strive_bars(agg: dict, sym: str, now: dt.datetime | None = None) -> list[tup
         close = float(b["c"])
         if not 1 < close < 10_000:
             raise ValueError(f"{sym} close {close} out of range")
-        if now - at >= BAR_CLOSED:
+        if now >= dt.datetime.combine(at.date(), SESSION_OVER, dt.timezone.utc):
             out.append((at.date(), close, int(round(float(b["v"])))))
     if not out:
         raise ValueError(f"no {sym} price bars")

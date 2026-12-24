@@ -182,7 +182,9 @@ def test_a_gap_in_the_daily_record_is_never_papered_over(tmp_path):
     day_run(site, TODAY, fail=SOURCES["nasdaq"])
     one = json.loads((site / "v1" / "instrument" / "STRC.json").read_text())
     assert one["close_usd"]["value"] == 99.91, "the price itself moves on"
-    assert one["closes"]["rows"][-1][0] < "2026-11-06", "the record stops at its last unbroken day"
+    assert one["closes"]["rows"][-1][0] == "2026-11-05", "the record stops at its last unbroken day"
+    page = (site / "index.html").read_text()
+    assert "to 5 Nov 2026 (STRC) and 13 Nov 2026 (SATA)." in page and ", closes to 5 Nov 2026" in page
 
 
 def test_a_session_still_open_is_not_a_close():
@@ -229,6 +231,14 @@ def test_a_dry_run_falls_back_to_the_real_published_days(tmp_path, capsys):
     build.main(["--dry-run", "--out", str(site / "v1"), "--date", TODAY.isoformat()], fetch=fake_fetch(fail="api.nasdaq.com"))
     status = json.loads(capsys.readouterr().out)
     assert "STRC.avg_volume_30d" in status["kept"]
+
+
+def test_a_mixed_past_year_is_not_called_less_return():
+    from tests.test_feed_pages import loaded, make_feed
+    feed = loaded(make_feed())
+    assert pages.lift_head(feed).startswith("More return,")
+    ins_of(feed, "SATA")["sharpe"]["example"]["extra_return_points"] = -2.3
+    assert pages.lift_head(feed) == "More return with one, less with another"
 
 
 # ---------- the daily job: no test stands between the sources and the published files ----------

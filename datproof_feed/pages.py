@@ -366,7 +366,15 @@ def panels_note(feed: dict) -> str:
     yrs = [past_year(i) for i in lead(feed) if past_year(i)]
     if not yrs:
         return ""
-    return f"Past year: {day(yrs[0]['from'])} to {day(yrs[0]['to'])}."
+    ends = {i["ticker"]: past_year(i)["to"] for i in lead(feed) if past_year(i)}
+    return f"Past year: {day(yrs[0]['from'])} to {ends_text(ends)}."
+
+
+def ends_text(ends: dict[str, str]) -> str:
+    """The day a record ends; by stock when they differ (one source can fall behind another)."""
+    if len(set(ends.values())) == 1:
+        return day(next(iter(ends.values())))
+    return names([f"{day(d)} ({t})" for t, d in ends.items()])
 
 
 def rows(feed: dict) -> list[dict]:
@@ -614,8 +622,8 @@ def odds_table(feed: dict) -> tuple[str, str]:
         body_note = "No record yet" + (f"; 3-month results begin around {day(c['first_results_around'])}" if c.get("first_results_around") else "") + "."
         table = table.replace("</tbody>", f'<tr class="od-none"><th scope="row" class="od-tk">{e(t)}</th><td colspan="{len(SPANS)}"><span class="od-s">{e(body_note)}</span></td></tr></tbody>')
     last = rws[0][1][0]
-    ends = [cl[-1][0] for cl in (feed["_closes"].get(t) for t, _ in rws) if cl]
-    note = f"Closes from {day(last['closes_from'])} to {day(min(ends) if ends else feed['date'])}."
+    ends = {t: feed["_closes"][t][-1][0] for t, _ in rws if feed["_closes"].get(t)}
+    note = f"Closes from {day(last['closes_from'])} to {ends_text(ends) if ends else day(feed['date'])}."
     tb = (bench(feed, "tbill_4w") or {}).get("yield_pct") or {}
     if tb.get("stale") and tb.get("as_of"):
         note += f" T-bill rate as of {day(tb['as_of'])}."
@@ -644,6 +652,8 @@ def lift_head(feed: dict) -> str:
     if not rs:
         return "Idle cash at work"
     lo, hi = min(r["extra"] for r in rs), max(r["extra"] for r in rs)
+    if lo < 0 < hi:
+        return "More return with one, less with another"
     pts = f"{rnd(lo)}" if rnd(lo) == rnd(hi) else f"{rnd(lo)} to {rnd(hi)}"
     bot = rs[0]["ex"].get("bot_sharpe", 1.0)
     if all(abs(r["lo"] - bot) <= LEVEL and abs(r["hi"] - bot) <= LEVEL for r in rs):
@@ -850,6 +860,9 @@ def risk_items(feed: dict) -> list[tuple[str, str]]:
             s = f"{x['ticker']} {pct(x['pct'])} ({day(x['hi'][0])} to {day(x['lo'][0])})"
             if x["n"] < MIN_RECORD:
                 s += f", trading since {day(x['from'])}"
+            priced = (inst(feed, x["ticker"]).get("close_usd") or {}).get("as_of") or ""
+            if x["last"][0] < priced:
+                s += f", closes to {day(x['last'][0])}"
             parts.append(s)
         out.append(("Prices fall.", "Largest fall from a high close in the past year: " + "; ".join(parts) + "."))
     var = [i["ticker"] for i in lead(feed) if rate_kind(i) == "variable"]
