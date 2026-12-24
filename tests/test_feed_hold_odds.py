@@ -209,6 +209,23 @@ def test_declared_pay_date_wins_over_the_projection():
     assert o["pay_in_hold"] is True and o["pay_in_hold_basis"] == "declared next pay date 2026-11-20"
 
 
+def no_dates(schedule):
+    return {**quarterly(), "schedule": schedule, "next_pay_date": None, "payments": {"last_paid": None}}
+
+
+def test_missing_pay_dates_never_read_as_zero_income():
+    """24 December 2026: no dividend records came in, and every payer showed $0 of income for a year."""
+    def one(schedule, days):
+        return cmp.compare(feed_of(no_dates(schedule)), 10000, days, 100, ALL)["options"][0]
+    daily = one("every business day", 90)
+    assert daily["pay_in_hold"] is True and daily["est_income_usd"] > 0
+    assert one("quarterly", 365)["est_income_usd"] > 0
+    short = one("quarterly", 30)
+    assert short["pay_in_hold"] is None and short["est_income_usd"] is None
+    assert short["est_income_reason"].startswith("cannot tell")
+    assert one(None, 365)["est_income_usd"] is None
+
+
 def test_month_arithmetic_keeps_month_ends():
     d = dt.date.fromisoformat
     assert cmp._add_months(d("2026-09-30"), 3) == d("2026-12-31")

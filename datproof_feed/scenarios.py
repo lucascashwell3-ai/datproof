@@ -58,11 +58,12 @@ METHOD = {
                                        "has no rate history, so this is not what the benchmark actually "
                                        "paid over the window, and no lowest point is worked out",
         "skipped window": "a window is skipped, with the reason, when the instrument's daily closes do "
-                          "not reach back to the window's start",
+                          "not reach back to the window's start, or stop more than "
+                          f"{cmp.HISTORY_LAG_DAYS} business days before its last close",
     },
     "situations": "each situation runs the compare function with its amount and days, every kind the "
                   "feed knows and no drop limit, so every option with a yield appears with its worst "
-                  "drop beside it and the benchmarks always included; then the look-back for the same "
+                  "drop beside it, in the feed's fixed order, and the benchmarks always included; then the look-back for the same "
                   "amount and days",
     "coverage": COVERAGE_LEFT_OUT,
     "limits": ["Past results do not predict future results.",
@@ -104,6 +105,10 @@ def lookback_instrument(ins: dict, end: dt.date, days: int, amount: float) -> di
     window = [r for r in rows if r[0] >= start]
     if not window:
         return _skip(base, f"the newest daily close, {rows[-1][0].isoformat()}, is older than the {days}-day window")
+    last_close = _day((ins.get("close_usd") or {}).get("as_of") or end)
+    if cmp.business_days_between(rows[-1][0], min(last_close, end)) > cmp.HISTORY_LAG_DAYS:
+        return _skip(base, f"daily closes stop at {rows[-1][0].isoformat()}, before the last close on "
+                           f"{last_close.isoformat()}: a result would leave out the price moves since")
     (d0, c0), (d1, c1) = window[0], rows[-1]
     shares = math.floor(amount / c0)
     if shares == 0:
@@ -161,10 +166,18 @@ def lookback(feed: dict, days: int, amount: float = LOOKBACK_AMOUNT) -> dict:
                            if b.get("kind") in RATE_BENCHMARKS]}
 
 
+def _feed_order(today: dict, feed: dict) -> dict:
+    """The same rows in the feed's fixed order, so the published situations never read as a ranking."""
+    order = {i["ticker"]: n for n, i in enumerate(feed.get("instruments", []))}
+    options = sorted(today["options"], key=lambda o: order[o["ticker"]])
+    lines = [cmp.summary_line(o["ticker"], o["hold_odds"], _day(feed["date"])) for o in options if o["hold_odds"]]
+    return {**today, "options": options, "summary": lines}
+
+
 def situation(feed: dict, s: dict) -> dict:
     return {"id": s["id"], "title": s["title"],
             "inputs": {"amount_usd": s["amount_usd"], "days": s["days"]},
-            "today": cmp.compare(feed, s["amount_usd"], s["days"], NO_DROP_LIMIT, list(cmp.KINDS)),
+            "today": _feed_order(cmp.compare(feed, s["amount_usd"], s["days"], NO_DROP_LIMIT, list(cmp.KINDS)), feed),
             "past": lookback(feed, s["days"], s["amount_usd"])}
 
 

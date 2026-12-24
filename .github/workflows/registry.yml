@@ -29,18 +29,8 @@ jobs:
         run: GOBIN="$RUNNER_TEMP" go install "$PUBLISHER"
       - name: Check server.json
         run: '"$RUNNER_TEMP/publisher" validate'
-      - name: Check that the hosted plug-in answers and its figures are fresh
-        run: |
-          curl -fsS -m 60 -X POST https://mcp.datproof.com/mcp -H 'Content-Type: application/json' \
-            -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"check","arguments":{"ticker":"STRC","limits":{"max_age_business_days":2}}}}' \
-            -o reply.json
-          python3 - <<'PY'
-          import json
-          out = json.loads(json.load(open("reply.json"))["result"]["content"][0]["text"])
-          age = next(c for c in out["checks"] if c["id"] == "feed_age")
-          print("feed date", out["feed_date"], "-", age["result"])
-          raise SystemExit(0 if age["result"] == "pass" else "the feed is too old to list")
-          PY
+      - name: Check the hosted plug-in is this version, fresh, and complete
+        run: python3 scripts/listing_gate.py
       - name: Publish
         if: inputs.publish && github.ref == 'refs/heads/main'
         run: |

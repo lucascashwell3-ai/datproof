@@ -6,7 +6,9 @@ import pathlib
 
 import pytest
 
-from datproof_feed import pages, server
+from datproof_feed import pages, publish, server
+from scripts import listing_gate
+from tests.test_feed_server import SNAP
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LISTING = json.loads((ROOT / "server.json").read_text())
@@ -45,3 +47,37 @@ def test_listing_workflow_runs_by_hand_and_publishes_only_when_asked():
     assert on["workflow_dispatch"]["inputs"]["publish"]["default"] is False
     runs = [s for s in doc["jobs"]["list"]["steps"] if '" publish' in str(s.get("run", "")) or "login" in str(s.get("run", ""))]
     assert len(runs) == 1 and "inputs.publish" in runs[0]["if"] and "refs/heads/main" in runs[0]["if"]
+
+
+# ---------- the gate the workflow runs before it publishes ----------
+
+@pytest.fixture
+def ask(tmp_path, monkeypatch):
+    """The plug-in on a feed dated today whose closes reach the last close."""
+    import datetime as dt
+    publish.publish(SNAP, tmp_path, None)
+    f = tmp_path / "instruments.json"
+    doc = json.loads(f.read_text())
+    for i in doc["instruments"]:
+        i["closes_to"] = i["close_usd"]["as_of"]
+    f.write_text(json.dumps(doc))
+    monkeypatch.setenv("DATPROOF_FEED", str(tmp_path))
+    monkeypatch.setattr(server, "_today", lambda: dt.date.fromisoformat(SNAP["date"]))
+    return lambda method, params: server.handle({"jsonrpc": "2.0", "id": 1, "method": method, "params": params})["result"]
+
+
+def test_gate_passes_a_fresh_plugin(ask):
+    assert listing_gate.problems(ask) == []
+
+
+def test_planted_faults_stop_the_listing(ask, tmp_path, monkeypatch):
+    import datetime as dt
+    monkeypatch.setitem(server.SERVER_INFO, "version", "0.9")
+    monkeypatch.setattr(server, "_today", lambda: dt.date.fromisoformat(SNAP["date"]) + dt.timedelta(days=9))
+    doc = json.loads((tmp_path / "instruments.json").read_text())
+    doc["instruments"][0]["closes_to"] = "2020-01-01"
+    (tmp_path / "instruments.json").write_text(json.dumps(doc))
+    (tmp_path / "changes.json").unlink()
+    bad = " | ".join(listing_gate.problems(ask))
+    for word in ("version 0.9", "changes failed", "too old", "past results stop at 2020-01-01"):
+        assert word in bad

@@ -38,6 +38,8 @@ EXAMPLE = {"bot_sharpe": 1.0, "cash_share": 0.6, "slice_of_cash": 1.0, "bot_swin
            "correlation": 0.0}
 PAST_YEAR_DAYS = 360  # closes reaching back this far are described as "the past year"
 PROJECT_MONTHS = {"monthly": 1, "quarterly": 3}
+# the longest wait for a payment when only the stated schedule is known (weekends and a holiday included)
+SCHEDULE_DAYS = {"every business day": 5, "monthly": 31, "quarterly": 92}
 
 SHORT_HISTORY_DAYS = 90
 THIN_TRADING_SHARE = 0.01
@@ -65,10 +67,12 @@ METHOD = {
                     "or 4 days once a security pays daily)",
         "est_income_usd": "round(amount_usd * yield_pct / 100 * days / 365, 2): simple interest at "
                           "today's yield, before tax and fees, ignoring any change in price. It is 0, with "
-                          "est_income_reason, when no payment lands inside the days (see pay_in_hold)",
+                          "est_income_reason, when no payment lands inside the days, and null, with the reason, "
+                          "when the feed cannot tell (see pay_in_hold)",
         "pay_in_hold": "true when the declared next pay date falls within the days. With no declared date, "
                        "a monthly or quarterly payer's next pay date is projected from its last pay date by "
-                       "its schedule (pay_in_hold_basis says which)",
+                       "its schedule (pay_in_hold_basis says which). With no pay dates in the feed, it is true "
+                       "when the days cover a full period of the stated schedule, and null when they do not",
         "hold_odds": f"from the daily closes and dividends in the feed: start at each day's close, hold the "
                      f"asked number of calendar days, end at the last close on or before the last day. "
                      f"Result = (end close - start close + dividends with an ex-date after the start day "
@@ -209,9 +213,10 @@ def _add_months(d: dt.date, n: int) -> dt.date:
     return dt.date(y, m, last if month_end else min(d.day, last))
 
 
-def pay_in_hold(ins: dict, as_of: dt.date, days: int) -> tuple[bool, str]:
+def pay_in_hold(ins: dict, as_of: dt.date, days: int) -> tuple[bool | None, str]:
     """Does a payment land within `days`? The declared next pay date if there is one; otherwise a
-    monthly or quarterly payer's next date projected from its last pay date."""
+    monthly or quarterly payer's next date projected from its last pay date. With neither, a stated
+    schedule still answers when a full period fits in the days; None means the feed cannot tell."""
     end = as_of + dt.timedelta(days=days)
     nxt = ins.get("next_pay_date")
     if nxt:
@@ -223,7 +228,11 @@ def pay_in_hold(ins: dict, as_of: dt.date, days: int) -> tuple[bool, str]:
         while d <= as_of:
             d = _add_months(d, PROJECT_MONTHS[sched])
         return d <= end, f"next pay date {d.isoformat()} projected from the {sched} schedule (last paid {last})"
-    return False, "no declared or projected pay date"
+    if sched in SCHEDULE_DAYS:
+        if days >= SCHEDULE_DAYS[sched]:
+            return True, f"stated schedule: pays {sched}; no pay date is in today's feed"
+        return None, f"cannot tell: pays {sched}, and no pay date is in today's feed"
+    return None, "cannot tell: no declared or projected pay date is in today's feed"
 
 
 def _share(k: int, n: int) -> float:
@@ -518,8 +527,9 @@ def compare(feed: dict, amount_usd: float, days: int, max_drop_pct: float, kinds
             flags = _order(flags + ["no_hold_odds"])
         options.append({
             "ticker": ins["ticker"], "name": ins.get("name"), "kind": ins["kind"],
-            "yield_pct": y, "est_income_usd": _income(amount_usd, y, days) if pays else 0,
-            "est_income_reason": None if pays else f"no payment lands inside the {days} days: {basis}",
+            "yield_pct": y, "est_income_usd": _income(amount_usd, y, days) if pays else None if pays is None else 0,
+            "est_income_reason": (None if pays else basis if pays is None
+                                  else f"no payment lands inside the {days} days: {basis}"),
             "pay_in_hold": pays, "pay_in_hold_basis": basis,
             "worst_drop_pct": round(_v(ins["worst_drop_pct"]), 3),
             "hold_odds": odds, "hold_odds_reason": why, "profile": _profile(ins),
@@ -578,6 +588,47 @@ def _rate_node(feed: dict, rid: str):
     return None
 
 
+HISTORY_LAG_DAYS = 2  # business days the daily closes may trail the last close before a reader is told
+
+
+def business_days_between(a: dt.date, b: dt.date) -> int:
+    """Weekdays after a, up to and including b (market holidays are not taken out)."""
+    n, d = 0, a
+    while d < b:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5:
+            n += 1
+    return n
+
+
+def history(ins: dict) -> dict:
+    """The last day in the daily closes that every past result is worked out from, and a warning when the
+    last close is newer: a fall in between is then missing from the past results. The last close can come
+    from another source, so its own date says nothing about the closes behind it."""
+    rows = (ins.get("closes") or {}).get("rows") or []
+    to = ins.get("closes_to") or (str(rows[-1][0])[:10] if rows else None) or (ins.get("sharpe") or {}).get("to")
+    out = {"closes_to": to, "warning": None}
+    last = (ins.get("close_usd") or {}).get("as_of")
+    try:
+        behind = business_days_between(dt.date.fromisoformat(str(to)[:10]), dt.date.fromisoformat(str(last)[:10]))
+    except ValueError:
+        out["warning"] = "the feed does not say where its daily closes end, so past results may be out of date"
+        return out
+    if behind > HISTORY_LAG_DAYS:
+        out["warning"] = (f"past results stop at {to}, the last daily close in the feed; price moves after that day, "
+                          f"up to {last}, are not in them")
+    return out
+
+
+def yield_origin(ins: dict) -> dict:
+    """The date and sources of a yield worked out from the stated rate and the last close."""
+    parts = [ins.get(k) for k in ("stated_rate_pct", "close_usd")]
+    parts = [p for p in parts if isinstance(p, dict)]
+    dates = [str(p["as_of"])[:10] for p in parts if p.get("as_of")]
+    return {"as_of": min(dates) if len(dates) == 2 else None,
+            "source": list(dict.fromkeys(p["source"] for p in parts if p.get("source"))) or None}
+
+
 def situation(feed: dict, amount_usd=None, hold=None, sits_in=None) -> dict:
     """The 'your situation' rows: identical for each of STRC, SATA and SATS, in fixed order.
     Used by the tool server and by the page (whose default case is written into the HTML)."""
@@ -613,7 +664,12 @@ def situation(feed: dict, amount_usd=None, hold=None, sits_in=None) -> dict:
             past = {"days": days, "holds": odds.get("holds"), "ahead_pct": odds.get("ahead_pct"),
                     "median_pct": odds.get("median_pct"), "worst_pct": odds.get("worst_pct"),
                     "bought_from": odds.get("bought_from"), "bought_to": odds.get("bought_to"),
-                    "basis": "dividends plus price change"}
+                    "basis": "dividends plus price change",
+                    "not_counted": f"buys after {odds.get('bought_to')}: they have not been held {days} days yet"}
+        hist, origin, drop = history(ins), yield_origin(ins), ins.get("worst_drop_pct") or {}
+        past["closes_to"] = hist["closes_to"]
+        if hist["warning"]:
+            past["warning"] = hist["warning"]
         links = []
         for b in buy.get("brokers") or []:
             c = (b.get("tickers") or {}).get(t)
@@ -621,11 +677,15 @@ def situation(feed: dict, amount_usd=None, hold=None, sits_in=None) -> dict:
                 links.append({"broker": b["name"], "url": c.get("url"), "checked_on": c.get("checked_on")})
         cols.append({
             "ticker": t, "issuer": ins.get("issuer"),
-            "yield_pct": yv, "yield_as_of": y.get("as_of"), "yield_source": y.get("source"),
+            "yield_pct": yv, "yield_as_of": y.get("as_of") or origin["as_of"],
+            "yield_source": y.get("source") or origin["source"],
             "dividends_usd": div, "dividends_basis": "dividends only, at today's yield, before tax",
             "cash_now_usd": cash_now,
             "difference_usd": round(div - cash_now, 2) if div is not None and cash_now is not None else None,
             "past_holds": past,
+            "past_year_fall": {"value_pct": drop.get("value"), "closes_to": hist["closes_to"],
+                               "warning": hist["warning"],
+                               "meaning": "largest fall from a high close to a later close, over the past year"},
             "close_usd": cv, "close_as_of": close.get("as_of"), "close_source": close.get("source"),
             "whole_shares": int(amount // cv) if cv else None,
             "price_vs_100_usd": round(cv - (ins.get("par_usd") or 100), 2) if cv is not None else None,

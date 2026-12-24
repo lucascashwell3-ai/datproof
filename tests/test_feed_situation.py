@@ -175,3 +175,33 @@ def test_the_page_check_catches_a_changed_figure_and_a_swapped_order():
     start = rendered.index("<!--feed:situation-->")
     swapped = rendered[:start] + rendered[start:].replace('<th scope="col">STRC<', '<th scope="col">SATX<', 1).replace('<th scope="col">SATA<', '<th scope="col">STRC<', 1)
     assert any(f.startswith("columns") for f in page_mismatches(swapped, feed))
+
+
+# ---------- every figure is dated, and past results that stop early say so ----------
+
+def test_each_yield_carries_its_date_and_sources(feed):
+    for c in compare.situation(feed)["columns"]:
+        ins = next(i for i in feed["instruments"] if i["ticker"] == c["ticker"])
+        assert c["yield_as_of"] == min(ins["stated_rate_pct"]["as_of"], ins["close_usd"]["as_of"])
+        assert set(c["yield_source"]) == {ins["stated_rate_pct"]["source"], ins["close_usd"]["source"]}
+
+
+def test_past_results_say_when_the_closes_stop_early(feed):
+    f = copy.deepcopy(feed)
+    for i in f["instruments"]:
+        i["closes_to"] = i["close_usd"]["as_of"]
+    assert not any("warning" in c["past_holds"] or c["past_year_fall"]["warning"]
+                   for c in compare.situation(f)["columns"])
+    f["instruments"][0]["closes_to"] = "2026-11-04"
+    strc, sata, _ = compare.situation(f)["columns"]
+    assert "2026-11-04" in strc["past_holds"]["warning"] and strc["past_year_fall"]["warning"]
+    assert "warning" not in sata["past_holds"]
+
+
+def test_published_feed_says_where_its_closes_end(tmp_path):
+    from datproof_feed import publish
+    from tests.test_feed_server import SNAP
+    publish.publish(SNAP, tmp_path, None)
+    for i in json.loads((tmp_path / "instruments.json").read_text())["instruments"]:
+        rows = (json.loads((tmp_path / "instrument" / f"{i['ticker']}.json").read_text()).get("closes") or {}).get("rows")
+        assert i.get("closes_to") == (rows[-1][0] if rows else None)
