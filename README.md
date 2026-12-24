@@ -16,7 +16,7 @@ no orders. Not advice.
 - **Plug-in for your AI agent, one command:**
 
 ```bash
-claude mcp add datproof -- uvx --from git+https://github.com/lucascashwell3-ai/datproof@bdab0e3250013783a6c5d9372dfe5ba0fb70ac80 datproof-mcp
+claude mcp add datproof -- uvx --from git+https://github.com/lucascashwell3-ai/datproof@6cd791f5b3fbdfaa5fd30cd266823a628a8d8da0 datproof-mcp
 ```
 
 - **Or use it without installing:** the hosted copy at `https://mcp.datproof.com/mcp` (streamable HTTP).
@@ -81,7 +81,7 @@ its source and date; a number that could not be fetched is empty, with the reaso
 
 ```bash
 # 1. Run the tool server for any MCP client (or, from a clone: python3 -m datproof_feed.server)
-uvx --from git+https://github.com/lucascashwell3-ai/datproof@bdab0e3250013783a6c5d9372dfe5ba0fb70ac80 datproof-mcp
+uvx --from git+https://github.com/lucascashwell3-ai/datproof@6cd791f5b3fbdfaa5fd30cd266823a628a8d8da0 datproof-mcp
 
 # 2. Optional: add the Claude Code skill that walks through the questions
 cp -r skills/park-idle-cash ~/.claude/skills/

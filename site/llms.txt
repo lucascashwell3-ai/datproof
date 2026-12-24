@@ -30,7 +30,7 @@ Figures below are from the feed dated 24 Dec 2026 and are rebuilt every day.
 
 ## Plug-in (MCP server)
 
-    claude mcp add datproof -- uvx --from git+https://github.com/lucascashwell3-ai/datproof@bdab0e3250013783a6c5d9372dfe5ba0fb70ac80 datproof-mcp
+    claude mcp add datproof -- uvx --from git+https://github.com/lucascashwell3-ai/datproof@6cd791f5b3fbdfaa5fd30cd266823a628a8d8da0 datproof-mcp
 
 Or use it without installing: the hosted copy at https://mcp.datproof.com/mcp (streamable HTTP, no sign-in, no key) is the same
 server with the same tools.
