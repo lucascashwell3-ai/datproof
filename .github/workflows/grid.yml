@@ -41,6 +41,8 @@ jobs:
       red: ${{ steps.health2.outputs.red || steps.health.outputs.red }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: ${{ github.ref == 'refs/heads/main' && 1 || 0 }}  # a branch is compared with main below
 
       # A branch run must never push to main — only a scheduled/push run on main, or an explicit
       # dry_run=false dispatch on main, is a real run. Everything else pulls, builds, and checks
@@ -197,6 +199,14 @@ jobs:
             done
             if [ "$ok" != "1" ]; then echo "::error title=grid push failed::data not published after 3 attempts"; exit 1; fi
           fi
+      # A rehearsal of a branch also says whether it is only a repair to a source, with every healthy figure
+      # unchanged (datproof_feed/repair_check.py). It reports; it changes nothing.
+      - name: Repair check
+        if: env.DRY_RUN == 'true' && github.ref != 'refs/heads/main'
+        run: |
+          git worktree add -q --detach "$RUNNER_TEMP/main" origin/main
+          python -m datproof_feed.repair_check --live "$RUNNER_TEMP/main/site" --rehearsal "$RUNNER_TEMP/site" \
+            --base origin/main | tee -a "$GITHUB_STEP_SUMMARY" || true
       - name: Dry-run summary
         if: env.DRY_RUN == 'true'
         run: |
