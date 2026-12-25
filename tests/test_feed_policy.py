@@ -47,4 +47,10 @@ def test_the_policy_follows_the_counter_setting():
     off = rules(pages.render(feed, page, {})["index.html"])
     assert off["connect-src"] == off["script-src"] == ["'self'"]
     cf = rules(pages.render(feed, page, {"counter": {"provider": "cloudflare", "code": "0" * 32}})["index.html"])
-    assert "https://static.cloudflareinsights.com" in cf["script-src"] and "https://cloudflareinsights.com" in cf["connect-src"]
+    assert cf["script-src"] == ["'self'", "https://static.cloudflareinsights.com"]
+    assert cf["connect-src"] == ["'self'", "https://cloudflareinsights.com"]
+
+
+def test_a_script_closed_in_an_unusual_way_is_still_seen():
+    page = '<head><meta charset="utf-8"></head><script>one()</script ><SCRIPT>two()</SCRIPT\n><script src="a.js"></script>'
+    assert len([v for v in rules(policy.add(page))["script-src"] if v.startswith("'sha256-")]) == 2

@@ -9,17 +9,39 @@ from __future__ import annotations
 import base64
 import hashlib
 import re
+from html.parser import HTMLParser
 
 FONTS = {"https://fonts.googleapis.com": "https://fonts.gstatic.com", "https://api.fontshare.com": "https://cdn.fontshare.com"}
-SCRIPT = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S | re.I)
 TAG = re.compile(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">\n')
 CHARSET = '<meta charset="utf-8">'
 
 
+class _Scripts(HTMLParser):
+    """Collects the code of each script written into the page. Data (JSON-LD) never runs, so it is left out."""
+
+    def __init__(self, html: str):
+        super().__init__()
+        self.code, self.inside = [], False
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        given = dict(attrs)
+        self.inside = tag == "script" and "src" not in given and given.get("type") != "application/ld+json"
+        if self.inside:
+            self.code.append("")
+
+    def handle_data(self, data):
+        if self.inside:
+            self.code[-1] += data
+
+    def handle_endtag(self, tag):
+        self.inside = False
+
+
 def _written_in(html: str) -> list[str]:
-    """The fingerprint of each script written into the page. Data (JSON-LD) never runs, so it needs none."""
-    code = [body for attrs, body in SCRIPT.findall(html) if "src=" not in attrs and "application/ld+json" not in attrs]
-    return ["'sha256-" + base64.b64encode(hashlib.sha256(c.encode()).digest()).decode() + "'" for c in code]
+    """The fingerprint of each script written into the page."""
+    return ["'sha256-" + base64.b64encode(hashlib.sha256(c.encode()).digest()).decode() + "'" for c in _Scripts(html).code]
 
 
 def policy(html: str) -> str:
