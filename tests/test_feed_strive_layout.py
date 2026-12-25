@@ -47,7 +47,7 @@ def test_the_new_layout_gives_mondays_closes_and_rate(tmp_path):
     snap = monday(tmp_path, NEW)
     for t, close in CLOSES.items():
         c = of(snap, t)["close_usd"]
-        assert (c["value"], c["as_of"], c["stale"]) == (close, "2026-11-16", False) and "strive.com" in c["source"]
+        assert (c["value"], c["as_of"], c["stale"]) == (close, "2026-11-16", False) and c["source"].startswith("https://strive.com/")
         assert of(snap, t)["closes"]["rows"][-1] == ["2026-11-16", close]
     rate = of(snap, "SATA")["stated_rate_pct"]
     assert rate["value"] == 13.0 and "kept" not in rate
