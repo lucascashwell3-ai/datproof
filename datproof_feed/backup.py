@@ -16,6 +16,7 @@ import json
 import pathlib
 
 from datproof_feed import market_days
+from datproof_feed.strive_sata import price_bars
 
 KEEP = ("close_usd", "stated_rate_pct", "avg_volume_30d")
 SETTLED = dt.timedelta(minutes=30)  # a quote this old no longer moves: the session is over
@@ -36,20 +37,14 @@ def fills(kind: str, sym: str) -> list | dict:
         return []
 
 
-def strive_bars(agg: dict, sym: str, now: dt.datetime | None = None) -> list[tuple[dt.date, float, int]]:
-    """(date, close, volume) from Strive's daily bars, newest first; a session still open is left out."""
+def strive_bars(agg: dict, sym: str, now: dt.datetime | None = None) -> list[tuple]:
+    """(date, close, volume) from Strive's daily bars, newest first; a session still open is left out. Without the
+    volume, (date, close), when any bar lacks it: an average over part of the days would be wrong."""
     now = now or _utc()
-    out = []
-    for b in ((agg.get("data") or {}).get("preferredStockAggregates") or {}).get(sym) or []:
-        at = dt.datetime.fromtimestamp(b["t"] / 1000, dt.timezone.utc)
-        close = float(b["c"])
-        if not 1 < close < 10_000:
-            raise ValueError(f"{sym} close {close} out of range")
-        if now >= dt.datetime.combine(at.date(), SESSION_OVER, dt.timezone.utc):
-            out.append((at.date(), close, int(round(float(b["v"])))))
+    out = [r for r in price_bars(agg, sym) if now >= dt.datetime.combine(r[0], SESSION_OVER, dt.timezone.utc)]
     if not out:
         raise ValueError(f"no {sym} price bars")
-    return sorted(out, reverse=True)
+    return out if all(v is not None for *_, v in out) else [r[:2] for r in out]
 
 
 def strategy_closes(kpi: list | dict, now: dt.datetime | None = None) -> list[tuple[dt.date, float]]:
@@ -100,6 +95,14 @@ def follows(last: dt.date, new: dt.date) -> bool:
 
 def agree(a: float, b: float) -> bool:
     return abs(a / b - 1) <= AGREE
+
+
+def same_series(new: list, published: list) -> bool:
+    """False when three or more days are in both lists and most of their closes differ: `new` is not this
+    instrument's close, whatever its source calls it."""
+    was = dict(r[:2] for r in published)
+    shared = [agree(r[1], was[r[0]]) for r in new if r[0] in was]
+    return len(shared) < 3 or 2 * sum(shared) >= len(shared)
 
 
 def strive_paid(doc: dict) -> tuple[list[tuple[dt.date, float]], dict[str, dict]]:

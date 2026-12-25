@@ -665,6 +665,7 @@ def _backup_prices(sym: str, inst: dict, old: dict | None, why: str, today: dt.d
     try:
         theirs, source, at = _issuer_closes(sym, today, d0, d1, get)
         check(not kept or theirs[0][0] >= market_days.before(kept[0][0]), f"{sym} close dated {theirs[0][0]}")
+        check(backup.same_series(theirs, kept), f"{sym}: the issuer's closes do not match those already published")
         close = num(theirs[0][1], "usd", theirs[0][0], source, at, today)
         if len(theirs[0]) == 3:
             vols = {r[0]: r[2] for r in theirs}
@@ -730,14 +731,11 @@ def _stated_rate(sym: str, today: dt.date, get, d1: str) -> dict:
     if sym == "SATA":
         from datproof_feed.strive_sata import parse_sata
         d0 = (today - dt.timedelta(days=7)).isoformat()
-        d14 = (today - dt.timedelta(days=14)).isoformat()
         d_next = (today + dt.timedelta(days=1)).isoformat()
         calc_url = STRIVE_CALC.format(d0=d0, d1=d_next)  # a one-day window fails at the source
         try:
             calc, at = get("strive", calc_url)
-            agg, _ = get("strive", STRIVE_AGG.format(d0=d14, d1=d_next))
-            base, _ = get("strive", STRIVE_BASE)
-            s = parse_sata(calc, agg, base, today)
+            s = parse_sata(calc, {}, {"data": {}}, today)  # the rate needs neither the prices nor the payment list
             return num(s["rate_pct"], "pct", dt.date.fromisoformat(s["shares_as_of"]), calc_url, at, today)
         except Exception as e:  # noqa: BLE001
             return missing(_err(e), calc_url, _now())
