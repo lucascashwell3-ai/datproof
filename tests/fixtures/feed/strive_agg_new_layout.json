@@ -1,0 +1,91 @@
+{
+ "success": true,
+ "data": {
+  "btcAggregates": [
+   {
+    "v": 25414.818648986944,
+    "vw": 69131.7383,
+    "o": 71369.9,
+    "c": 68380.2,
+    "h": 71515,
+    "l": 67468,
+    "t": 1794528000000,
+    "n": 2236540
+   }
+  ],
+  "stockAggregates": [],
+  "pulledAtTimestamp": 1794605200148,
+  "preferredHistory": [
+   {
+    "symbol": "SATA",
+    "bars": [
+     {
+      "session": "11/16/2026",
+      "closePrice": "$98.12",
+      "shares": "262,368"
+     },
+     {
+      "session": "11/13/2026",
+      "closePrice": "$97.73",
+      "shares": "262,368"
+     },
+     {
+      "session": "11/12/2026",
+      "closePrice": "$97.95",
+      "shares": "366,397"
+     },
+     {
+      "session": "11/11/2026",
+      "closePrice": "$97.16",
+      "shares": "270,450"
+     },
+     {
+      "session": "11/10/2026",
+      "closePrice": "$96.31",
+      "shares": "285,832"
+     },
+     {
+      "session": "11/09/2026",
+      "closePrice": "$97.77",
+      "shares": "254,643"
+     }
+    ]
+   },
+   {
+    "symbol": "SATS",
+    "bars": [
+     {
+      "session": "11/16/2026",
+      "closePrice": "$97.30",
+      "shares": "211,209"
+     },
+     {
+      "session": "11/13/2026",
+      "closePrice": "$96.92",
+      "shares": "211,209"
+     },
+     {
+      "session": "11/12/2026",
+      "closePrice": "$96.54",
+      "shares": "204,319"
+     },
+     {
+      "session": "11/11/2026",
+      "closePrice": "$96.39",
+      "shares": "146,971"
+     },
+     {
+      "session": "11/10/2026",
+      "closePrice": "$95.49",
+      "shares": "217,914"
+     },
+     {
+      "session": "11/09/2026",
+      "closePrice": "$95.50",
+      "shares": "259,605"
+     }
+    ]
+   }
+  ]
+ }
+}
