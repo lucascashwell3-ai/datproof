@@ -130,7 +130,7 @@ def test_nasdaq_down_uses_the_issuers_closes_and_keeps_the_record_whole(tmp_path
     assert day_run(site, NASDAQ_DAY) == (0, 0)
     before = {t: ins_of(published(site), t) for t in ("STRC", "SATA")}
     assert day_run(site, TODAY, fail=SOURCES["nasdaq"]) == (0, 0)
-    feed = published(site)
+    feed, whole = published(site), sources.gather(TODAY, fetch=fake_fetch())
     for t, close, host in (("STRC", 99.91, "api.strategy.com"), ("SATA", 97.73, "strive.com")):
         c = ins_of(feed, t)["close_usd"]
         assert (c["value"], c["as_of"], c["stale"]) == (close, "2026-11-13", False) and host in c["source"]
@@ -138,9 +138,10 @@ def test_nasdaq_down_uses_the_issuers_closes_and_keeps_the_record_whole(tmp_path
         assert one["closes"]["rows"][-1] == ["2026-11-13", close] and len(one["closes"]["rows"]) > 60
         assert one["hold_odds"]["30"]["holds"] >= before[t]["hold_odds"]["30"]["holds"]
         assert one["dividends"] and one["dividends_kept_from"] == NASDAQ_DAY.isoformat()
-        assert one["payments"]["in_a_row"] is None, "payments made since the last read are not assumed"
+        assert one["payments"] == ins_of(whole, t)["payments"], "the issuer's list gives the same count as Nasdaq's"
+        assert "dividends_reason" not in one
     page = (site / "index.html").read_text()
-    assert "to 13 Nov 2026." in page and "dividends in a row" not in page and pages.blank_parts(page) == []
+    assert "to 13 Nov 2026." in page and "dividends in a row" in page and pages.blank_parts(page) == []
 
 
 def test_strive_bars_equal_nasdaqs_closes_and_volume():
@@ -153,14 +154,14 @@ def test_strive_bars_equal_nasdaqs_closes_and_volume():
         assert all(nasdaq[d][0] == c and abs(nasdaq[d][1] - v) <= 1 for d, c, v in same)
 
 
-def test_every_price_source_down_keeps_the_last_close_with_its_date_and_goes_red(tmp_path):
+def test_every_price_source_down_keeps_the_last_close_with_its_date(tmp_path):
     site = site_in(tmp_path)
     assert day_run(site, NASDAQ_DAY) == (0, 0)
     good = ins_of(published(site), "STRC")["close_usd"]
 
     def nothing(url, headers=None, text=False):
         raise ConnectionError("source down")
-    assert build.main(["--out", str(site / "v1"), "--date", TODAY.isoformat()], fetch=nothing) == 1, "red, so it is seen"
+    assert build.main(["--out", str(site / "v1"), "--date", TODAY.isoformat()], fetch=nothing) == 0, "the page still gets its day"
     assert pages.main(["--site", str(site)]) == 0
     c = ins_of(published(site), "STRC")["close_usd"]
     assert (c["value"], c["as_of"], c["stale"]) == (good["value"], good["as_of"], True) and "source down" in c["kept"]["reason"]
@@ -168,7 +169,7 @@ def test_every_price_source_down_keeps_the_last_close_with_its_date_and_goes_red
     assert {"STRC.close_usd", "SATA.stated_rate_pct", "mmf_vmfxx.yield_pct"} <= set(kept)
     assert "STRC rate as of 13 Nov 2026" in (site / "index.html").read_text()
     # a second day down keeps the first day's date for when it began
-    assert build.main(["--out", str(site / "v1"), "--date", NEXT_DAY.isoformat()], fetch=nothing) == 1
+    assert build.main(["--out", str(site / "v1"), "--date", NEXT_DAY.isoformat()], fetch=nothing) == 0
     assert ins_of(published(site), "STRC")["close_usd"]["kept"]["since"] == TODAY.isoformat()
 
 
@@ -192,8 +193,9 @@ def test_a_session_still_open_is_not_a_close():
     kpi, agg = fetch("https://api.strategy.com/btc/strcKpiData"), fetch("https://strive.com/aggregates")
     at = dt.datetime(2026, 11, 13, 21, 0, tzinfo=dt.timezone.utc)
     with pytest.raises(ValueError, match="still open"):
-        backup.strategy_close(kpi, now=at + dt.timedelta(minutes=5))
-    assert backup.strategy_close(kpi, now=at + dt.timedelta(hours=2)) == (TODAY, 99.91)
+        backup.strategy_closes({**kpi[0], "priceVarVal": None}, now=at + dt.timedelta(minutes=5))
+    assert backup.strategy_closes(kpi, now=at + dt.timedelta(minutes=5)) == [(NASDAQ_DAY, 99.96)], "the day before is final"
+    assert backup.strategy_closes(kpi, now=at + dt.timedelta(hours=2)) == [(TODAY, 99.91), (NASDAQ_DAY, 99.96)]
     midday = dt.datetime(2026, 11, 13, 17, 0, tzinfo=dt.timezone.utc)
     assert backup.strive_bars(agg, "SATA", now=midday)[0][0] == NASDAQ_DAY
 

@@ -3,21 +3,37 @@
 Prices, volume and dividends come from Nasdaq. When Nasdaq does not answer:
   SATA, SATS              Strive's own daily bars (the same closes and volume, a year back)
   STRC, STRF, STRK, STRD  the last close on Strategy's own feed, added to the closes already published
-A figure with no second source keeps the last published one, with its own date, marked stale and "kept" with
-the reason. Nothing is estimated: a day missing between two closes is never filled in, so the daily record
-then stays at its last unbroken day while the price itself moves on.
+Dividends then come from the issuers' own lists (Strategy's feed, Strive's payment record), on top of the list
+already published. data/record_fills.json holds closes and declared dividends read from a named page for days no
+source covered. A figure with no second source keeps the last published one, with its own date, marked stale and
+"kept" with the reason. Nothing is estimated: when a session's close is missing, the daily record stops at the
+last unbroken day, and the closes after it wait in "pending" until the hole is filled.
 """
 from __future__ import annotations
 
 import datetime as dt
+import json
+import pathlib
+
+from datproof_feed import market_days
 
 KEEP = ("close_usd", "stated_rate_pct", "avg_volume_30d")
-SETTLED = dt.timedelta(hours=1)     # a quote this old no longer moves: the session is over
-SESSION_OVER = dt.time(21, 15)       # UTC; 4:15 pm New York in winter, 5:15 in summer
+SETTLED = dt.timedelta(minutes=30)  # a quote this old no longer moves: the session is over
+SESSION_OVER = market_days.SESSION_OVER
+AGREE = 0.005                        # two sources within half a percent say the same price
+FILLS_FILE = pathlib.Path(__file__).resolve().parents[1] / "data" / "record_fills.json"
 
 
 def _utc() -> dt.datetime:
     return dt.datetime.now(dt.timezone.utc)
+
+
+def fills(kind: str, sym: str) -> list | dict:
+    """The filled-in rows for one instrument; empty when there are none or the file cannot be read."""
+    try:
+        return json.loads(FILLS_FILE.read_text())[kind][sym]
+    except (OSError, ValueError, KeyError):
+        return []
 
 
 def strive_bars(agg: dict, sym: str, now: dt.datetime | None = None) -> list[tuple[dt.date, float, int]]:
@@ -36,37 +52,83 @@ def strive_bars(agg: dict, sym: str, now: dt.datetime | None = None) -> list[tup
     return sorted(out, reverse=True)
 
 
-def strategy_close(kpi: list | dict, now: dt.datetime | None = None) -> tuple[dt.date, float]:
-    """(date, last regular-session price) from Strategy's feed; refused while the session is open."""
+def strategy_closes(kpi: list | dict, now: dt.datetime | None = None) -> list[tuple[dt.date, float]]:
+    """The newest finished session's close from Strategy's feed and the one before it, newest first. The feed gives
+    the last price and its change from the previous close, so one missed day is recovered on the next. While a
+    session is open its price is not a close, and only the previous one is returned."""
     now = now or _utc()
     row = kpi[0] if isinstance(kpi, list) else kpi
     at = dt.datetime.fromisoformat(row["timeStampUtc"].replace("Z", "")).replace(tzinfo=dt.timezone.utc)
-    close = float(row["ufPrice"])
-    if not 1 < close < 10_000:
-        raise ValueError(f"close {close} out of range")
-    if now - at < SETTLED:
+    price = float(row["ufPrice"])
+    out = [(at.date(), price)] if now - at >= SETTLED else []
+    try:
+        change = abs(float(row["priceVarVal"]))
+        out.append((market_days.before(at.date()), round(price + (change if row["negative"] else -change), 2)))
+    except (KeyError, TypeError, ValueError):
+        pass  # the change is an extra; the price stands without it
+    if any(not 1 < c < 10_000 for _, c in out):
+        raise ValueError(f"close {price} out of range")
+    if not out:
         raise ValueError("the session is still open")
-    return at.date(), close
+    return out
 
 
 def kept_rows(old: dict | None) -> list[tuple[dt.date, float]]:
-    """The closes already published for one instrument, newest first."""
-    rows = ((old or {}).get("closes") or {}).get("rows") or []
+    """The closes already published for one instrument, with any waiting beyond a hole, newest first."""
+    closes = (old or {}).get("closes") or {}
+    rows = (closes.get("rows") or []) + (closes.get("pending") or [])
     return sorted(((dt.date.fromisoformat(str(d)[:10]), float(c)) for d, c in rows), reverse=True)
 
 
+def join(*lists) -> tuple[list[tuple[dt.date, float]], list[tuple[dt.date, float]]]:
+    """One daily record from several, the first list winning on a shared day: (unbroken rows, rows beyond the first
+    missing session), both newest first."""
+    seen: dict[dt.date, float] = {}
+    for rows in lists:
+        for d, c in rows:
+            seen.setdefault(d, c)
+    days = sorted(seen)
+    cut = next((i for i in range(1, len(days)) if not follows(days[i - 1], days[i])), len(days))
+    rows = [(d, seen[d]) for d in days]
+    return rows[:cut][::-1], rows[cut:][::-1]
+
+
 def follows(last: dt.date, new: dt.date) -> bool:
-    """True when no weekday lies between two closes, so adding `new` leaves no hole."""
-    days = [last + dt.timedelta(days=k) for k in range(1, (new - last).days)]
-    return new > last and all(d.weekday() >= 5 for d in days)
+    """True when no trading session lies between two closes, so adding `new` leaves no hole."""
+    return new > last and market_days.missed(last, new - dt.timedelta(days=1)) == 0
+
+
+def agree(a: float, b: float) -> bool:
+    return abs(a / b - 1) <= AGREE
+
+
+def strive_paid(doc: dict) -> tuple[list[tuple[dt.date, float]], dict[str, dict]]:
+    """Strive's payment record: SATA's payments made (pay date, amount), and for each ticker how many were paid and
+    when the last one was."""
+    t = doc["treasury"]
+    paid = [(dt.date.fromisoformat(r["payment_date"]), float(r["amount_per_share"]))
+            for r in t["sataDividends"]["paid"] if r.get("status") == "paid"]
+    counts = {k: v for k, v in t["dividends"].items() if isinstance(v, dict) and v.get("paid") and v.get("last")}
+    if not paid or any(not 0 < a < 5 for _, a in paid):
+        raise ValueError("payment record empty or out of range")
+    return sorted(paid), counts
+
+
+def add_payments(rows: list, more: list) -> list:
+    """`rows` of (ex, pay, amount) plus those of `more` whose pay date is not there yet."""
+    have = {p for _, p, _ in rows}
+    return sorted(rows + [r for r in more if r[1] not in have])
 
 
 def keep(new: dict | None, old: dict | None, today: str) -> dict | None:
-    """The last published figure in place of a missing one; the missing one when there is nothing to keep."""
+    """The last published figure in place of a missing one; the missing one when there is nothing to keep. One read
+    earlier the same day is simply still current."""
     if not isinstance(new, dict) or new.get("value") is not None:
         return new
     if not isinstance(old, dict) or old.get("value") is None or not (old.get("source") and old.get("fetched_at")):
         return new
+    if str(old["fetched_at"])[:10] == today and not old.get("kept"):
+        return old
     since = (old.get("kept") or {}).get("since") or today
     base = {k: v for k, v in old.items() if k not in ("held", "accepted_after_hold")}
     return {**base, "stale": True, "kept": {"since": since, "reason": new.get("reason")}}

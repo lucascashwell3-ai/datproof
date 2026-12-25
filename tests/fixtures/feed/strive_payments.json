@@ -1,0 +1,696 @@
+{
+ "ok": true,
+ "fetchedAt": "2026-11-13T22:00:00Z",
+ "treasury": {
+  "dividends": {
+   "source": "live",
+   "SATA": {
+    "paid": 111,
+    "last": "2026-11-13",
+    "next": "2026-11-16"
+   },
+   "SATS": {
+    "paid": 4,
+    "last": "2026-11-13",
+    "next": "2026-11-16"
+   }
+  },
+  "sataDividends": {
+   "source": "live",
+   "paid": [
+    {
+     "payment_date": "2026-11-13",
+     "rate": 0.13,
+     "amount_per_share": 0.0571,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-11-12",
+     "rate": 0.13,
+     "amount_per_share": 0.0571,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-11-10",
+     "rate": 0.13,
+     "amount_per_share": 0.0571,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-11-09",
+     "rate": 0.13,
+     "amount_per_share": 0.0571,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-11-06",
+     "rate": 0.13,
+     "amount_per_share": 0.0571,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-11-05",
+     "rate": 0.13,
+     "amount_per_share": 0.0571,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-11-04",
+     "rate": 0.13,
+     "amount_per_share": 0.0571,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-11-03",
+     "rate": 0.13,
+     "amount_per_share": 0.0571,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-11-02",
+     "rate": 0.13,
+     "amount_per_share": 0.0571,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-30",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-29",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-28",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-27",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-26",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-23",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-22",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-21",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-20",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-19",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-16",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-15",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-14",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-13",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-09",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-08",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-07",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-06",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-05",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-02",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-10-01",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-30",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-29",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-28",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-25",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-24",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-23",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-22",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-21",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-18",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-17",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-16",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-15",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-14",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-11",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-10",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-09",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-08",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-04",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-03",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-02",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-09-01",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-31",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-28",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-27",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-26",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-25",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-24",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-21",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-20",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-19",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-18",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-17",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-14",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-13",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-12",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-11",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-10",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-07",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-06",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-05",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-04",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-08-03",
+     "rate": 0.13,
+     "amount_per_share": 0.0516,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-31",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-30",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-29",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-28",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-27",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-24",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-23",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-22",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-21",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-20",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-17",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-16",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-15",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-14",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-13",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-10",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-09",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-08",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-07",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-06",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-02",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-07-01",
+     "rate": 0.13,
+     "amount_per_share": 0.0493,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-06-30",
+     "rate": 0.13,
+     "amount_per_share": 0.0542,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-06-29",
+     "rate": 0.13,
+     "amount_per_share": 0.0542,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-06-26",
+     "rate": 0.13,
+     "amount_per_share": 0.0542,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-06-25",
+     "rate": 0.13,
+     "amount_per_share": 0.0542,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-06-24",
+     "rate": 0.13,
+     "amount_per_share": 0.0542,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-06-23",
+     "rate": 0.13,
+     "amount_per_share": 0.0542,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-06-22",
+     "rate": 0.13,
+     "amount_per_share": 0.0542,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-06-18",
+     "rate": 0.13,
+     "amount_per_share": 0.0542,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-06-17",
+     "rate": 0.13,
+     "amount_per_share": 0.0542,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-06-16",
+     "rate": 0.13,
+     "amount_per_share": 0.0542,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-06-15",
+     "rate": 0.13,
+     "amount_per_share": 1.0833,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-05-15",
+     "rate": 0.13,
+     "amount_per_share": 1.0833,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-04-15",
+     "rate": 0.1275,
+     "amount_per_share": 1.0625,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-03-15",
+     "rate": 0.125,
+     "amount_per_share": 1.0417,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-02-15",
+     "rate": 0.1225,
+     "amount_per_share": 1.0208,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2026-01-15",
+     "rate": 0.1225,
+     "amount_per_share": 1.0208,
+     "status": "paid"
+    },
+    {
+     "payment_date": "2025-12-15",
+     "rate": 0.12,
+     "amount_per_share": 1.1333,
+     "status": "paid"
+    }
+   ],
+   "nextPending": "2026-11-16",
+   "current": {
+    "month": "2026-12",
+    "rate": 0.1325,
+    "amount_per_share": 0.0502
+   }
+  }
+ }
+}

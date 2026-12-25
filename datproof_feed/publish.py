@@ -212,22 +212,29 @@ def publish(snap: dict, out, prev: dict | None) -> None:
     if lean.get("comparison_rates"):
         from datproof_feed.compare import situation
         lean["situation_default"] = situation(lean)  # the worked example the page writes in
-    (out / "instruments.json").write_text(_dump(lean))
-    for ins in full:
-        (out / "instrument" / f"{ins['ticker']}.json").write_text(_dump({"date": snap["date"], **ins}))
-
     path = out / "changes.json"
     older = json.loads(path.read_text()) if path.exists() else []
     older = [c for c in older if c.get("date") != snap["date"]]
-    (out / "changes.json").write_text(_dump((diff(prev, snap) + older)[:MAX_CHANGES]))
-
     method = {**METHOD, "formulas": {**METHOD.get("formulas", {}), "payments_since": sources.PAYMENTS_SINCE_METHOD}}
-    (out / "method.json").write_text(_dump({**method, "scenarios": scenarios.METHOD}))
-    (out / "scenarios.json").write_text(_dump(scenarios.build(snap)))
+    # Every file is worked out before the first is written, so a failure leaves the last set whole.
+    files = {"instruments.json": lean,
+             **{f"instrument/{i['ticker']}.json": {"date": snap["date"], **i} for i in full},
+             "changes.json": (diff(prev, snap) + older)[:MAX_CHANGES],
+             "method.json": {**method, "scenarios": scenarios.METHOD},
+             "scenarios.json": scenarios.build(snap)}
+    for name, text in {name: _dump(doc) for name, doc in files.items()}.items():
+        (out / name).write_text(text)
+
+
+def newest_file(days_dir, date: str, before: bool = False) -> pathlib.Path | None:
+    """The newest day file of `date` (before=True: of any earlier day). A later build the same day is saved as
+    <date>-<HHMM>.json, which sorts after <date>.json."""
+    files = [p for p in pathlib.Path(days_dir).glob("????-??-??*.json")
+             if (p.stem[:10] < date if before else p.stem[:10] == date)]
+    return max(files, key=lambda p: p.stem) if files else None
 
 
 def previous_day(days_dir, date: str) -> dict | None:
     """The newest day file dated before `date`, or None."""
-    days_dir = pathlib.Path(days_dir)
-    names = sorted(p.name for p in days_dir.glob("????-??-??.json") if p.stem < date)
-    return json.loads((days_dir / names[-1]).read_text()) if names else None
+    f = newest_file(days_dir, date, before=True)
+    return json.loads(f.read_text()) if f else None

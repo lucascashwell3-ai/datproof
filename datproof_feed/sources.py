@@ -21,7 +21,7 @@ import os
 import re
 import statistics
 
-from datproof_feed import backup
+from datproof_feed import backup, market_days
 from datproof_feed.snapshot import derived, missing, num
 
 TICKERS = ("STRC", "SATA", "SATS", "STRF", "STRK", "STRD")
@@ -39,6 +39,7 @@ SECURITIES = {
 BROWSER_UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
                             "(KHTML, like Gecko) Chrome/128.0 Safari/537.36",
               "Accept": "application/json, text/plain, */*"}
+PLAIN_UA = {"User-Agent": "datproof-feed/1.0 (+https://datproof.com)", "Accept": "*/*"}
 NASDAQ_HEADERS = {**BROWSER_UA, "Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"}
 NASDAQ_DIVS = "https://api.nasdaq.com/api/quote/{sym}/dividends?assetclass=stocks"
 # Without fromdate/todate/limit the history endpoint returns at most a handful of rows.
@@ -49,6 +50,7 @@ STRATEGY_KPI = "https://api.strategy.com/btc/{sym}KpiData"
 STRIVE_BASE = "https://strive.com/treasury/api/dashboard/base-data"
 STRIVE_CALC = "https://strive.com/treasury/api/dashboard/calculated?fromDate={d0}&toDate={d1}"
 STRIVE_AGG = "https://strive.com/treasury/api/dashboard/aggregates?fromDate={d0}&toDate={d1}"
+STRIVE_PAID = "https://strive.com/api/treasury"
 SEC_SATS_8K = "https://www.sec.gov/Archives/edgar/data/1920406/000095010326015849/dp255260_8k.htm"
 BILLS_CSV = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
              "{y}/all?type=daily_treasury_bill_rates&field_tdr_date_value={y}&page&_format=csv")
@@ -394,14 +396,17 @@ def _credit_coverage(today: dt.date, credit_path, strive_base: dict | None) -> d
 
 
 def _get(url: str, headers: dict | None = None, text: bool = False):
-    """One page, tried twice: a timeout, a dropped connection or a server error (5xx, 429) gets a second go."""
+    """One page, tried twice. The second try says plainly who is asking: some sites (the FDIC, for one) turn away a
+    browser's name coming from a data centre and answer the plain one."""
     import time
 
     import httpx
-    for last in (False, True):
+    first = headers or BROWSER_UA
+    second = {**first, "User-Agent": PLAIN_UA["User-Agent"]} if first.get("User-Agent") == BROWSER_UA["User-Agent"] else first
+    for h, last in ((first, False), (second, True)):
         try:
-            r = httpx.get(url, headers=headers or BROWSER_UA, timeout=20, follow_redirects=True)
-            if last or not (r.status_code >= 500 or r.status_code == 429):
+            r = httpx.get(url, headers=h, timeout=20, follow_redirects=True)
+            if last or r.is_success:
                 break
         except httpx.TransportError:
             if last:
@@ -454,7 +459,7 @@ def gather(today: dt.date, fetch=_get, credit_path=None, profiles_path=None, pre
     """Fetch every source and return the day's snapshot. Never raises for a source failure. `prev` is the last
     published day file: a figure no source gives today keeps its last value and date from there (backup.py)."""
     errors: dict[str, list[str]] = {k: [] for k in ("nasdaq", "strategy", "strive", "sec", "treasury", "llama", "bls")}
-    problems: list[str] = []
+    notes: list[str] = []  # where two sources differed, or one was passed over, and what was used
     cache: dict[str, object] = {}
     silent: dict[str, int] = {}
     before = {i.get("ticker"): i for i in (prev or {}).get("instruments") or []}
@@ -479,7 +484,7 @@ def gather(today: dt.date, fetch=_get, credit_path=None, profiles_path=None, pre
 
     d0, d1 = (today - dt.timedelta(days=366)).isoformat(), today.isoformat()
 
-    # Issuer dividend lists, for the cross-checks.
+    # Issuer dividend lists, for the cross-checks and as the second source.
     issuer_divs: dict[str, list] = {}
     strive_base = None
     try:
@@ -499,70 +504,14 @@ def gather(today: dt.date, fetch=_get, credit_path=None, profiles_path=None, pre
 
     instruments = []
     for sym in TICKERS:
-        meta = SECURITIES[sym]
-        inst: dict = {"ticker": sym, "name": meta["name"], "issuer": meta["issuer"], "kind": "preferred",
-                      "par_usd": meta["par_usd"]}
         old = before.get(sym)
-        hist_url = NASDAQ_HIST.format(sym=sym, d0=d0, d1=d1)
-        rows: list = []
         try:
-            payload, at = get("nasdaq", hist_url, headers=NASDAQ_HEADERS)
-            rows = parse_nasdaq_closes(payload)
-            inst["close_usd"] = num(rows[0][1], "usd", rows[0][0], hist_url, at, today)
-            vol, n = avg_volume(rows, 30)
-            inst["avg_volume_30d"] = num(round(vol, 1), "shares", rows[0][0], hist_url, at, today)
-            inst["volume_rows"] = n
-        except Exception as e:  # noqa: BLE001
-            hist_url, at, rows = _backup_prices(sym, inst, old, _err(e), today, d0, get)
-
-        inst["stated_rate_pct"] = backup.keep(_stated_rate(sym, today, get, d1), (old or {}).get("stated_rate_pct"),
-                                              today.isoformat())
-        close, rate = inst["close_usd"], inst["stated_rate_pct"]
-        y = (round(current_yield_pct(rate["value"], meta["par_usd"], close["value"]), 3)
-             if close["value"] is not None and rate["value"] is not None else None)
-        inst["yield_pct"] = derived(y, "pct", "stated_rate_pct*par_usd/close_usd",
-                                    ["stated_rate_pct", "close_usd"], {"stated_rate_pct": rate, "close_usd": close})
-        wd = round(worst_drop_pct([c for _, c, _ in reversed(rows)]), 3) if rows else None
-        inst["worst_drop_pct"] = derived(wd, "pct", "largest fall from a high close to a later close, over the past year",
-                                         ["close_usd"], {"close_usd": close})
-        inst["trading_days"] = len(rows)
-        if rows:
-            # Daily closes, oldest first, for the look-back arithmetic in scenarios.py.
-            inst["closes"] = {"source": hist_url, "fetched_at": at, "from": d0,
-                              "rows": [[d.isoformat(), c] for d, c, _ in reversed(rows)]}
-
-        divs_url = NASDAQ_DIVS.format(sym=sym)
-        divs: list = []
-        try:
-            payload, _ = get("nasdaq", divs_url, headers=NASDAQ_HEADERS)
-            divs = parse_nasdaq_dividends(payload)
-        except Exception as e:  # noqa: BLE001
-            inst["dividends_reason"] = _err(e)
-        sched = schedule(divs, today) if divs else None
-        if not divs and (old or {}).get("dividends"):
-            # The last published list still dates the past holds; the count of payments made since is left unknown.
-            inst["dividends_kept_from"] = (old.get("dividends_kept_from") or prev.get("date"))
-            sched = old.get("schedule")
-        inst["schedule"] = sched
-        future = [p for _, p, _ in divs if p > today]
-        inst["next_pay_date"] = min(future).isoformat() if future else None
-        inst["payments"] = (streak(divs, today, QUARTERLY_MAX_GAP if sched == "quarterly" else 35) if divs
-                            else {"paid": None, "in_a_row": None, "gaps": [], "last_paid": None})
-        inst["cross_check"] = _cross_check(sym, divs, issuer_divs, today, problems)
-        flags = ["price_moves", "issuer_sets_rate"]
-        if len(rows) < 90:
-            flags.append("short_history")
-        if inst["payments"]["gaps"]:
-            flags.append("payment_gap")
-        if any(isinstance(v, dict) and v.get("stale") for v in inst.values()):
-            flags.append("stale")
-        inst["flags"] = flags
-        inst["profile"] = profile_for(sym, profiles, profiles_err)
-        inst["dividends"] = [{"ex": ex.isoformat(), "pay": pay.isoformat(), "usd": amt} for ex, pay, amt in divs]
-        if divs:
-            inst["dividends_source"] = divs_url
-        elif inst.get("dividends_kept_from"):
-            inst["dividends"], inst["dividends_source"] = old["dividends"], old.get("dividends_source") or divs_url
+            inst = _instrument(sym, old, today, d0, d1, get, issuer_divs, prev, profiles, profiles_err, notes)
+        except Exception as e:  # noqa: BLE001 - one instrument's surprise must not cost the others their day
+            if old is None:
+                raise
+            notes.append(f"{sym}: could not be worked out today ({_err(e)}); the last published figures are shown")
+            inst = whole_from_last(old, _err(e), today)
         instruments.append(inst)
 
     benchmarks = [_tbill(today, get), _mmf(today, get), _usdc(today, get)]
@@ -578,52 +527,195 @@ def gather(today: dt.date, fetch=_get, credit_path=None, profiles_path=None, pre
     from datproof_feed import backing as _backing
     crash = _backing.snapshot_block()
 
-    # A failed source is not a problem: its fields are null with the reason. Problems are
-    # disagreements between sources, which must stop the day's file from being written.
+    # Neither a failed source nor a disagreement stops the day: the first leaves the last good figure or a null
+    # with the reason, the second is settled by rule and written down in notes.
     sources = {k: ("failed" if v else "ok") for k, v in errors.items()}
     return {"date": today.isoformat(), "built_at": _now(), "sources": sources,
             "source_errors": {k: v for k, v in errors.items() if v},
-            "problems": problems, "instruments": instruments, "benchmarks": benchmarks,
+            "problems": [], "notes": notes, "instruments": instruments, "benchmarks": benchmarks,
             "inflation_yoy_pct": inflation, "coverage": coverage, "backing": crash}
 
 
-def _backup_prices(sym: str, inst: dict, old: dict | None, why: str, today: dt.date, d0: str, get) -> tuple[str, str, list]:
-    """Prices when Nasdaq failed: the issuer's own closes, else the last published ones. Fills the close and the
-    volume in `inst` and returns (source, fetched_at, rows newest first)."""
+def whole_from_last(old: dict, why: str, today: dt.date) -> dict:
+    """The last published instrument, its figures marked kept, for a day its own could not be worked out."""
+    inst = {**old}
+    for f in backup.KEEP:
+        was = old.get(f) or {}
+        inst[f] = backup.keep(missing(why, was.get("source") or "last published file", _now()), was, today.isoformat())
+    return inst
+
+
+def _instrument(sym: str, old: dict | None, today: dt.date, d0: str, d1: str, get, issuer_divs: dict, prev: dict | None,
+                profiles: dict, profiles_err: str | None, notes: list[str]) -> dict:
+    meta = SECURITIES[sym]
+    inst: dict = {"ticker": sym, "name": meta["name"], "issuer": meta["issuer"], "kind": "preferred",
+                  "par_usd": meta["par_usd"]}
+    hist_url = NASDAQ_HIST.format(sym=sym, d0=d0, d1=d1)
+    pending: list = []
+    try:
+        payload, at = get("nasdaq", hist_url, headers=NASDAQ_HEADERS)
+        rows = parse_nasdaq_closes(payload)
+        check(market_days.missed(rows[0][0], market_days.before(today)) < 2, f"Nasdaq's newest close is {rows[0][0]}")
+        day, price = rows[0][0], rows[0][1]
+        try:
+            theirs, their_url, their_at = _issuer_closes(sym, today, d0, d1, get)
+            other = dict((r[0], r[1]) for r in theirs).get(day)
+        except Exception:  # noqa: BLE001 - a second opinion only
+            theirs, other = [], None
+        if other is not None and not backup.agree(price, other):
+            was = ((old or {}).get("close_usd") or {}).get("value")
+            use = min((price, other), key=lambda c: abs(c / was - 1)) if was else price
+            notes.append(f"{sym} close on {day}: Nasdaq {price}, issuer {other}; used {use}, the one nearer the last close")
+            rows[0], other = (day, use, rows[0][2]), None
+        newer = [r for r in theirs if backup.follows(day, r[0])]
+        if newer:  # the issuer has the evening's close before Nasdaq's history does
+            rows = [(*newer[0][:2], newer[0][2] if len(newer[0]) == 3 else 0)] + rows
+        inst["close_usd"] = (num(newer[0][1], "usd", newer[0][0], their_url, their_at, today) if newer
+                             else num(rows[0][1], "usd", day, hist_url, at, today))
+        if other is not None and not newer:
+            inst["close_usd"]["confirmed_by"] = their_url
+        vol, n = avg_volume([r for r in rows if r[2]] or rows, 30)
+        inst["avg_volume_30d"] = num(round(vol, 1), "shares", day, hist_url, at, today)
+        inst["volume_rows"] = n
+    except Exception as e:  # noqa: BLE001
+        hist_url, at, rows, pending = _backup_prices(sym, inst, old, _err(e), today, d0, d1, get)
+
+    inst["stated_rate_pct"] = backup.keep(_stated_rate(sym, today, get, d1), (old or {}).get("stated_rate_pct"),
+                                          today.isoformat())
+    close, rate = inst["close_usd"], inst["stated_rate_pct"]
+    y = (round(current_yield_pct(rate["value"], meta["par_usd"], close["value"]), 3)
+         if close["value"] is not None and rate["value"] is not None else None)
+    inst["yield_pct"] = derived(y, "pct", "stated_rate_pct*par_usd/close_usd",
+                                ["stated_rate_pct", "close_usd"], {"stated_rate_pct": rate, "close_usd": close})
+    wd = round(worst_drop_pct([c for _, c, _ in reversed(rows)]), 3) if rows else None
+    inst["worst_drop_pct"] = derived(wd, "pct", "largest fall from a high close to a later close, over the past year",
+                                     ["close_usd"], {"close_usd": close})
+    inst["trading_days"] = len(rows)
+    if rows:
+        # Daily closes, oldest first, for the look-back arithmetic in scenarios.py.
+        inst["closes"] = {"source": hist_url, "fetched_at": at, "from": d0,
+                          "rows": [[d.isoformat(), c] for d, c, _ in reversed(rows)]}
+        if pending:
+            inst["closes"]["pending"] = [[d.isoformat(), c] for d, c in reversed(pending)]
+
+    divs_url = NASDAQ_DIVS.format(sym=sym)
+    divs: list = []
+    paid: list | None = None  # the rows known to have been paid; None when no source says
+    try:
+        payload, _ = get("nasdaq", divs_url, headers=NASDAQ_HEADERS)
+        divs = paid = parse_nasdaq_dividends(payload)
+        inst["cross_check"], divs = _cross_check(sym, divs, issuer_divs, today, old, notes)
+        paid = divs
+    except Exception as e:  # noqa: BLE001
+        divs, paid, source = _backup_dividends(sym, old, today, get, notes)
+        divs_url = source or (old or {}).get("dividends_source") or divs_url
+        inst["cross_check"] = "skipped: no Nasdaq dividends"
+        if paid is None:
+            inst["dividends_reason"] = _err(e)
+        if (old or {}).get("dividends"):
+            # The last published list still dates the past holds.
+            inst["dividends_kept_from"] = old.get("dividends_kept_from") or (prev or {}).get("date")
+    sched = (schedule(divs, today) if divs else None) or ((old or {}).get("schedule") if paid is None else None)
+    inst["schedule"] = sched
+    future = [p for _, p, _ in divs if p > today]
+    inst["next_pay_date"] = min(future).isoformat() if future else None
+    inst["payments"] = (streak(paid, today, QUARTERLY_MAX_GAP if sched == "quarterly" else 35) if paid
+                        else {"paid": None, "in_a_row": None, "gaps": [], "last_paid": None})
+    flags = ["price_moves", "issuer_sets_rate"]
+    if len(rows) < 90:
+        flags.append("short_history")
+    if inst["payments"]["gaps"]:
+        flags.append("payment_gap")
+    if any(isinstance(v, dict) and v.get("stale") for v in inst.values()):
+        flags.append("stale")
+    inst["flags"] = flags
+    inst["profile"] = profile_for(sym, profiles, profiles_err)
+    inst["dividends"] = [{"ex": ex.isoformat(), "pay": pay.isoformat(), "usd": amt} for ex, pay, amt in divs]
+    if divs:
+        inst["dividends_source"] = divs_url
+    return inst
+
+
+def _issuer_closes(sym: str, today: dt.date, d0: str, d1: str, get) -> tuple[list, str, str]:
+    """(rows of (date, close[, volume]) newest first, address, fetch time) from the issuer's own site."""
+    if SECURITIES[sym]["issuer"] == "Strive":
+        url = STRIVE_AGG.format(d0=d0, d1=(today + dt.timedelta(days=1)).isoformat())
+        payload, at = get("strive", url)
+        rows = [r for r in backup.strive_bars(payload, sym) if r[0] <= today]
+    else:
+        url = STRATEGY_KPI.format(sym=sym.lower())
+        payload, at = get("strategy", url)
+        rows = [r for r in backup.strategy_closes(payload) if r[0] <= today]
+    check(bool(rows), f"no {sym} close on or before today")
+    return rows, url, at
+
+
+def _backup_prices(sym: str, inst: dict, old: dict | None, why: str, today: dt.date, d0: str, d1: str,
+                   get) -> tuple[str, str, list, list]:
+    """Prices when Nasdaq failed: the issuer's own closes, on top of the published and the filled-in ones. Fills the
+    close and the volume in `inst` and returns (source, fetched_at, unbroken rows, rows beyond a hole), newest first."""
     kept = [r for r in backup.kept_rows(old) if r[0].isoformat() >= d0]
+    filled = [(dt.date.fromisoformat(f["date"]), f["close"]) for f in backup.fills("closes", sym) if f["date"] <= today.isoformat()]
     was = (old or {}).get("closes") or {}
-    source, at, rows = was.get("source") or NASDAQ_HIST.split("?")[0].format(sym=sym), was.get("fetched_at") or _now(), []
+    source, at = was.get("source") or NASDAQ_HIST.split("?")[0].format(sym=sym), was.get("fetched_at") or _now()
     close = volume = missing(why, source, _now())
+    theirs: list = []
+    vols: dict = {}
     count = 0
     try:
-        if SECURITIES[sym]["issuer"] == "Strive":
-            url = STRIVE_AGG.format(d0=d0, d1=(today + dt.timedelta(days=1)).isoformat())
-            payload, got = get("strive", url)
-            bars = [r for r in backup.strive_bars(payload, sym) if r[0] <= today]
-            check(bool(bars), f"no {sym} close on or before today")
-            check(not kept or bars[-1][0] <= kept[0][0] or backup.follows(kept[0][0], bars[-1][0]),
-                  f"{sym} bars start after a gap in the record")
-            rows = bars + [(d, c, 0) for d, c in kept if d < bars[-1][0]]
-            vol, count = avg_volume(bars, 30)
-            close = num(bars[0][1], "usd", bars[0][0], url, got, today)
-            volume = num(round(vol, 1), "shares", bars[0][0], url, got, today)
-            source, at = url, got
-        else:
-            url = STRATEGY_KPI.format(sym=sym.lower())
-            payload, got = get("strategy", url)
-            day, price = backup.strategy_close(payload)
-            check(day <= today and (not kept or day >= kept[0][0]), f"{sym} close dated {day}")
-            close = num(price, "usd", day, url, got, today)
-            if kept and backup.follows(kept[0][0], day):
-                rows = [(day, price, 0)] + [(d, c, 0) for d, c in kept]
+        theirs, source, at = _issuer_closes(sym, today, d0, d1, get)
+        check(not kept or theirs[0][0] >= market_days.before(kept[0][0]), f"{sym} close dated {theirs[0][0]}")
+        close = num(theirs[0][1], "usd", theirs[0][0], source, at, today)
+        if len(theirs[0]) == 3:
+            vols = {r[0]: r[2] for r in theirs}
+            vol, count = avg_volume(theirs, 30)
+            volume = num(round(vol, 1), "shares", theirs[0][0], source, at, today)
     except Exception as e:  # noqa: BLE001 - the last published closes are next
-        if close.get("value") is None:
-            close = missing(f"{why}; backup: {_err(e)}"[:300], source, _now())
+        theirs = []
+        close = missing(f"{why}; backup: {_err(e)}"[:300], source, _now())
     inst["close_usd"] = backup.keep(close, (old or {}).get("close_usd"), today.isoformat())
     inst["avg_volume_30d"] = backup.keep(volume, (old or {}).get("avg_volume_30d"), today.isoformat())
     inst["volume_rows"] = count or (old or {}).get("volume_rows") or 0
     inst["price_backup"] = why
-    return source, at, rows or [(d, c, 0) for d, c in kept]
+    whole, pending = backup.join([r[:2] for r in theirs], kept, filled if kept else [])
+    return source, at, [(d, c, vols.get(d, 0)) for d, c in whole], pending
+
+
+def _backup_dividends(sym: str, old: dict | None, today: dt.date, get, notes: list[str]) -> tuple[list, list | None, str | None]:
+    """Dividends when Nasdaq failed: the published list plus the issuer's own and the filled-in rows. Returns (all
+    rows, the rows the issuer says were paid or None, source)."""
+    day = dt.date.fromisoformat
+    rows = [(day(d["ex"]), day(d["pay"]), d["usd"]) for d in (old or {}).get("dividends") or []]
+    fill = backup.fills("dividends", sym) or {}
+    filled = [(day(d["ex"]), day(d["pay"]), d["usd"]) for d in fill.get("rows") or []]
+    recent = today - dt.timedelta(days=45)
+    try:
+        if SECURITIES[sym]["issuer"] == "Strategy":
+            url = STRATEGY_KPI.format(sym=sym.lower())
+            payload, _ = get("strategy", url)
+            row = payload[0] if isinstance(payload, list) else payload
+            theirs = parse_strategy_dividends(payload)
+            check(bool(theirs), "issuer list empty")
+            done = {day(h["payDate"]) for h in row["dividendHistory"]
+                    if _paid_row(h.get("payDate"), h.get("cashAmount")) and not h.get("isUpcoming")}
+            rows = backup.add_payments(rows, theirs)
+            # an older payment stays as published; a recent one counts only once the issuer lists it as made
+            return rows, [r for r in rows if r[1] <= today and (r[1] in done or r[1] < recent)], url
+        payload, _ = get("strive", STRIVE_PAID)
+        made, counts = backup.strive_paid(payload)
+        if sym == "SATA":
+            rows = backup.add_payments(rows, [(market_days.before(p), p, a) for p, a in made])
+        rows = backup.add_payments(rows, filled) if rows else rows
+        last = day(counts[sym]["last"])
+        paid = [r for r in rows if r[1] <= min(last, today)]
+        if len({p for _, p, _ in paid}) == counts[sym]["paid"]:
+            return rows, paid, STRIVE_PAID
+        notes.append(f"{sym} payments: {len({p for _, p, _ in paid})} dates here, {counts[sym]['paid']} by Strive's count; "
+                     "the number paid in a row is left out")
+        return rows, None, None
+    except Exception as e:  # noqa: BLE001 - the published list is what is left
+        notes.append(f"{sym} payments not confirmed today: {_err(e)}")
+        return (backup.add_payments(rows, filled) if rows else rows), None, None
 
 
 def _stated_rate(sym: str, today: dt.date, get, d1: str) -> dict:
@@ -658,18 +750,26 @@ def _stated_rate(sym: str, today: dt.date, get, d1: str) -> dict:
         return missing(_err(e), SEC_SATS_8K, _now())
 
 
-def _cross_check(sym: str, divs: list, issuer_divs: dict, today: dt.date, problems: list[str]) -> str:
+def _cross_check(sym: str, divs: list, issuer_divs: dict, today: dt.date, old: dict | None,
+                 notes: list[str]) -> tuple[str, list]:
+    """Nasdaq's dividends against the issuer's own list. Where they differ on a payment, the amount already published
+    for that day decides; with none, the issuer's does, since it is the one paying. Returns (result, dividends)."""
     if sym not in ("STRC", "SATA"):
-        return "no issuer list"
-    if not divs:
-        return "skipped: no Nasdaq dividends"
+        return "no issuer list", divs
     if sym not in issuer_divs:
-        return "skipped: issuer list unavailable"
+        return "skipped: issuer list unavailable", divs
     if not issuer_divs[sym]:
-        return "skipped: issuer list empty"
+        return "skipped: issuer list empty", divs
     found = cross_check(divs, issuer_divs[sym], today - dt.timedelta(days=45), today)
-    problems += [f"{sym} dividend mismatch {p}" for p in found]
-    return "mismatch" if found else "ok"
+    for text in found:
+        pay = dt.date.fromisoformat(text[:10])
+        was = sum(d["usd"] for d in (old or {}).get("dividends") or [] if d["pay"] == text[:10])
+        ours = [r for r in divs if r[1] == pay]
+        nasdaq_right = bool(was) and abs(sum(a for *_, a in ours) - was) <= AMOUNT_TOLERANCE * len(ours)
+        if not nasdaq_right:
+            divs = sorted([r for r in divs if r[1] != pay] + [r for r in issuer_divs[sym] if r[1] == pay])
+        notes.append(f"{sym} dividend {text}; used {'Nasdaq, as already published' if nasdaq_right else 'the issuer'}")
+    return ("mismatch" if found else "ok"), divs
 
 
 def _tbill(today: dt.date, get) -> dict:
@@ -728,8 +828,8 @@ def _usdc(today: dt.date, get) -> dict:
 # STRF, STRK and STRD sit inside the same limits: largest one-day close moves 9.0%, 10.6% and 10.2%.
 # A held close or rate also holds the yield worked out from it.
 # Over the limit: the day before's figure is kept, with its own date, marked stale and "held", and the
-# run goes red (build.py exits 1). A real jump is accepted on the next build if the source gives the same
-# new level again (within the limit of the figure that was held back): two red days, never a false figure.
+# run asks for a repair (health.py). A real jump is accepted at once when Nasdaq and the issuer agree on it, or on the
+# next build if the source gives the same new level again (within the limit of the figure that was held back).
 JUMP_LIMITS = {"close_usd": ("pct", 25.0), "stated_rate_pct": ("points", 1.5), "yield_pct": ("points", 4.0)}
 
 
@@ -757,6 +857,12 @@ def hold_jumps(snap: dict, prev: dict | None) -> list[str]:
             m, over = _move(field, old_v, new_v)
             if not over:
                 continue
+            if field == "close_usd" and cur.get("confirmed_by"):
+                cur["accepted_after_hold"] = {"held_since": None, "previous": old_v}
+                continue  # Nasdaq and the issuer give the same new price: a real move
+            if field == "yield_pct" and (inst.get("close_usd") or {}).get("accepted_after_hold") and not (
+                    inst.get("stated_rate_pct") or {}).get("held"):
+                continue  # it only follows a price already accepted
             was = old.get("held") or {}
             if was.get("rejected") is not None and not _move(field, was["rejected"], new_v)[1]:
                 cur["accepted_after_hold"] = {"held_since": was.get("since"), "previous": old_v}

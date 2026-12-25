@@ -72,13 +72,14 @@ def test_build_writes_the_day_file_and_status(tmp_path, capsys):
     assert json.loads(day.read_text())["date"] == "2026-11-13"
 
 
-def test_first_build_of_the_day_wins(tmp_path):
+def test_the_first_day_file_is_never_rewritten_and_a_later_failure_loses_nothing(tmp_path, monkeypatch):
+    monkeypatch.setattr(sources, "_now", lambda: "2026-11-13T13:00:00Z")
     assert run(tmp_path) == 0
     day = tmp_path / "days" / "2026-11-13.json"
     first = day.read_bytes()
     assert run(tmp_path, fetch=fake_fetch(fail="llama")) == 0
     assert day.read_bytes() == first
-    assert json.loads((tmp_path / "status.json").read_text())["stamp"] == "skipped (day file already existed)"
+    assert json.loads((tmp_path / "status.json").read_text())["stamp"] == "skipped (no figure changed since the last build today)"
 
 
 def test_dry_run_leaves_out_alone(tmp_path):
@@ -107,7 +108,7 @@ def test_planted_failure_a_number_without_its_source_stops_the_build(tmp_path, m
     assert not (tmp_path / "days" / "2026-11-13.json").exists()
 
 
-def test_a_dividend_disagreement_stops_the_build(tmp_path):
+def test_a_dividend_disagreement_is_settled_and_does_not_stop_the_build(tmp_path):
     def fetch(url, headers=None, text=False):
         out = fake_fetch()(url, headers, text)
         if "base-data" in url:
@@ -115,5 +116,6 @@ def test_a_dividend_disagreement_stops_the_build(tmp_path):
                 if d["payDate"] == "2026-11-12":
                     d["cashAmount"] = 0.9
         return out
-    assert run(tmp_path, fetch=fetch) == 1
-    assert not (tmp_path / "days" / "2026-11-13.json").exists()
+    assert run(tmp_path, fetch=fetch) == 0
+    status = json.loads((tmp_path / "status.json").read_text())
+    assert any("SATA dividend 2026-11-12" in n and n.endswith("used the issuer") for n in status["notes"])

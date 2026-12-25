@@ -93,7 +93,11 @@ only.
 ## Daily build
 
 - **The Action** — `.github/workflows/grid.yml` re-pulls, rebuilds, and redeploys the site
-  every day.
+  three times on a trading day (before the open, mid-morning, after the close) and once a day at weekends.
+  A later run repairs what an earlier one could not get.
+- **Result of a run** — `health` in `/v1/status.json`: `broken` (the site could not be updated), `repair` (a
+  main figure is behind; the next run tries again) or `note` (a source was replaced, a bank average was kept).
+  Only `broken`, or a `repair` two days old, turns the run red.
 - **Dry runs** — `gh workflow run grid.yml --ref <branch> -f dry_run=true` pulls, builds, and
   runs every check with nothing committed or deployed; any run on a branch other than
   `main` does the same automatically, so a branch can never push data to `main`.

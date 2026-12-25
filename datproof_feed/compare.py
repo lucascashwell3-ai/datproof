@@ -148,9 +148,14 @@ METHOD = {
                                "funds, and the rate changes block by block",
     },
     "sources": {
-        "close_usd, avg_volume_30d": "Nasdaq daily history, api.nasdaq.com/api/quote/<ticker>/historical",
+        "close_usd, avg_volume_30d": "Nasdaq daily history, api.nasdaq.com/api/quote/<ticker>/historical, compared with the "
+                                     "issuer's own price (Strategy or Strive), which is used when Nasdaq does not answer "
+                                     "or has not posted the day yet. Each figure names the source it came from",
+        "daily closes": "the same, joined into one record; a day neither gave is filled in from a named page "
+                        "(data/record_fills.json) or the record stops there",
         "dividends, pay dates": "Nasdaq dividend history, api.nasdaq.com/api/quote/<ticker>/dividends; "
-                                "cross-checked against Strategy (STRC) and Strive (SATA)",
+                                "cross-checked against Strategy (STRC) and Strive (SATA), whose own lists are "
+                                "used when Nasdaq does not answer",
         "stated_rate_pct (STRC, STRF, STRK, STRD)": "Strategy, api.strategy.com/btc/<ticker>KpiData, "
                                                     "currentDividend",
         "stated_rate_pct (SATA)": "Strive, strive.com/treasury dashboard. Strive dates the rate record "
