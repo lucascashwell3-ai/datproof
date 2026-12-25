@@ -8,6 +8,8 @@
   note     everything else: a source that did not answer and was replaced by another, a bank average or a broker
            link kept from an earlier day, two sources that differed. Never red.
 
+A price or rate that was held back and later accepted on one source's word is listed under "accepted" for a week.
+
 Writes "health" into site/v1/status.json with the day each repair item was first seen (the feed build carries the
 last one over), and prints the list. Exits 0
 always; the level goes to GITHUB_OUTPUT as `level`, `red` and `again` (worth a second try in this run).
@@ -27,6 +29,7 @@ MAIN = ("STRC", "SATA", "SATS")   # the stocks on the page
 MUST = ("feed", "pages")          # steps without which the site did not update
 RED_AFTER = 2                     # days the same repair item may stand before the run goes red
 TBILL_SESSIONS = 3                # the Treasury posts each evening; more sessions behind than this is late
+ACCEPTED_DAYS = 7                 # how long a figure accepted after a hold stays listed for a look
 RATE_DAYS = 45                    # a stated rate confirmed longer ago than this has missed a monthly reset
 
 
@@ -48,7 +51,7 @@ def repairs(feed: dict, one: dict[str, dict], now: dt.datetime) -> dict[str, str
         elif market_days.missed(have, want):
             out[f"{t} price"] = f"last close is {have}, the last session was {want}"
         if close.get("held"):
-            out[f"{t} price"] = f"a jump to {close['held'].get('rejected')} is held back until a second read agrees"
+            out[f"{t} price"] = f"a jump to {close['held'].get('rejected')} is held back until a second source agrees or it stands the next day"
         rows = (full.get("closes") or {}).get("rows") or []
         to = _day(rows[-1][0]) if rows else None
         if to is None or (have and market_days.missed(to, have)):
@@ -57,7 +60,7 @@ def repairs(feed: dict, one: dict[str, dict], now: dt.datetime) -> dict[str, str
         if rate.get("value") is None:
             out[f"{t} rate"] = "no stated rate"
         elif rate.get("held"):
-            out[f"{t} rate"] = f"a change to {rate['held'].get('rejected')} is held back until a second read agrees"
+            out[f"{t} rate"] = f"a change to {rate['held'].get('rejected')} is held back until a second source agrees or it stands the next day"
         elif rate.get("kept") or (set_on and (now.date() - set_on).days > RATE_DAYS):
             out[f"{t} rate"] = f"not confirmed since {str(rate.get('fetched_at'))[:10]}"
         if (ins.get("payments") or {}).get("last_paid") is None:
@@ -82,6 +85,12 @@ def notes(status: dict, feed: dict, steps: dict[str, int]) -> list[str]:
     return out
 
 
+def accepted(status: dict, before: dict | None, now: dt.datetime) -> list[dict]:
+    """Held figures since accepted on one source's word: this run's and those of the past week, newest per item."""
+    out = {a["item"]: a for a in ((before or {}).get("accepted") or []) + (status.get("accepted") or [])}
+    return [a for a in out.values() if (now.date() - _day(a["accepted_on"])).days < ACCEPTED_DAYS]
+
+
 def assess(status: dict, feed: dict, one: dict, steps: dict[str, int], now: dt.datetime, before: dict | None = None) -> dict:
     broken = [f"{n} step failed (code {steps[n]})" for n in MUST if steps.get(n)] + list(status.get("problems") or [])
     if (_day(feed.get("date")) or dt.date.min) < now.date() - dt.timedelta(days=1):  # a run may cross midnight
@@ -89,10 +98,13 @@ def assess(status: dict, feed: dict, one: dict, steps: dict[str, int], now: dt.d
     was = {r["item"]: r["since"] for r in (before or {}).get("repair") or []}
     rep = [{"item": k, "what": v, "since": was.get(k, now.date().isoformat())} for k, v in repairs(feed, one, now).items()]
     old = [r for r in rep if (now.date() - _day(r["since"])).days >= RED_AFTER]
-    small = notes(status, feed, steps)
+    took = accepted(status, before, now)
+    small = notes(status, feed, steps) + [
+        f"{a['item']} moved from {a['from']} to {a['to']}, accepted on {a['accepted_on']} after a hold since "
+        f"{a['held_since']}: compare it with a second source" for a in took]
     level = "broken" if broken else "repair" if rep else "note" if small else "ok"
     return {"level": level, "red": bool(broken or old), "checked_at": now.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
-            "broken": broken, "repair": rep, "notes": small}
+            "broken": broken, "repair": rep, "accepted": took, "notes": small}
 
 
 def _read(p: pathlib.Path) -> dict:

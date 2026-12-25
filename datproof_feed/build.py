@@ -56,7 +56,7 @@ def main(argv: list[str] | None = None, fetch=None) -> int:
     status = {"date": snap["date"], "built_at": snap["built_at"], "sources": snap["sources"],
               "source_errors": snap.get("source_errors", {}), "problems": snap["problems"] + errors,
               "notes": snap.get("notes", []), "nulls": snapshot.nulls(snap), "stale": snapshot.stale(snap),
-              "held": [], "kept": [], "snapshot": None, "snapshot_sha256": None, "stamp": None,
+              "held": [], "accepted": [], "kept": [], "snapshot": None, "snapshot_sha256": None, "stamp": None,
               "health": _last_health(out)}  # health.py writes today's over it
 
     if status["problems"]:
@@ -79,6 +79,7 @@ def main(argv: list[str] | None = None, fetch=None) -> int:
     status["snapshot"] = f"days/{day_file.name}"
     status["snapshot_sha256"] = snapshot.sha256_file(day_file)
     status["held"] = sources.held_now(snap)
+    status["accepted"] = sources.accepted_now(snap)
     status["kept"] = backup.kept_now(snap)
     publish.publish(snap, out, before)
     if args.dry_run:

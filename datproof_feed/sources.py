@@ -98,15 +98,20 @@ def sec_user_agent() -> str:
 
 # ---------- pure parsers ----------
 
+def _payment(amount) -> float:
+    """One payment per share. The largest real one is $3.06, so $5 or more means the list cannot be trusted."""
+    amt = float(amount)
+    check(0 < amt < 5, f"dividend amount {amt} out of range")
+    return amt
+
+
 def parse_nasdaq_dividends(j: dict) -> list[tuple[dt.date, dt.date, float]]:
     rows = ((j.get("data") or {}).get("dividends") or {}).get("rows") or []
     out = []
     for r in rows:
         if r.get("paymentDate") in (None, "", "N/A") or r.get("exOrEffDate") in (None, "", "N/A"):
             continue
-        amt = _money(r["amount"])
-        check(0 < amt < 5, f"dividend amount {amt} out of range")
-        out.append((_md(r["exOrEffDate"]), _md(r["paymentDate"]), amt))
+        out.append((_md(r["exOrEffDate"]), _md(r["paymentDate"]), _payment(_money(r["amount"]))))
     check(len(out) > 0, "no dividend rows")
     return sorted(out)
 
@@ -127,7 +132,7 @@ def parse_strategy_dividends(kpi: list | dict) -> list[tuple[dt.date, dt.date, f
         rec = dt.date.fromisoformat(h["recordDate"])
         while rec.weekday() >= 5:
             rec -= dt.timedelta(days=1)
-        out.append((rec, dt.date.fromisoformat(h["payDate"]), float(h["cashAmount"])))
+        out.append((rec, dt.date.fromisoformat(h["payDate"]), _payment(h["cashAmount"])))
     return sorted(out)
 
 
@@ -137,7 +142,7 @@ def parse_strive_dividends(base: dict) -> list[tuple[dt.date, dt.date, float]]:
         if d.get("ticker") != "SATA" or not _paid_row(d.get("payDate"), d.get("cashAmount")):
             continue
         out.append((dt.date.fromisoformat(d["exDividendDate"]), dt.date.fromisoformat(d["payDate"]),
-                    float(d["cashAmount"])))
+                    _payment(d["cashAmount"])))
     return sorted(out)
 
 
@@ -825,16 +830,52 @@ def _usdc(today: dt.date, get) -> dict:
 #                    9.8% fall (24 Jun 2026) about 2.0; the largest move in the daily files is 0.76 point.
 # STRF, STRK and STRD sit inside the same limits: largest one-day close moves 9.0%, 10.6% and 10.2%.
 # A held close or rate also holds the yield worked out from it.
-# Over the limit: the day before's figure is kept, with its own date, marked stale and "held", and the
-# run asks for a repair (health.py). A real jump is accepted at once when Nasdaq and the issuer agree on it, or on the
-# next build if the source gives the same new level again (within the limit of the figure that was held back).
+# Over the limit: the last published figure is kept, with its own date, marked stale and "held", and the
+# run asks for a repair (health.py). While a price is held, the daily closes and the past-year fall are kept too. A real
+# jump is accepted at once when Nasdaq and the issuer agree on it. With one source it waits for the next day: that
+# source must still give the same new level (within the limit of the figure held back) on a later date, at least
+# HOLD_AT_LEAST after it was first seen. A second read minutes later is the same answer twice, not a confirmation.
+# An accepted figure stays listed in status.json (health.accepted) for a week, to be compared with another source.
 JUMP_LIMITS = {"close_usd": ("pct", 25.0), "stated_rate_pct": ("points", 1.5), "yield_pct": ("points", 4.0)}
+HOLD_AT_LEAST = dt.timedelta(hours=6)  # midnight can fall between a run and its second try
 
 
 def _move(field: str, old: float, new: float) -> tuple[float, bool]:
     kind, limit = JUMP_LIMITS[field]
     m = abs(new / old - 1) * 100 if kind == "pct" else abs(new - old)
     return m, m > limit
+
+
+def _next_day(first_seen: str | None, snap: dict) -> bool:
+    """True when a held level was first seen on an earlier date than this snapshot, and not just before midnight."""
+    if not first_seen or first_seen[:10] >= snap["date"]:
+        return False
+    if len(first_seen) == 10 or not snap.get("built_at"):
+        return True  # only the date is known
+    read = [dt.datetime.fromisoformat(t.replace("Z", "+00:00")) for t in (first_seen, snap["built_at"])]
+    return read[1] - read[0] >= HOLD_AT_LEAST
+
+
+def _keep_closes(inst: dict, old: dict) -> None:
+    """While a price is held: the daily closes as published, plus any newer day that fits the kept price, and the
+    past-year fall worked out from those. In place."""
+    now, was = inst.get("closes") or {}, old.get("closes") or {}
+    kept = backup.kept_rows(old)
+    if not now.get("rows") or not kept:
+        return
+    price = inst["close_usd"]["value"]
+    newer = [r for r in backup.kept_rows(inst) if r[0] > kept[0][0] and not _move("close_usd", price, r[1])[1]]
+    rows, pending = backup.join([r for r in kept if r[0].isoformat() >= now["from"]], newer)
+    if not rows:
+        return
+    from_file = now if newer else {**was, "from": now["from"]}
+    inst["closes"] = {**{k: v for k, v in from_file.items() if k != "pending"},
+                      "rows": [[d.isoformat(), c] for d, c in reversed(rows)]}
+    if pending:
+        inst["closes"]["pending"] = [[d.isoformat(), c] for d, c in reversed(pending)]
+    inst["trading_days"] = len(rows)
+    inst["worst_drop_pct"] = {**inst["worst_drop_pct"], "stale": True,
+                              "value": round(worst_drop_pct([c for _, c in reversed(rows)]), 3)}
 
 
 def hold_jumps(snap: dict, prev: dict | None) -> list[str]:
@@ -858,33 +899,40 @@ def hold_jumps(snap: dict, prev: dict | None) -> list[str]:
             if field == "close_usd" and cur.get("confirmed_by"):
                 cur["accepted_after_hold"] = {"held_since": None, "previous": old_v}
                 continue  # Nasdaq and the issuer give the same new price: a real move
-            if field == "yield_pct" and (inst.get("close_usd") or {}).get("accepted_after_hold") and not (
-                    inst.get("stated_rate_pct") or {}).get("held"):
-                continue  # it only follows a price already accepted
+            inputs = [inst.get(f) or {} for f in ("close_usd", "stated_rate_pct")]
+            if field == "yield_pct" and any(i.get("accepted_after_hold") for i in inputs) and not any(
+                    i.get("held") for i in inputs):
+                continue  # it only follows a price or rate already accepted
             was = old.get("held") or {}
-            if was.get("rejected") is not None and not _move(field, was["rejected"], new_v)[1]:
+            same = was.get("rejected") is not None and not _move(field, was["rejected"], new_v)[1]
+            first_seen = (was.get("rejected_since") or was.get("since")) if same else None
+            if _next_day(first_seen, snap):
                 cur["accepted_after_hold"] = {"held_since": was.get("since"), "previous": old_v}
-                continue  # the source said the same new level two builds running: a real move
+                continue  # the source still says the same new level the next day: a real move
             unit = "%" if kind == "pct" else " points"
             kept = {k: v for k, v in old.items() if k not in ("held", "accepted_after_hold")}
             kept["stale"] = True
             kept["held"] = {"rejected": new_v, "rejected_as_of": cur.get("as_of"), "since": was.get("since") or snap.get("date"),
+                            "rejected_since": first_seen or snap.get("built_at") or snap.get("date"),
                             "move": round(m, 3), "limit": f"{limit:g}{unit} in one day"}
             inst[field] = kept
             msg = f"{inst['ticker']}.{field} held at {old_v} ({old.get('as_of') or 'derived'}): new {new_v} is a {m:.2f}{unit} one-day move, over {limit:g}{unit}"
             held.append(msg)
+        if (inst.get("close_usd") or {}).get("held"):
+            _keep_closes(inst, old_inst)
         # The yield was worked out from the fresh rate and close. If either was held, work it out again from the
         # figures kept, so a held rate cannot reach the page through the yield.
         inputs_held = [f for f in ("close_usd", "stated_rate_pct") if (inst.get(f) or {}).get("held")]
         y = inst.get("yield_pct")
-        if inputs_held and isinstance(y, dict) and not y.get("held"):
+        if inputs_held and isinstance(y, dict):
             rate, close = inst["stated_rate_pct"].get("value"), inst["close_usd"].get("value")
             par = inst.get("par_usd") or 100
             if rate is not None and close:
-                inst["yield_pct"] = {**y, "value": round(current_yield_pct(rate, par, close), 3), "stale": True,
-                                     "held": {"rejected": y.get("value"), "since": snap.get("date"),
-                                              "because": ", ".join(inputs_held) + " held"}}
-                held.append(f"{inst['ticker']}.yield_pct worked out again from the kept {', '.join(inputs_held)}")
+                why = y.get("held") or {"rejected": y.get("value"), "since": snap.get("date"),
+                                        "because": ", ".join(inputs_held) + " held"}
+                inst["yield_pct"] = {**y, "value": round(current_yield_pct(rate, par, close), 3), "stale": True, "held": why}
+                if why is not y.get("held"):
+                    held.append(f"{inst['ticker']}.yield_pct worked out again from the kept {', '.join(inputs_held)}")
     return held
 
 
@@ -892,3 +940,11 @@ def held_now(snap: dict) -> list[str]:
     """Every figure in a snapshot that is being held back, as INSTRUMENT.field."""
     return [f"{i.get('ticker')}.{f}" for i in snap.get("instruments") or [] for f in JUMP_LIMITS
             if isinstance(i.get(f), dict) and i[f].get("held")]
+
+
+def accepted_now(snap: dict) -> list[dict]:
+    """Every figure in a snapshot that was held back and is now accepted on one source's word."""
+    return [{"item": f"{i.get('ticker')}.{f}", "from": a["previous"], "to": i[f].get("value"),
+             "held_since": a["held_since"], "accepted_on": snap["date"]}
+            for i in snap.get("instruments") or [] for f in JUMP_LIMITS
+            if isinstance(i.get(f), dict) and (a := i[f].get("accepted_after_hold")) and a.get("held_since")]

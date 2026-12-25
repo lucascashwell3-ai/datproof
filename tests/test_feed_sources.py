@@ -77,6 +77,16 @@ def test_strive_list_skips_a_null_amount():
     assert s.parse_strive_dividends(base) == [(D(2026, 11, 4), D(2026, 11, 5), 0.0571)]
 
 
+@pytest.mark.parametrize("amount", [500.0, 5, 0, -0.5, float("nan")])
+def test_issuer_lists_refuse_a_payment_outside_the_range(amount):
+    row = {"ticker": "SATA", "recordDate": "2026-11-02", "exDividendDate": "2026-11-02", "payDate": "2026-11-03",
+           "cashAmount": amount}
+    with pytest.raises(s.Bad, match="out of range"):
+        s.parse_strategy_dividends([{"dividendHistory": [row]}])
+    with pytest.raises(s.Bad, match="out of range"):
+        s.parse_strive_dividends({"data": {"preferredDividends": [row]}})
+
+
 def test_cross_check_matches_strc_by_pay_date_totals():
     # Strategy lists Friday, Saturday and Sunday separately; Nasdaq bundles them on Monday's pay date.
     nas = s.parse_nasdaq_dividends(load("nasdaq_STRC_dividends.json"))
