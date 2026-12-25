@@ -154,6 +154,17 @@ def test_a_missing_bank_average_or_broker_link_is_a_note_and_never_red(tmp_path)
     assert any("bank rates" in n for n in h["notes"]) and any("broker links" in n for n in h["notes"])
 
 
+def test_a_hosted_plugin_that_is_behind_is_a_note_and_never_red(tmp_path):
+    site = site_in(tmp_path)
+    run(site)
+    health.main(["--site", str(site), *OK, "--step", "hosted plug-in=1"], now=EVENING)
+    h = json.loads((site / "v1" / "status.json").read_text())["health"]
+    assert not h["red"] and h["level"] == "note" and any("hosted plug-in is not the version" in n for n in h["notes"])
+    health.main(["--site", str(site), *OK, "--step", "hosted plug-in=0"], now=EVENING)
+    h = json.loads((site / "v1" / "status.json").read_text())["health"]
+    assert not any("plug-in" in n for n in h["notes"])
+
+
 def test_a_site_that_could_not_be_updated_is_broken_and_red(tmp_path):
     site = site_in(tmp_path)
     run(site)

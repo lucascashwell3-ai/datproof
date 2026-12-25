@@ -36,7 +36,6 @@ from datetime import date, datetime
 from pathlib import Path
 
 import requests
-from bs4 import BeautifulSoup
 
 CIK = "0001050446"
 CIK_INT = int(CIK)
@@ -171,6 +170,7 @@ def dollars(amount: str, unit: str | None) -> str:
 
 
 def clean_text(html: str) -> str:
+    from bs4 import BeautifulSoup  # only reading a filing's page needs it, which the daily job never does
     soup = BeautifulSoup(html, "html.parser")
     for t in soup(["script", "style"]):
         t.decompose()
@@ -180,6 +180,7 @@ def clean_text(html: str) -> str:
 
 
 def tables_of(html: str) -> list[list[list[str]]]:
+    from bs4 import BeautifulSoup
     soup = BeautifulSoup(html, "html.parser")
     out = []
     for tb in soup.find_all("table"):

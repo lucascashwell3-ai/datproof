@@ -17,6 +17,7 @@ second run changes nothing.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import io
 import math
 import os
@@ -34,6 +35,9 @@ FONTS = ROOT / "assets" / "fonts"
 CACHE = ROOT / ".cache" / "fonts"
 SORA = FONTS / "Sora[wght].ttf"
 GAMBETTA = {"light": "Gambetta-Light.otf", "italic": "Gambetta-LightItalic.otf"}
+# SHA-256 of each face, read 2026-12-25. Fontshare rebuilds the package itself now and then, so its files are checked.
+GAMBETTA_SHA = {"Gambetta-Light.otf": "7c85f829623976b8f0a72c780348859faa1c7d4fe912b085b9d9a7711ee4efa3",
+                "Gambetta-LightItalic.otf": "070bf1cdb270a09108fe0eb1fe8454d8788eb3a4e4d9501ee16a260e4c3d2b3b"}
 GAMBETTA_ZIP = "https://api.fontshare.com/v2/fonts/download/gambetta"
 W, H = 1200, 630
 OUT = "og.png"
@@ -73,19 +77,25 @@ class OgError(Exception):
 # ---------- fonts ----------
 
 def fetch_fonts(cache: pathlib.Path = CACHE) -> None:
-    """Download the official Gambetta package from Fontshare and keep the two light faces in cache."""
+    """Download the official Gambetta package from Fontshare and keep the two light faces in cache. A face that is not
+    byte for byte the one we know is not opened: the picture is not rebuilt and the last one stays up."""
     if all((cache / f).exists() for f in GAMBETTA.values()):
         return
     req = urllib.request.Request(GAMBETTA_ZIP, headers={"User-Agent": "datproof-og"})
     with urllib.request.urlopen(req, timeout=60) as r:
         blob = r.read()
-    cache.mkdir(parents=True, exist_ok=True)
+    found = {}
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         for want in GAMBETTA.values():
             name = next((n for n in z.namelist() if n.endswith("/OTF/" + want)), None)
             if not name:
                 raise OgError(f"{want} not in the Fontshare package")
-            (cache / want).write_bytes(z.read(name))
+            found[want] = z.read(name)
+            if hashlib.sha256(found[want]).hexdigest() != GAMBETTA_SHA[want]:
+                raise OgError(f"{want} from Fontshare is not the file we know; look at it, then update GAMBETTA_SHA")
+    cache.mkdir(parents=True, exist_ok=True)
+    for want, face in found.items():
+        (cache / want).write_bytes(face)
 
 
 def faces(cache: pathlib.Path = CACHE, sora: pathlib.Path = SORA, display: pathlib.Path | None = None):

@@ -30,6 +30,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45  # a run with a second try takes about 10
     permissions:
       contents: write  # push the day's data + site commit to main
     # No `environment:` here — that block gates the whole job on the environment's own branch
@@ -49,8 +50,11 @@ jobs:
       # only.
       - name: Determine dry-run mode
         id: dry-run
+        env:
+          ASKED: ${{ inputs.dry_run }}
+          REF: ${{ github.ref }}
         run: |
-          if [ "${{ inputs.dry_run }}" = "true" ] || [ "${{ github.ref }}" != "refs/heads/main" ]; then
+          if [ "$ASKED" = "true" ] || [ "$REF" != "refs/heads/main" ]; then
             echo "DRY_RUN=true" >> "$GITHUB_ENV"
             echo "dry_run=true" >> "$GITHUB_OUTPUT"
           else
@@ -146,6 +150,15 @@ jobs:
           python -m datproof_feed.og --fetch-fonts $flag || code=$?
           [ "$code" = 0 ] || echo "::warning::link picture not rebuilt (exit $code); yesterday's picture stays up"
           echo "og_code=$code" >> "$GITHUB_OUTPUT"
+      # Is the hosted plug-in the version in this repository, answering, and on fresh figures? It is redeployed by hand,
+      # so only this says when it falls behind. A note in the result below; it never stops this job.
+      - name: Hosted plug-in
+        id: plugin
+        run: |
+          code=0
+          timeout 120 python scripts/listing_gate.py || code=$?
+          [ "$code" = 0 ] || echo "::warning::hosted plug-in: see this log for what is behind (exit $code)"
+          echo "plugin_code=$code" >> "$GITHUB_OUTPUT"
       # How the run went, in three sizes (datproof_feed/health.py), written into /v1/status.json: broken (the site
       # could not be updated), repair (a main figure is behind; tried again below and by the next run) or note.
       - name: Result
@@ -156,7 +169,8 @@ jobs:
           python -m datproof_feed.health --site "$out" --step "feed=${{ steps.feed.outputs.feed_code }}" \
             --step "pages=${{ steps.pages.outputs.pages_code }}" --step "picture=${{ steps.og.outputs.og_code }}" \
             --step "crash-test=${{ steps.backing.outputs.backing_code }}" --step "bank rates=${{ steps.rates.outputs.rates_code }}" \
-            --step "broker links=${{ steps.brokers.outputs.brokers_code }}"
+            --step "broker links=${{ steps.brokers.outputs.brokers_code }}" \
+            --step "hosted plug-in=${{ steps.plugin.outputs.plugin_code }}"
       # Most failures are a source that was busy for a minute, so wait and do the figures once more.
       - name: Second try
         id: health2
@@ -172,7 +186,8 @@ jobs:
           python -m datproof_feed.pages --site "$out" || pages=$?
           python -m datproof_feed.og --fetch-fonts $flag || og=$?
           python -m datproof_feed.health --site "$out" --step "feed=$feed" --step "pages=$pages" --step "picture=$og" \
-            --step "crash-test=$crash" --step "bank rates=$rates" --step "broker links=${{ steps.brokers.outputs.brokers_code }}"
+            --step "crash-test=$crash" --step "bank rates=$rates" --step "broker links=${{ steps.brokers.outputs.brokers_code }}" \
+            --step "hosted plug-in=${{ steps.plugin.outputs.plugin_code }}"
       # data/run-status.json for the credit feed alone (the filing pulls are frozen, so no filing dates and no
       # staleness check). Never turns the run red; the credit step above already warns on a failed feed.
       - name: Source status (credit feed)
@@ -238,6 +253,7 @@ jobs:
   feed-check:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions: {}  # reads only the build job's outputs
     steps:
       - name: Result of the run
@@ -256,6 +272,7 @@ jobs:
     needs: build
     if: needs.build.outputs.dry_run != 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 80  # three tries of up to 20 minutes each, then the live check
     permissions:
       contents: read   # check out main
       pages: write     # publish
@@ -284,6 +301,10 @@ jobs:
           echo "status=$status" >> "$GITHUB_OUTPUT"
           echo "home=$home" >> "$GITHUB_OUTPUT"
           echo "publishing status.json dated $status and the home page dated $home"
+
+      # Copies the timestamp tool made; they stay in the repository and are not served.
+      - name: Leave the stamp backups out of the site
+        run: find site -name '*.ots.bak' -delete
 
       # A manual re-run of a failed deploy starts clean: no upload left over from the earlier attempt.
       - name: Clear any earlier upload

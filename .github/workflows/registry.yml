@@ -17,6 +17,7 @@ permissions:
 jobs:
   list:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       id-token: write  # proves to the registry that this repository is asking; no stored key

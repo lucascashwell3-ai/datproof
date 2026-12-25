@@ -1,9 +1,11 @@
 """The link picture: 1200x630, today's yields for all three in fixed order, dated, the same bytes for the
 same feed, and yesterday's picture kept when anything fails. Offline: Sora stands in for the headline face."""
+import hashlib
 import io
 import json
 import pathlib
 import re
+import zipfile
 
 import pytest
 
@@ -57,6 +59,26 @@ def test_a_failed_build_keeps_yesterdays_picture(tmp_path, monkeypatch):
 def test_without_the_headline_face_nothing_is_written(tmp_path):
     with pytest.raises(og.OgError, match="font missing"):
         og.faces(cache=tmp_path)
+
+
+def _package(monkeypatch, light: bytes, italic: bytes):
+    blob = io.BytesIO()
+    with zipfile.ZipFile(blob, "w") as z:
+        z.writestr("Gambetta/Fonts/OTF/Gambetta-Light.otf", light)
+        z.writestr("Gambetta/Fonts/OTF/Gambetta-LightItalic.otf", italic)
+    monkeypatch.setattr(og.urllib.request, "urlopen", lambda req, timeout: io.BytesIO(blob.getvalue()))
+    monkeypatch.setattr(og, "GAMBETTA_SHA", {"Gambetta-Light.otf": hashlib.sha256(b"light").hexdigest(),
+                                             "Gambetta-LightItalic.otf": hashlib.sha256(b"italic").hexdigest()})
+
+
+def test_a_downloaded_face_is_kept_only_when_it_is_the_one_we_know(tmp_path, monkeypatch):
+    _package(monkeypatch, b"light", b"changed")
+    with pytest.raises(og.OgError, match="LightItalic.otf from Fontshare is not the file we know"):
+        og.fetch_fonts(tmp_path / "bad")
+    assert not (tmp_path / "bad").exists(), "neither face may be kept"
+    _package(monkeypatch, b"light", b"italic")
+    og.fetch_fonts(tmp_path / "good")
+    assert (tmp_path / "good" / "Gambetta-LightItalic.otf").read_bytes() == b"italic"
 
 
 def test_check_refuses_a_wrong_size():

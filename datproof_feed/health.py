@@ -26,6 +26,7 @@ import sys
 from datproof_feed import market_days
 
 MAIN = ("STRC", "SATA", "SATS")   # the stocks on the page
+PLUGIN = "hosted plug-in"         # the step that asks the hosted copy (scripts/listing_gate.py)
 MUST = ("feed", "pages")          # steps without which the site did not update
 RED_AFTER = 2                     # days the same repair item may stand before the run goes red
 TBILL_SESSIONS = 3                # the Treasury posts each evening; more sessions behind than this is late
@@ -81,7 +82,9 @@ def notes(status: dict, feed: dict, steps: dict[str, int]) -> list[str]:
     out += status.get("notes") or []
     out += [f"kept from an earlier day: {k}" for k in status.get("kept") or []]
     out += [f"rate {f}" for f in (feed.get("comparison_rates") or {}).get("failed_checks") or []]
-    out += [f"step {n} ended with code {c}; its last good output stays up" for n, c in steps.items() if c and n not in MUST]
+    out += [f"step {n} ended with code {c}; its last good output stays up" for n, c in steps.items() if c and n not in (*MUST, PLUGIN)]
+    if steps.get(PLUGIN):
+        out.append("the hosted plug-in is not the version in this repository, did not answer, or is behind; this run's log says which")
     return out
 
 

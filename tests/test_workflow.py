@@ -70,7 +70,34 @@ def test_deploy_and_live_check_run_on_main_only():
     doc = grid()
     assert doc["jobs"]["deploy"]["if"] == "needs.build.outputs.dry_run != 'true'"
     step = next(s for s in doc["jobs"]["build"]["steps"] if s.get("id") == "dry-run")
-    assert 'github.ref }}" != "refs/heads/main"' in step["run"]
+    assert step["env"] == {"ASKED": "${{ inputs.dry_run }}", "REF": "${{ github.ref }}"}
+    assert '"$ASKED" = "true"' in step["run"] and '"$REF" != "refs/heads/main"' in step["run"]
+
+
+WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
+
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
+def test_every_job_has_a_time_limit_and_no_command_takes_text_from_the_trigger(path):
+    for name, job in yaml.safe_load(path.read_text())["jobs"].items():
+        assert job.get("timeout-minutes", 999) <= 90, f"{path.name}: {name} has no time limit"
+        for step in job["steps"]:
+            for given in ("${{ inputs.", "${{ github.ref", "${{ github.event", "${{ github.head_ref"):
+                assert given not in step.get("run", ""), f"{path.name}: {name} puts {given} into a command"
+
+
+def test_the_hosted_plugin_is_asked_every_run_and_can_only_leave_a_note():
+    steps = grid()["jobs"]["build"]["steps"]
+    step = next(s for s in steps if s.get("id") == "plugin")
+    assert "scripts/listing_gate.py || code=$?" in step["run"] and "exit" not in step["run"].replace("(exit $code)", "")
+    told = [s for s in steps if "datproof_feed.health" in str(s.get("run", ""))]
+    assert told and all("hosted plug-in=${{ steps.plugin.outputs.plugin_code }}" in s["run"] for s in told)
+
+
+def test_stamp_backups_are_left_out_of_the_served_site():
+    names = [str(s.get("run", s.get("uses", ""))) for s in deploy_steps(grid())]
+    drop = next(i for i, n in enumerate(names) if "*.ots.bak" in n)
+    assert drop < next(i for i, n in enumerate(names) if "upload-pages-artifact" in n)
 
 
 def test_published_folder_carries_no_screenshots():

@@ -5,6 +5,9 @@ import datetime as dt
 import http.client
 import inspect
 import json
+import os
+import subprocess
+import sys
 import threading
 
 import pytest
@@ -183,6 +186,23 @@ SECRET_AMOUNT = 987654.32
 SECRET_NAME = "someone@example.com"
 
 
+PING = b'{"jsonrpc":"2.0","id":2,"method":"ping"}'
+UNREADABLE = {
+    "a number 5,000 digits long": b'{"jsonrpc":"2.0","id":1,"method":"ping","params":{"n":' + b"9" * 5000 + b"}}",
+    "half of a two-part character": b'{"jsonrpc":"2.0","id":"\\ud800","method":"ping"}',
+    "bytes that are not text": b'{"jsonrpc":"2.0","id":"\xff\xfe","method":"ping"}'}
+
+
+@pytest.mark.parametrize("body", UNREADABLE.values(), ids=UNREADABLE.keys())
+def test_a_message_that_cannot_be_read_gets_a_plain_error_and_the_next_one_works(url, feed_dir, body):
+    status, _, reply = post(url, body)
+    assert status == 400 and json.loads(reply)["error"]["code"] == -32700
+    p = subprocess.run([sys.executable, "-m", "datproof_feed.server"], input=body + b"\n" + PING + b"\n",
+                       capture_output=True, timeout=30, env={**os.environ, "DATPROOF_FEED": str(feed_dir)})
+    first, second = (json.loads(x) for x in p.stdout.splitlines())
+    assert first["error"]["code"] == -32700 and second == {"jsonrpc": "2.0", "id": 2, "result": {}}
+
+
 def leaked(records: str) -> bool:
     return any(s in records for s in (str(SECRET_AMOUNT), "987654", SECRET_NAME, "example.com"))
 
@@ -229,6 +249,7 @@ def test_planted_leaky_record_is_caught():
 
 def test_web_feed_goes_through_fetch_bytes(feed_dir, monkeypatch):
     calls = []
+    monkeypatch.setattr(server, "_kept", {})
 
     def fake(url, timeout):
         calls.append((url, timeout))
@@ -241,5 +262,34 @@ def test_web_feed_goes_through_fetch_bytes(feed_dir, monkeypatch):
     def broken(url, timeout):
         raise OSError("timed out")
     monkeypatch.setattr(server, "fetch_bytes", broken)
+    monkeypatch.setattr(server, "_kept", {})
     with pytest.raises(server.ToolError, match="could not read method.json from the feed: timed out"):
         server.load("method.json")
+    assert server._kept == {}, "a failed read is tried again, not remembered"
+
+
+def test_one_question_reads_each_file_once_and_a_later_one_reads_it_again(feed_dir, monkeypatch):
+    calls, clock = [], [1000.0]
+
+    def fake(url, timeout):
+        calls.append(url)
+        return (feed_dir / url.split("/v1/", 1)[1]).read_bytes()
+    monkeypatch.setenv("DATPROOF_FEED", "https://feed.example/v1")
+    monkeypatch.setattr(server, "fetch_bytes", fake)
+    monkeypatch.setattr(server, "_kept", {})
+    monkeypatch.setattr(server.time, "monotonic", lambda: clock[0])
+    first = server.reply_to_text(json.dumps(_call("compare", {})))
+    assert calls and len(calls) == len(set(calls)), calls
+    n = len(calls)
+    assert server.reply_to_text(json.dumps(_call("compare", {}))) == first and len(calls) == n
+    clock[0] += server.KEEP_SECONDS
+    server.reply_to_text(json.dumps(_call("compare", {})))
+    assert len(calls) == 2 * n
+
+
+def test_a_caller_that_changes_an_answer_does_not_change_the_next(feed_dir, monkeypatch):
+    monkeypatch.setenv("DATPROOF_FEED", "https://feed.example/v1")
+    monkeypatch.setattr(server, "_kept", {})
+    monkeypatch.setattr(server, "fetch_bytes", lambda url, timeout: (feed_dir / url.split("/v1/", 1)[1]).read_bytes())
+    server.load("method.json").clear()
+    assert server.load("method.json")
