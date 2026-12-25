@@ -111,7 +111,9 @@ def strive_paid(doc: dict) -> tuple[list[tuple[dt.date, float]], dict[str, dict]
     t = doc["treasury"]
     paid = [(dt.date.fromisoformat(r["payment_date"]), float(r["amount_per_share"]))
             for r in t["sataDividends"]["paid"] if r.get("status") == "paid"]
-    counts = {k: v for k, v in t["dividends"].items() if isinstance(v, dict) and v.get("paid") and v.get("last")}
+    # the count is quoted in a published note, so it is a whole number or it is not used
+    counts = {k: v for k, v in t["dividends"].items() if isinstance(v, dict) and type(v.get("paid")) is int
+              and v["paid"] > 0 and v.get("last")}
     if not paid or any(not 0 < a < 5 for _, a in paid):
         raise ValueError("payment record empty or out of range")
     return sorted(paid), counts

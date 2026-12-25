@@ -22,6 +22,8 @@ import pathlib
 import re
 import sys
 
+from datproof_feed.reasons import reason as _err
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT_FILE = ROOT / "data" / "comparison_rates.json"
 
@@ -41,10 +43,6 @@ SEEDED_AT = "2026-11-27T00:00:00Z"
 
 def _now() -> str:
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def _err(e: Exception) -> str:
-    return f"{type(e).__name__}: {e}"[:300]
 
 
 # ---------- parsers: page text -> (percent, as_of date) ----------

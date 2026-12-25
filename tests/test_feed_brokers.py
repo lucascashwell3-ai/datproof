@@ -61,10 +61,10 @@ def test_broker_with_no_shown_cell_drops_off(tmp_path):
 
 def test_network_error_keeps_previous(tmp_path):
     _, first = run(tmp_path, (200, PAGE))
-    code, doc = run(tmp_path, OSError("boom"), old=first)
+    code, doc = run(tmp_path, ConnectionError("boom"), old=first)
     assert code == 1
     cell = doc["brokers"][0]["tickers"]["STRC"]
-    assert cell["status"] == "ok" and cell["checked_on"] == "2026-11-28" and "boom" in cell["reason"]
+    assert cell["status"] == "ok" and cell["checked_on"] == "2026-11-28" and cell["reason"] == "the source could not be reached"
 
 
 def test_alphabetical_no_query_strings_and_ib_has_no_links(tmp_path):

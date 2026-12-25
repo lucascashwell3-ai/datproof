@@ -268,7 +268,7 @@ def test_gather_never_uses_nasdaq_yield():
 def test_a_failed_source_gives_nulls_with_reasons_not_problems():
     snap = s.gather(TODAY, fetch=fake_fetch(fail="sec.gov"))
     sats = next(i for i in snap["instruments"] if i["ticker"] == "SATS")
-    assert sats["stated_rate_pct"]["value"] is None and "source down" in sats["stated_rate_pct"]["reason"]
+    assert sats["stated_rate_pct"]["value"] is None and "could not be reached" in sats["stated_rate_pct"]["reason"]
     assert sats["yield_pct"]["value"] is None and "stated_rate_pct" in sats["yield_pct"]["reason"]
     assert snap["sources"]["sec"] == "failed" and snap["problems"] == []
 
@@ -338,7 +338,7 @@ def test_snapshot_carries_inflation_and_issuer_coverage():
 
 def test_inflation_down_is_null_with_a_reason():
     snap = s.gather(TODAY, fetch=fake_fetch(fail="api.bls.gov"), credit_path=FIX / "credit.json")
-    assert snap["inflation_yoy_pct"]["value"] is None and "source down" in snap["inflation_yoy_pct"]["reason"]
+    assert snap["inflation_yoy_pct"]["value"] is None and "could not be reached" in snap["inflation_yoy_pct"]["reason"]
     assert snap["sources"]["bls"] == "failed" and snap["problems"] == []
 
 

@@ -14,6 +14,7 @@ import os
 import pathlib
 import shutil
 import subprocess
+import sys
 
 STALE_DAYS = 4
 
@@ -106,7 +107,8 @@ def stamp(path: pathlib.Path, older: list[pathlib.Path]) -> str:
     try:
         subprocess.run([ots, "stamp", str(path)], check=True, capture_output=True, timeout=120)
     except Exception as e:  # noqa: BLE001
-        return f"failed: {e}"
+        print(f"stamp failed: {e!r}", file=sys.stderr)
+        return "failed (see the job log)"
     done = 0
     for p in older:
         r = subprocess.run([ots, "upgrade", str(p)], capture_output=True, timeout=120)
