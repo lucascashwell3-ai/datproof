@@ -60,6 +60,10 @@ METHOD = {
         "worst_drop_pct": "the largest fall, in percent, from a closing high to any later close, "
                           "over the past year of daily closes",
         "avg_volume_30d": "mean shares traded per day over the newest 30 daily rows",
+        "avg_value_30d_usd": "avg_volume_30d * close_usd. When Nasdaq does not answer, STRC, STRF, STRK and STRD show "
+                             "Strategy's own average trading value instead, and the figure names that source. Strategy's "
+                             "feed does not say how many days its average covers; on 13 November 2026 it was within "
+                             "1% of 30 trading days of Nasdaq volume times price for all four",
         "schedule": "the median gap between the last 6 pay dates: up to 4 days is every business day, "
                     "10-20 twice a month, 25-35 monthly, 80-100 quarterly",
         "payments": "pay dates on or before the build date, counted back to the last gap; a gap is a "
@@ -139,7 +143,7 @@ METHOD = {
         "no_hold_odds": f"fewer than {MIN_HOLDS} past holds of this length fit in the daily closes, so "
                         "there is no record of how holds this long turned out",
         "thin_trading": f"the amount is more than {THIN_TRADING_SHARE:.0%} of an average day's trading "
-                        "(avg_volume_30d * close), or volume is unknown",
+                        "(avg_value_30d_usd), or that is unknown",
         "payment_gap": "a payment was missed within the counted history",
         "no_payment_in_window": "no declared or projected pay date falls within the chosen days",
         "stale": f"a number behind this row is more than {STALE_DAYS} days old",
@@ -174,6 +178,12 @@ METHOD = {
 
 def _v(x):
     return x.get("value") if isinstance(x, dict) else x
+
+
+def own_value(ins: dict) -> dict | None:
+    """The issuer's own average trading value, when that is what stands in for volume times price."""
+    v = ins.get("avg_value_30d_usd")
+    return v if isinstance(v, dict) and v.get("source") and v.get("value") is not None else None
 
 
 def _stale(*xs) -> bool:
@@ -472,15 +482,16 @@ def instrument_flags(ins: dict, amount_usd: float, days: int, as_of: dt.date) ->
         flags |= {"price_moves", "issuer_sets_rate"}
     if (ins.get("trading_days") or 0) < SHORT_HISTORY_DAYS:
         flags.add("short_history")
-    vol, close = _v(ins.get("avg_volume_30d")), _v(ins.get("close_usd"))
-    if vol is None or close is None or amount_usd > THIN_TRADING_SHARE * vol * close:
+    vol, close, own = _v(ins.get("avg_volume_30d")), _v(ins.get("close_usd")), own_value(ins)
+    traded = own["value"] if own else None if vol is None or close is None else vol * close
+    if traded is None or amount_usd > THIN_TRADING_SHARE * traded:
         flags.add("thin_trading")
     if (ins.get("payments") or {}).get("gaps"):
         flags.add("payment_gap")
     if not pay_in_hold(ins, as_of, days)[0]:
         flags.add("no_payment_in_window")
     if _stale(ins.get("close_usd"), ins.get("stated_rate_pct"), ins.get("yield_pct"),
-              ins.get("worst_drop_pct"), ins.get("avg_volume_30d")):
+              ins.get("worst_drop_pct"), own or ins.get("avg_volume_30d")):
         flags.add("stale")
     return _order(flags)
 
