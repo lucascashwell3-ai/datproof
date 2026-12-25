@@ -88,10 +88,10 @@
     "btc": 855000.0,
     "usd_assets": 4738000000,
     "annual_obligation": 1257166092.25,
-    "their_btc_price": 49154.64547277476,
-    "their_price_time": "2026-12-25T00:31:40Z",
-    "published_years": 37.1989,
-    "published_btc_years": 33.43012680528524,
+    "their_btc_price": 49365.84593453601,
+    "their_price_time": "2026-12-25T00:50:12Z",
+    "published_years": 37.3426,
+    "published_btc_years": 33.573764464556405,
     "source": "https://www.strategy.com/",
     "feed": "https://api.strategy.com/btc/bitcoinKpis"
   },
@@ -102,7 +102,7 @@
     "strive": "ok",
     "strategy": "ok"
   },
-  "fetched_at": "2026-12-25T00:31:54Z",
+  "fetched_at": "2026-12-25T00:50:18Z",
   "sata": {
     "rate_pct": 13.25,
     "shares": 14030176.0,
