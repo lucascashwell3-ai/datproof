@@ -24,8 +24,12 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import pathlib
+import re
 import sys
+
+from datproof_feed.reasons import reason as _err
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 INPUTS_FILE = ROOT / "data" / "backing.json"
@@ -52,12 +56,9 @@ def _now() -> str:
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def _err(e: Exception) -> str:
-    return f"{type(e).__name__}: {e}"[:300]
-
-
 def node(value, unit: str, as_of: str, source: str, fetched_at: str, **extra) -> dict:
-    return {"value": value, "unit": unit, "as_of": str(as_of)[:10], "source": source, "fetched_at": fetched_at,
+    day = dt.date.fromisoformat(str(as_of)[:10]).isoformat()  # a date or nothing: this comes from the source
+    return {"value": value, "unit": unit, "as_of": day, "source": source, "fetched_at": fetched_at,
             "reason": None, **extra}
 
 
@@ -67,6 +68,19 @@ def gone(reason: str, source: str) -> dict:
 
 def _num(s) -> float:
     return float(str(s).replace(",", ""))
+
+
+def _count(x) -> int | float | None:
+    """A share count as the source gives it, or None when it is not a number."""
+    return x if isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) else None
+
+
+_SEC_FILING = re.compile(r"https://www\.sec\.gov/(ix\?doc=/)?Archives/edgar/data/\d+/\d+/[\w.-]{1,60}", re.ASCII)
+
+
+def _filing(url) -> str | None:
+    """The address of a filing on sec.gov, or None when it is anything else."""
+    return url if isinstance(url, str) and _SEC_FILING.fullmatch(url) else None
 
 
 # ---------- fetching ----------
@@ -131,7 +145,7 @@ def fetch_inputs(get, today: dt.date) -> dict:
             "strive_reserve_months": node(_num(cd["dividend_reserve_months"]), "months", cd["date"], STRIVE_BASE, at),
             "strive_btc_held": node(_num(tx["total_btc_holdings"]), "btc",
                                     tx.get("sec_filing_as_of_date") or tx["transaction_date"], STRIVE_BASE, at,
-                                    filing=tx.get("source_url")),
+                                    filing=_filing(tx.get("source_url"))),
         }
     try:
         out.update(strive_base())
@@ -147,9 +161,9 @@ def fetch_inputs(get, today: dt.date) -> dict:
         a = max([r for r in ps if r.get("ticker") == "SATA"], key=lambda r: r["date"])
         s = max(sp, key=lambda r: r["date"])
         out["SATA_outstanding_usd"] = node(_num(a["notional_value"]), "usd", a["date"], calc, at,
-                                           shares=a.get("shares_outstanding"))
+                                           shares=_count(a.get("shares_outstanding")))
         out["SATS_outstanding_usd"] = node(_num(s["notional_value"]), "usd", s["date"], calc, at,
-                                           shares=s.get("shares_outstanding"))
+                                           shares=_count(s.get("shares_outstanding")))
     except Exception as e:  # noqa: BLE001
         out["SATA_outstanding_usd"] = gone(_err(e), calc)
         out["SATS_outstanding_usd"] = gone(_err(e), calc)

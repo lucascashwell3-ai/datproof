@@ -99,7 +99,7 @@ def test_failed_fetch_keeps_last_good_value_and_exits_1(tmp_path):
     n = by_id["hys_top"]
     assert code == 1
     assert n["value"] == 4.40 and n["as_of"] == "2026-11-27"        # last good value and its own date
-    assert n["stale"] is True and "403 blocked" in n["reason"]
+    assert n["stale"] is True and "the source could not be read" in n["reason"] and "403 blocked" not in n["reason"]
     assert by_id["cd12_top"]["stale"] is False                       # the others are untouched
     assert any(f.startswith("hys_top") for f in doc["failed_checks"])
 
@@ -122,7 +122,7 @@ def test_first_run_with_a_blocked_source_falls_back_to_the_sourced_seed(tmp_path
     code, by_id, _ = run(tmp_path, getter({rates.MUB: RuntimeError("blocked")}))
     assert code == 1
     assert by_id["muni_mub"]["value"] == 3.81 and by_id["muni_mub"]["as_of"] == "2026-11-25"
-    assert by_id["muni_mub"]["stale"] is True and "blocked" in by_id["muni_mub"]["reason"]
+    assert by_id["muni_mub"]["stale"] is True and "the source could not be read" in by_id["muni_mub"]["reason"]
 
 
 def test_planted_value_of_20_percent_is_caught(tmp_path):

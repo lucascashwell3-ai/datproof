@@ -25,6 +25,8 @@ import pathlib
 import re
 import sys
 
+from datproof_feed.reasons import reason
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FILE = ROOT / "data" / "where_to_buy.json"
 
@@ -125,7 +127,7 @@ def check(doc: dict, get=fetch, today: str | None = None) -> tuple[dict, list[st
                 if status is None:
                     raise RuntimeError(f"HTTP {code}")
             except Exception as e:  # noqa: BLE001 - a network error keeps the previous status
-                cell["reason"] = f"{type(e).__name__}: {e}"[:200]
+                cell["reason"] = reason(e)
                 problems.append(f"{b['name']} {t}: could not check ({cell['reason']}); kept previous status")
                 continue
             cell.pop("reason", None)

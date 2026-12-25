@@ -91,7 +91,7 @@ def test_nulls_are_listed_with_reasons(tmp_path):
     assert run(tmp_path, fetch=fake_fetch(fail="sec.gov")) == 0
     status = json.loads((tmp_path / "status.json").read_text())
     paths = {n["path"]: n["reason"] for n in status["nulls"]}
-    assert "SATS.stated_rate_pct" in paths and "source down" in paths["SATS.stated_rate_pct"]
+    assert "SATS.stated_rate_pct" in paths and "could not be reached" in paths["SATS.stated_rate_pct"]
 
 
 def test_planted_failure_a_number_without_its_source_stops_the_build(tmp_path, monkeypatch):

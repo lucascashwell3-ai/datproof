@@ -102,7 +102,7 @@ def test_closes_that_disagree_with_the_published_record_are_not_used(tmp_path):
     for bar in wrong["data"]["preferredHistory"][0]["bars"]:
         bar["closePrice"] = "$100.00"
     c = of(monday(tmp_path, wrong), "SATA")["close_usd"]
-    assert (c["value"], c["as_of"]) == (97.73, "2026-11-13") and "already published" in c["kept"]["reason"]
+    assert (c["value"], c["as_of"]) == (97.73, "2026-11-13") and "failed a check" in c["kept"]["reason"]
 
 
 @pytest.mark.parametrize("agg", [{}, {"data": {}}, {"data": None}, {"data": {"SATA": [{"date": "soon", "close": 98}]}}])

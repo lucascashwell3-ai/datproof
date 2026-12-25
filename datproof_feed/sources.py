@@ -22,6 +22,7 @@ import re
 import statistics
 
 from datproof_feed import backup, market_days
+from datproof_feed.reasons import Skipped, reason as _err
 from datproof_feed.snapshot import derived, missing, num
 
 TICKERS = ("STRC", "SATA", "SATS", "STRF", "STRK", "STRD")
@@ -421,10 +422,6 @@ def _get(url: str, headers: dict | None = None, text: bool = False):
     return r.text if text else r.json()
 
 
-def _err(e: Exception) -> str:
-    return f"{type(e).__name__}: {e}"[:300]
-
-
 def load_profiles(path) -> tuple[dict, str | None]:
     """{ticker: profile} from the sourced profiles file, and an error if it could not be read."""
     import json as _json
@@ -475,7 +472,7 @@ def gather(today: dt.date, fetch=_get, credit_path=None, profiles_path=None, pre
             host = url.split("/")[2]
             try:
                 if silent.get(host, 0) >= GIVE_UP_AFTER:
-                    raise Bad(f"skipped: {host} did not answer {GIVE_UP_AFTER} times in this run")
+                    raise Skipped(f"{host} did not answer {GIVE_UP_AFTER} times in this run")
                 cache[url] = (fetch(url, **kw), _now())
             except Exception as e:  # noqa: BLE001 - every source reports its own failure
                 if "Timeout" in type(e).__name__ or "Connect" in type(e).__name__:

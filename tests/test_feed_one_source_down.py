@@ -75,7 +75,7 @@ def test_treasury_down_keeps_the_last_rate_and_no_section_goes_blank(tmp_path):
     assert "T-bill rate as of 12 Nov 2026." in page and "T-bill rate as of 12 Nov 2026." in (site / "index.md").read_text()
     assert "dividends plus price change" in (site / "llms.txt").read_text()
     raw = json.loads((site / "v1" / "days" / f"{TODAY}.json").read_text())
-    assert tbill_of(raw)["value"] is None and "source down" in tbill_of(raw)["reason"], "the day file stays as read"
+    assert tbill_of(raw)["value"] is None and "could not be reached" in tbill_of(raw)["reason"], "the day file stays as read"
     assert json.loads((site / "v1" / "status.json").read_text())["sources"]["treasury"] == "failed"
 
 
@@ -164,7 +164,7 @@ def test_every_price_source_down_keeps_the_last_close_with_its_date(tmp_path):
     assert build.main(["--out", str(site / "v1"), "--date", TODAY.isoformat()], fetch=nothing) == 0, "the page still gets its day"
     assert pages.main(["--site", str(site)]) == 0
     c = ins_of(published(site), "STRC")["close_usd"]
-    assert (c["value"], c["as_of"], c["stale"]) == (good["value"], good["as_of"], True) and "source down" in c["kept"]["reason"]
+    assert (c["value"], c["as_of"], c["stale"]) == (good["value"], good["as_of"], True) and "could not be reached" in c["kept"]["reason"]
     kept = json.loads((site / "v1" / "status.json").read_text())["kept"]
     assert {"STRC.close_usd", "SATA.stated_rate_pct", "mmf_vmfxx.yield_pct"} <= set(kept)
     assert "STRC rate as of 13 Nov 2026" in (site / "index.html").read_text()
