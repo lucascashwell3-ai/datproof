@@ -8,6 +8,7 @@ import pytest
 
 from datproof_feed import sources
 from tests.test_feed_snapshot import run
+from tests.test_feed_sources import fake_fetch
 
 PREV = "2026-11-12"
 
@@ -101,7 +102,7 @@ def test_back_to_normal_after_a_glitch_passes():
     assert "held" not in day2["instruments"][0]["close_usd"]
 
 
-# ---------- the daily build: files written with the kept figure, exit code 1 ----------
+# ---------- the daily build: files written with the kept figure ----------
 
 @pytest.fixture(autouse=True)
 def _env(monkeypatch):
@@ -109,7 +110,8 @@ def _env(monkeypatch):
     monkeypatch.setenv("DATPROOF_STAMP", "off")
 
 
-def test_build_with_a_planted_jump_publishes_the_kept_figure_and_goes_red(tmp_path):
+def test_build_holds_an_unconfirmed_jump_and_the_next_build_the_same_day_settles_it(tmp_path):
+    """Only one source answers (the issuer), so a tripled price waits for a second read; the next build brings it."""
     assert run(tmp_path) == 0
     days = tmp_path / "days"
     today = json.loads((days / "2026-11-13.json").read_text())
@@ -120,11 +122,24 @@ def test_build_with_a_planted_jump_publishes_the_kept_figure_and_goes_red(tmp_pa
     (days / f"{PREV}.json").write_text(json.dumps(today))
     (days / "2026-11-13.json").unlink()
 
-    assert run(tmp_path) == 1
+    one_source = fake_fetch(fail="api.nasdaq.com")
+    assert run(tmp_path, fetch=one_source) == 0
     status = json.loads((tmp_path / "status.json").read_text())
     assert status["held"] == ["STRC.close_usd"] or "STRC.close_usd" in status["held"]
     pub = json.loads((tmp_path / "instruments.json").read_text())
     close = next(i for i in pub["instruments"] if i["ticker"] == "STRC")["close_usd"]
     assert close["value"] == round(real * 3, 2) and close["stale"] is True
 
-    assert run(tmp_path) == 1, "a re-run on the same day reads the kept day file and stays red"
+    first = (days / "2026-11-13.json").read_bytes()
+    assert run(tmp_path, fetch=one_source) == 0
+    assert json.loads((tmp_path / "status.json").read_text())["held"] == []
+    pub = json.loads((tmp_path / "instruments.json").read_text())
+    assert next(i for i in pub["instruments"] if i["ticker"] == "STRC")["close_usd"]["value"] == 99.91
+    assert (days / "2026-11-13.json").read_bytes() == first and len(list(days.glob("2026-11-13-*.json"))) == 1
+
+
+def test_a_jump_two_sources_agree_on_is_taken_at_once():
+    today = snap("2026-11-13", close=160.0, yld=7.5, confirmed_by="https://issuer.example")
+    assert sources.hold_jumps(today, snap(PREV)) == []
+    i = today["instruments"][0]
+    assert i["close_usd"]["value"] == 160.0 and i["yield_pct"]["value"] == 7.5

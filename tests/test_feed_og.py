@@ -77,13 +77,12 @@ def test_page_tags_point_at_the_picture_with_absolute_urls():
     assert (ROOT / "site" / "og.png").exists()
 
 
-def test_daily_job_builds_the_picture_and_a_failure_turns_the_run_red():
+def test_daily_job_builds_the_picture_and_reports_its_result():
     wf = (ROOT / ".github" / "workflows" / "grid.yml").read_text()
     assert "python -m datproof_feed.og --fetch-fonts $flag" in wf
-    assert "og_code: ${{ steps.og.outputs.og_code }}" in wf
-    assert 'if [ "$og" != "0" ]; then' in wf
+    assert '--step "picture=${{ steps.og.outputs.og_code }}"' in wf
     assert " site/og.png" in next(ln for ln in wf.splitlines() if ln.strip().startswith("git add "))
-    assert " pillow " in wf
+    assert "\npillow==" in (ROOT / ".github" / "daily-requirements.txt").read_text()
 
 
 def test_headline_face_is_never_committed():

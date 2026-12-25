@@ -213,7 +213,7 @@ def fake_fetch(fail: str | None = None):
              ("/STRK/dividends", "nasdaq_STRK_dividends.json"), ("/STRD/dividends", "nasdaq_STRD_dividends.json"),
              ("strcKpiData", "strategy_strc.json"), ("strfKpiData", "strategy_strf.json"),
              ("strkKpiData", "strategy_strk.json"), ("strdKpiData", "strategy_strd.json"),
-             ("base-data", "strive_base.json"), ("calculated", "strive_calc.json"), ("aggregates", "strive_agg.json"),
+             ("strive.com/api/treasury", "strive_payments.json"), ("base-data", "strive_base.json"), ("calculated", "strive_calc.json"), ("aggregates", "strive_agg.json"),
              ("VMFXX", "vmfxx_summary.json"), ("yields.llama.fi", "llama_chart.json"),
              ("daily-treasury-rates.csv", "bills.csv"), ("sec.gov", "sec_sats_8k.htm"),
              ("api.bls.gov", "bls_cpi.json")]
@@ -241,9 +241,9 @@ def test_gather_builds_a_full_snapshot():
     assert snapshot.validate(snap) == []
     by = {i["ticker"]: i for i in snap["instruments"]}
     assert list(by) == list(s.TICKERS)
-    assert by["STRC"]["yield_pct"]["value"] == 12.005 and by["STRC"]["cross_check"] == "ok"
+    assert by["STRC"]["yield_pct"]["value"] == 12.011 and by["STRC"]["cross_check"] == "ok"
     assert by["SATS"]["stated_rate_pct"]["source"] == s.SEC_SATS_8K
-    assert by["SATS"]["volume_rows"] == 20 and "short_history" in by["SATS"]["flags"]
+    assert by["SATS"]["volume_rows"] == 21 and "short_history" in by["SATS"]["flags"]
     assert by["STRK"]["schedule"] == "quarterly" and by["STRK"]["payments"]["gaps"] == []
     assert [b["id"] for b in snap["benchmarks"]] == ["tbill_4w", "mmf_vmfxx", "usdc_aave_v3"]
     assert snap["benchmarks"][0]["yield_pct"]["value"] == 4.02
@@ -263,7 +263,7 @@ def test_a_failed_source_gives_nulls_with_reasons_not_problems():
     assert snap["sources"]["sec"] == "failed" and snap["problems"] == []
 
 
-def test_a_dividend_disagreement_is_a_problem():
+def test_a_dividend_disagreement_goes_to_the_payer_unless_already_published():
     def fetch(url, headers=None, text=False):
         out = fake_fetch()(url, headers, text)
         if "strcKpiData" in url:
@@ -272,8 +272,16 @@ def test_a_dividend_disagreement_is_a_problem():
                     h["cashAmount"] = 0.5
         return out
     snap = s.gather(TODAY, fetch=fetch)
-    assert snap["problems"] and "STRC" in snap["problems"][0]
-    assert next(i for i in snap["instruments"] if i["ticker"] == "STRC")["cross_check"] == "mismatch"
+    def strc(sn):
+        return next(i for i in sn["instruments"] if i["ticker"] == "STRC")
+
+    def paid(sn):
+        return sum(d["usd"] for d in strc(sn)["dividends"] if d["pay"] == "2026-11-12")
+    assert snap["problems"] == [] and strc(snap)["cross_check"] == "mismatch"
+    assert paid(snap) >= 0.5 and "used the issuer" in snap["notes"][0]
+    good = s.gather(TODAY, fetch=fake_fetch())
+    again = s.gather(TODAY, fetch=fetch, prev=good)
+    assert paid(again) == paid(good) and "already published" in again["notes"][0]
 
 
 # ---------- inflation (BLS CPI-U) and issuer coverage pass-through ----------

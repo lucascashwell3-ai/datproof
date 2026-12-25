@@ -1,0 +1,9 @@
+httpx
+requests
+beautifulsoup4
+lxml
+pypdf
+pytest
+pyyaml
+pillow
+opentimestamps-client==0.8.0

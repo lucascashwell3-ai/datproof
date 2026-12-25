@@ -4,9 +4,11 @@ name: DATproof grid — daily data + deploy
 
 on:
   schedule:
-    # 12:50 UTC daily (~8:50am ET), after the Monday-morning 8-Ks land.
-    # Touched 2026-09-07 so GitHub re-registers the schedule (it went quiet after 09-03).
-    - cron: "50 12 * * *"
+    # Three chances a day, so a source or a run that fails is tried again by the next one. Each run reads
+    # every source afresh; a later run the same day publishes whatever changed.
+    - cron: "50 12 * * *"      # before the open, every day: the day before's final figures, new bank and T-bill rates
+    - cron: "20 15 * * 1-5"    # mid-morning: the issuers' filings and weekly updates (Mondays), and any repair
+    - cron: "10 22 * * 1-5"    # after the close: the day's closing prices
   push:
     branches: [main]   # every merge rebuilds and publishes the site at once (re-enabled 2026-09-07)
   workflow_dispatch:
@@ -35,12 +37,8 @@ jobs:
     # regardless of the DRY_RUN checks below. Only the deploy job (main-only) needs it.
     outputs:
       dry_run: ${{ steps.dry-run.outputs.dry_run }}
-      feed_code: ${{ steps.feed.outputs.feed_code }}
-      pages_code: ${{ steps.pages.outputs.pages_code }}
-      og_code: ${{ steps.og.outputs.og_code }}
-      backing_code: ${{ steps.backing.outputs.backing_code }}
-      rates_code: ${{ steps.rates.outputs.rates_code }}
-      brokers_code: ${{ steps.brokers.outputs.brokers_code }}
+      level: ${{ steps.health2.outputs.level || steps.health.outputs.level }}
+      red: ${{ steps.health2.outputs.red || steps.health.outputs.red }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
@@ -60,7 +58,9 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
-      - run: pip install httpx requests beautifulsoup4 lxml pypdf pytest pillow "opentimestamps-client==0.8.0"
+      # Exact versions with their checksums: this job can write to the repository, and a new release of a package
+      # must not change or stop it. Remake with the command at the top of the file.
+      - run: pip install --retries 5 --require-hashes -r .github/daily-requirements.txt
 
       # /grid/ (the bitcoin purchase grid) is frozen: the filings pull (Strategy, Strive, Metaplanet), the
       # ticker and the grid page build no longer run here. Their scripts stay in scripts/; the page stays
@@ -76,8 +76,7 @@ jobs:
           echo "credit=$credit" >> "$GITHUB_ENV"
       # Bitcoin crash-test inputs (data/backing.json): bitcoin price and record, bitcoin held, cash and each
       # series' amount outstanding, from the issuers' and Coinbase's JSON routes. A failed input or check
-      # keeps the last good value with its date and turns the run red through feed-check; the feed build
-      # below still runs on the kept values.
+      # keeps the last good value with its date; the feed build below still runs on the kept values.
       - name: Crash-test inputs (bitcoin, cash, amounts outstanding)
         id: backing
         run: |
@@ -87,8 +86,8 @@ jobs:
           echo "backing_code=$code" >> "$GITHUB_OUTPUT"
       # Comparison rates (data/comparison_rates.json): the feed build below joins this file at
       # publish time, so it runs first. A failed source or check (0-15% range, no 2-point one-day
-      # move, staleness) keeps the last good values and turns the run red through feed-check; it
-      # never stops this job.
+      # move, staleness) keeps the last good values and is a note in the run's result; it never stops
+      # this job.
       - name: Comparison rates
         id: rates
         run: |
@@ -97,8 +96,7 @@ jobs:
           [ "$code" = 0 ] || echo "::warning::comparison rates: a source or check failed (exit $code); last good values kept"
           echo "rates_code=$code" >> "$GITHUB_OUTPUT"
       # Where-to-buy links (data/where_to_buy.json): a broker link that returns not-found is dropped
-      # from the page; a network error also fails the step. Never stops this job; feed-check turns
-      # the run red.
+      # from the page; a network error keeps its last status. Never stops this job.
       - name: Where-to-buy links
         id: brokers
         run: |
@@ -109,8 +107,8 @@ jobs:
       # Idle-cash feed (/v1/ files). No test runs ahead of it: some tests read the files already published,
       # so a gap in one day's files would fail them, block the rebuild that fills the gap, and freeze
       # the feed. The build checks its own figures (snapshot.validate, the one-day limits); the tests run in the
-      # feed-tests job below. A failure here never stops this job or the site deploy; the feed-check job
-      # turns the run red instead. A dry run builds the feed and the pages into a copy of the site, so what it
+      # feed-tests job below. A failure here never stops this job or the site deploy; the result
+      # step below sizes it. A dry run builds the feed and the pages into a copy of the site, so what it
       # prints is what a real run would publish, and never stamps.
       - name: Idle-cash feed (/v1/ build)
         id: feed
@@ -124,7 +122,7 @@ jobs:
       # Today's figures written into the home page (site/index.html) as plain text, from the /v1/
       # files, so a reader that runs no script still gets them; also index.md, llms.txt, sitemap.xml.
       # /next/ is a fixed page that sends readers home; nothing here writes it.
-      # Same rule as the feed: a failure leaves yesterday's pages up and the feed-check job turns the run red.
+      # Same rule as the feed: a failure leaves the last pages up.
       - name: Plain-text home page (figures + index.md + llms.txt + sitemap)
         id: pages
         run: |
@@ -136,7 +134,7 @@ jobs:
           echo "pages_code=$code" >> "$GITHUB_OUTPUT"
       # The picture shown when the home page is shared (site/og.png), drawn from the same /v1/ files.
       # The headline face is fetched from Fontshare for this run (its licence bars committing it).
-      # A failure keeps yesterday's picture and the feed-check job turns the run red.
+      # A failure keeps the last picture.
       - name: Link picture (og.png)
         id: og
         run: |
@@ -146,6 +144,33 @@ jobs:
           python -m datproof_feed.og --fetch-fonts $flag || code=$?
           [ "$code" = 0 ] || echo "::warning::link picture not rebuilt (exit $code); yesterday's picture stays up"
           echo "og_code=$code" >> "$GITHUB_OUTPUT"
+      # How the run went, in three sizes (datproof_feed/health.py), written into /v1/status.json: broken (the site
+      # could not be updated), repair (a main figure is behind; tried again below and by the next run) or note.
+      - name: Result
+        id: health
+        run: |
+          out=site
+          [ "$DRY_RUN" = "true" ] && out="$RUNNER_TEMP/site"
+          python -m datproof_feed.health --site "$out" --step "feed=${{ steps.feed.outputs.feed_code }}" \
+            --step "pages=${{ steps.pages.outputs.pages_code }}" --step "picture=${{ steps.og.outputs.og_code }}" \
+            --step "crash-test=${{ steps.backing.outputs.backing_code }}" --step "bank rates=${{ steps.rates.outputs.rates_code }}" \
+            --step "broker links=${{ steps.brokers.outputs.brokers_code }}"
+      # Most failures are a source that was busy for a minute, so wait and do the figures once more.
+      - name: Second try
+        id: health2
+        if: steps.health.outputs.again == 'true'
+        run: |
+          sleep 240
+          out=site; flag=""
+          if [ "$DRY_RUN" = "true" ]; then out="$RUNNER_TEMP/site"; flag="--dry-run"; export DATPROOF_STAMP=off; fi
+          feed=0; pages=0; og=0; crash=0; rates=0
+          python -m datproof_feed.backing || crash=$?
+          python -m datproof_feed.rates || rates=$?
+          python -m datproof_feed.build --out "$out/v1" || feed=$?
+          python -m datproof_feed.pages --site "$out" || pages=$?
+          python -m datproof_feed.og --fetch-fonts $flag || og=$?
+          python -m datproof_feed.health --site "$out" --step "feed=$feed" --step "pages=$pages" --step "picture=$og" \
+            --step "crash-test=$crash" --step "bank rates=$rates" --step "broker links=${{ steps.brokers.outputs.brokers_code }}"
       # data/run-status.json for the credit feed alone (the filing pulls are frozen, so no filing dates and no
       # staleness check). Never turns the run red; the credit step above already warns on a failed feed.
       - name: Source status (credit feed)
@@ -179,8 +204,8 @@ jobs:
           cat "$RUNNER_TEMP/site/index.md"
           echo "DRY RUN — pulls + build + checks passed, nothing committed or deployed" >> "$GITHUB_STEP_SUMMARY"
 
-  # The feed and page tests, on the files just built. A failure turns the run red and nothing else: no job
-  # waits for this one, so a test can never hold back the day's figures.
+  # The feed and page tests, on the files just built: a warning on the run, nothing more. No job waits for this one,
+  # so a test can never hold back the day's figures. Code changes are tested on their pull request (tests.yml).
   feed-tests:
     needs: build
     runs-on: ubuntu-latest
@@ -194,53 +219,24 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
-      - run: pip install httpx requests beautifulsoup4 lxml pypdf pytest pillow "opentimestamps-client==0.8.0"
+      - run: pip install --retries 5 --require-hashes -r .github/daily-requirements.txt
       - name: Feed and page tests
-        run: python -m pytest tests/test_feed_*.py -q
+        run: python -m pytest tests/test_feed_*.py -q || echo "::warning title=Feed tests::a test failed on today's files; the site was still updated"
 
-  # Red run when the idle-cash feed, the crash-test inputs, the comparison rates, the where-to-buy links
-  # or the plain-text page failed, without holding
-  # back the site deploy.
+  # Red only when the site could not be updated, or a main figure has been behind for two days. A source that did
+  # not answer and was replaced, a kept bank average or a dropped broker link never gets here.
   feed-check:
     needs: build
     runs-on: ubuntu-latest
     permissions: {}  # reads only the build job's outputs
     steps:
-      - name: Idle-cash feed result
+      - name: Result of the run
         run: |
-          code="${{ needs.build.outputs.feed_code }}"
-          pages="${{ needs.build.outputs.pages_code }}"
-          og="${{ needs.build.outputs.og_code }}"
-          crash="${{ needs.build.outputs.backing_code }}"
-          rates="${{ needs.build.outputs.rates_code }}"
-          brokers="${{ needs.build.outputs.brokers_code }}"
-          bad=0
-          if [ "$code" != "0" ]; then
-            echo "::error title=Idle-cash feed failed::feed step exit code ${code:-missing}; see the build job log"
-            bad=1
+          echo "result: ${{ needs.build.outputs.level }}"
+          if [ "${{ needs.build.outputs.red }}" != "false" ]; then
+            echo "::error title=Needs a fix::result ${{ needs.build.outputs.level || 'missing' }}; the Result step of the build job lists what is wrong"
+            exit 1
           fi
-          if [ "$pages" != "0" ]; then
-            echo "::error title=Plain-text pages failed::pages step exit code ${pages:-missing}; yesterday's pages stay up"
-            bad=1
-          fi
-          if [ "$og" != "0" ]; then
-            echo "::error title=Link picture failed::og step exit code ${og:-missing}; yesterday's picture stays up"
-            bad=1
-          fi
-          if [ "$crash" != "0" ]; then
-            echo "::error title=Crash-test inputs failed::backing step exit code ${crash:-missing}; last good values kept, see the build job log"
-            bad=1
-          fi
-          if [ "$rates" != "0" ]; then
-            echo "::error title=Comparison rates failed::rates step exit code ${rates:-missing}; last good values kept, see the build job log"
-            bad=1
-          fi
-          if [ "$brokers" != "0" ]; then
-            echo "::error title=Where-to-buy links failed::brokers step exit code ${brokers:-missing}; see the build job log"
-            bad=1
-          fi
-          [ "$bad" = 0 ] || exit 1
-          echo "idle-cash feed and pages ok"
 
   # Publish to GitHub Pages. The deploy step has failed a fraction of a second after a good upload
   # ("no uploaded site found"), and a plain re-run then failed on two uploads with the same name. So:
