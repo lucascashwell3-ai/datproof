@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "built_at": "2026-12-25T00:02:37Z",
+  "built_at": "2026-12-25T00:33:39Z",
   "sources": {
     "nasdaq": "failed",
     "strategy": "ok",
@@ -28,6 +28,7 @@
     ]
   },
   "problems": [],
+  "notes": [],
   "nulls": [],
   "stale": [
     "STRC.avg_volume_30d",
@@ -48,6 +49,22 @@
     "STRD.avg_volume_30d",
     "mmf_vmfxx.yield_pct"
   ],
-  "snapshot_sha256": "7713ecc81253996b491b559136deb9f022c9d93509a78a6e7b84df4dd772ff22",
-  "stamp": "stamped; 0 earlier stamp(s) confirmed in bitcoin"
+  "snapshot": "days/2026-12-25-0033.json",
+  "snapshot_sha256": "fc6d77ea9baf7f0c8f32bd3f6ec6997656c567c70a9e36ec4b8c0acb7d40cba8",
+  "stamp": "stamped; 1 earlier stamp(s) confirmed in bitcoin",
+  "health": {
+    "level": "note",
+    "red": false,
+    "checked_at": "2026-12-25T00:33:49Z",
+    "broken": [],
+    "repair": [],
+    "notes": [
+      "nasdaq: did not answer; another source or the last figure was used",
+      "kept from an earlier day: STRC.avg_volume_30d",
+      "kept from an earlier day: STRF.avg_volume_30d",
+      "kept from an earlier day: STRK.avg_volume_30d",
+      "kept from an earlier day: STRD.avg_volume_30d",
+      "kept from an earlier day: mmf_vmfxx.yield_pct"
+    ]
+  }
 }

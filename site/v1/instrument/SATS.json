@@ -10,7 +10,7 @@
     "unit": "usd",
     "as_of": "2026-12-24",
     "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-24&toDate=2026-12-26",
-    "fetched_at": "2026-12-25T00:02:35Z",
+    "fetched_at": "2026-12-25T00:33:37Z",
     "stale": false,
     "reason": null
   },
@@ -19,7 +19,7 @@
     "unit": "shares",
     "as_of": "2026-12-24",
     "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-24&toDate=2026-12-26",
-    "fetched_at": "2026-12-25T00:02:35Z",
+    "fetched_at": "2026-12-25T00:33:37Z",
     "stale": false,
     "reason": null
   },
@@ -30,7 +30,7 @@
     "unit": "pct",
     "as_of": "2026-12-25",
     "source": "https://www.sec.gov/Archives/edgar/data/1920406/000095010326015849/dp255260_8k.htm",
-    "fetched_at": "2026-12-25T00:02:36Z",
+    "fetched_at": "2026-12-25T00:33:38Z",
     "stale": false,
     "reason": null
   },
@@ -58,7 +58,7 @@
   "trading_days": 49,
   "closes": {
     "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-24&toDate=2026-12-26",
-    "fetched_at": "2026-12-25T00:02:35Z",
+    "fetched_at": "2026-12-25T00:33:37Z",
     "from": "2025-12-24",
     "rows": [
       [
@@ -259,17 +259,20 @@
       ]
     ]
   },
-  "dividends_reason": "Bad: skipped: api.nasdaq.com did not answer 2 times in this run",
+  "cross_check": "skipped: no Nasdaq dividends",
   "dividends_kept_from": "2026-12-02",
   "schedule": "every business day",
-  "next_pay_date": null,
+  "next_pay_date": "2026-12-28",
   "payments": {
-    "paid": null,
-    "in_a_row": null,
+    "paid": 32,
+    "in_a_row": 32,
     "gaps": [],
-    "last_paid": null
+    "last_paid": "2026-12-24",
+    "since": "2026-11-09",
+    "schedules": [
+      "daily"
+    ]
   },
-  "cross_check": "no issuer list",
   "flags": [
     "price_moves",
     "fixed_rate",
@@ -492,9 +495,309 @@
       "ex": "2026-12-30",
       "pay": "2026-12-31",
       "usd": 0.0569
+    },
+    {
+      "ex": "2026-12-31",
+      "pay": "2027-01-04",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-04",
+      "pay": "2027-01-05",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-05",
+      "pay": "2027-01-06",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-06",
+      "pay": "2027-01-07",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-07",
+      "pay": "2027-01-08",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-08",
+      "pay": "2027-01-11",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-11",
+      "pay": "2027-01-12",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-12",
+      "pay": "2027-01-13",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-13",
+      "pay": "2027-01-14",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-14",
+      "pay": "2027-01-15",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-15",
+      "pay": "2027-01-19",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-19",
+      "pay": "2027-01-20",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-20",
+      "pay": "2027-01-21",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-21",
+      "pay": "2027-01-22",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-22",
+      "pay": "2027-01-25",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-25",
+      "pay": "2027-01-26",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-26",
+      "pay": "2027-01-27",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-27",
+      "pay": "2027-01-28",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-28",
+      "pay": "2027-01-29",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-01-29",
+      "pay": "2027-02-01",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-01",
+      "pay": "2027-02-02",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-02",
+      "pay": "2027-02-03",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-03",
+      "pay": "2027-02-04",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-04",
+      "pay": "2027-02-05",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-05",
+      "pay": "2027-02-08",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-08",
+      "pay": "2027-02-09",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-09",
+      "pay": "2027-02-10",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-10",
+      "pay": "2027-02-11",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-11",
+      "pay": "2027-02-12",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-12",
+      "pay": "2027-02-16",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-16",
+      "pay": "2027-02-17",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-17",
+      "pay": "2027-02-18",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-18",
+      "pay": "2027-02-19",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-19",
+      "pay": "2027-02-22",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-22",
+      "pay": "2027-02-23",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-23",
+      "pay": "2027-02-24",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-24",
+      "pay": "2027-02-25",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-25",
+      "pay": "2027-02-26",
+      "usd": 0.0658
+    },
+    {
+      "ex": "2027-02-26",
+      "pay": "2027-03-01",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-01",
+      "pay": "2027-03-02",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-02",
+      "pay": "2027-03-03",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-03",
+      "pay": "2027-03-04",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-04",
+      "pay": "2027-03-05",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-05",
+      "pay": "2027-03-08",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-08",
+      "pay": "2027-03-09",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-09",
+      "pay": "2027-03-10",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-10",
+      "pay": "2027-03-11",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-11",
+      "pay": "2027-03-12",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-12",
+      "pay": "2027-03-15",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-15",
+      "pay": "2027-03-16",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-16",
+      "pay": "2027-03-17",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-17",
+      "pay": "2027-03-18",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-18",
+      "pay": "2027-03-19",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-19",
+      "pay": "2027-03-22",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-22",
+      "pay": "2027-03-23",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-23",
+      "pay": "2027-03-24",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-24",
+      "pay": "2027-03-25",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-25",
+      "pay": "2027-03-29",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-29",
+      "pay": "2027-03-30",
+      "usd": 0.0569
+    },
+    {
+      "ex": "2027-03-30",
+      "pay": "2027-03-31",
+      "usd": 0.0569
     }
   ],
-  "dividends_source": "https://api.nasdaq.com/api/quote/SATS/dividends?assetclass=stocks",
+  "dividends_source": "https://strive.com/api/treasury",
   "avg_value_30d_usd": {
     "value": 18267288,
     "unit": "usd",
@@ -573,7 +876,7 @@
     "issuer": "Strive",
     "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
     "backing_x": 1.23,
-    "assets_usd": 2602524712,
+    "assets_usd": 2602036861,
     "claims_usd": 2120808000,
     "debt_usd": 0.0,
     "ahead": [
@@ -589,11 +892,11 @@
     "cash_years_basis": "Strive's own stated dividend reserve, in months / 12",
     "inputs": {
       "btc_usd": {
-        "value": 49161.68,
+        "value": 49150.68,
         "unit": "usd",
         "as_of": "2026-12-25",
         "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-        "fetched_at": "2026-12-25T00:00:55Z",
+        "fetched_at": "2026-12-25T00:31:54Z",
         "reason": null
       },
       "btc_record_usd": {
@@ -601,7 +904,7 @@
         "unit": "usd",
         "as_of": "2026-12-25",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-25T00:00:55Z",
+        "fetched_at": "2026-12-25T00:31:54Z",
         "reason": null
       },
       "btc_held": {
@@ -609,7 +912,7 @@
         "unit": "btc",
         "as_of": "2026-12-18",
         "source": "https://strive.com/treasury/api/dashboard/base-data",
-        "fetched_at": "2026-12-25T00:00:55Z",
+        "fetched_at": "2026-12-25T00:31:54Z",
         "reason": null,
         "filing": "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001920406/000162828026080533/asst-20261221.htm"
       },
@@ -618,7 +921,7 @@
         "unit": "usd",
         "as_of": "2026-12-18",
         "source": "https://strive.com/treasury/api/dashboard/base-data",
-        "fetched_at": "2026-12-25T00:00:55Z",
+        "fetched_at": "2026-12-25T00:31:54Z",
         "reason": null
       }
     }

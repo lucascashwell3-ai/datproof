@@ -13,8 +13,28 @@
           "days": 30,
           "amount_usd": 10000,
           "window_start": "2026-11-25",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2026-11-25",
+          "end_date": "2026-12-24",
+          "start_close_usd": 98.04,
+          "end_close_usd": 98.76,
+          "shares": 101,
+          "cash_left_usd": 97.96,
+          "dividends_paid": 19,
+          "dividends_usd": 89.89,
+          "earned_not_yet_paid_usd": 12.12,
+          "price_change_usd": 72.72,
+          "total_usd": 162.61,
+          "total_pct": 1.626,
+          "lowest": {
+            "value_usd": 8915.26,
+            "below_start_usd": 1084.74,
+            "below_start_pct": 10.847,
+            "date": "2026-12-04"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strcKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strcKpiData"
         },
         {
           "ticker": "SATA",
@@ -43,7 +63,7 @@
           },
           "as_of": "2026-12-24",
           "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-24&toDate=2026-12-26",
-          "dividends_source": "https://api.nasdaq.com/api/quote/SATA/dividends?assetclass=stocks"
+          "dividends_source": "https://strive.com/api/treasury"
         },
         {
           "ticker": "SATS",
@@ -72,7 +92,7 @@
           },
           "as_of": "2026-12-24",
           "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-24&toDate=2026-12-26",
-          "dividends_source": "https://api.nasdaq.com/api/quote/SATS/dividends?assetclass=stocks"
+          "dividends_source": "https://strive.com/api/treasury"
         },
         {
           "ticker": "STRF",
@@ -80,8 +100,28 @@
           "days": 30,
           "amount_usd": 10000,
           "window_start": "2026-11-25",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2026-11-25",
+          "end_date": "2026-12-24",
+          "start_close_usd": 97.36,
+          "end_close_usd": 95.13,
+          "shares": 102,
+          "cash_left_usd": 69.28,
+          "dividends_paid": 0,
+          "dividends_usd": 0,
+          "earned_not_yet_paid_usd": 255.0,
+          "price_change_usd": -227.46,
+          "total_usd": -227.46,
+          "total_pct": -2.275,
+          "lowest": {
+            "value_usd": 8915.74,
+            "below_start_usd": 1084.26,
+            "below_start_pct": 10.843,
+            "date": "2026-12-16"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strfKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strfKpiData"
         },
         {
           "ticker": "STRK",
@@ -89,8 +129,28 @@
           "days": 30,
           "amount_usd": 10000,
           "window_start": "2026-11-25",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2026-11-25",
+          "end_date": "2026-12-24",
+          "start_close_usd": 60.89,
+          "end_close_usd": 65.57,
+          "shares": 164,
+          "cash_left_usd": 14.04,
+          "dividends_paid": 0,
+          "dividends_usd": 0,
+          "earned_not_yet_paid_usd": 328.0,
+          "price_change_usd": 767.52,
+          "total_usd": 767.52,
+          "total_pct": 7.675,
+          "lowest": {
+            "value_usd": 8512.52,
+            "below_start_usd": 1487.48,
+            "below_start_pct": 14.875,
+            "date": "2026-12-16"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strkKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strkKpiData"
         },
         {
           "ticker": "STRD",
@@ -98,8 +158,28 @@
           "days": 30,
           "amount_usd": 10000,
           "window_start": "2026-11-25",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2026-11-25",
+          "end_date": "2026-12-24",
+          "start_close_usd": 62.11,
+          "end_close_usd": 66.98,
+          "shares": 161,
+          "cash_left_usd": 0.29,
+          "dividends_paid": 0,
+          "dividends_usd": 0,
+          "earned_not_yet_paid_usd": 402.5,
+          "price_change_usd": 784.07,
+          "total_usd": 784.07,
+          "total_pct": 7.841,
+          "lowest": {
+            "value_usd": 8261.2,
+            "below_start_usd": 1738.8,
+            "below_start_pct": 17.388,
+            "date": "2026-12-16"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strdKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strdKpiData"
         }
       ],
       "benchmarks": [
@@ -148,8 +228,28 @@
           "days": 90,
           "amount_usd": 10000,
           "window_start": "2026-09-26",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2026-09-28",
+          "end_date": "2026-12-24",
+          "start_close_usd": 99.1,
+          "end_close_usd": 98.76,
+          "shares": 100,
+          "cash_left_usd": 90.0,
+          "dividends_paid": 39,
+          "dividends_usd": 275.0,
+          "earned_not_yet_paid_usd": 12.0,
+          "price_change_usd": -34.0,
+          "total_usd": 241.0,
+          "total_pct": 2.41,
+          "lowest": {
+            "value_usd": 9006.0,
+            "below_start_usd": 994.0,
+            "below_start_pct": 9.94,
+            "date": "2026-12-04"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strcKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strcKpiData"
         },
         {
           "ticker": "SATA",
@@ -178,7 +278,7 @@
           },
           "as_of": "2026-12-24",
           "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-24&toDate=2026-12-26",
-          "dividends_source": "https://api.nasdaq.com/api/quote/SATA/dividends?assetclass=stocks"
+          "dividends_source": "https://strive.com/api/treasury"
         },
         {
           "ticker": "SATS",
@@ -195,8 +295,28 @@
           "days": 90,
           "amount_usd": 10000,
           "window_start": "2026-09-26",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2026-09-28",
+          "end_date": "2026-12-24",
+          "start_close_usd": 103.55,
+          "end_close_usd": 95.13,
+          "shares": 96,
+          "cash_left_usd": 59.2,
+          "dividends_paid": 0,
+          "dividends_usd": 0,
+          "earned_not_yet_paid_usd": 240.0,
+          "price_change_usd": -808.32,
+          "total_usd": -808.32,
+          "total_pct": -8.083,
+          "lowest": {
+            "value_usd": 8385.28,
+            "below_start_usd": 1614.72,
+            "below_start_pct": 16.147,
+            "date": "2026-12-16"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strfKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strfKpiData"
         },
         {
           "ticker": "STRK",
@@ -204,8 +324,28 @@
           "days": 90,
           "amount_usd": 10000,
           "window_start": "2026-09-26",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2026-09-28",
+          "end_date": "2026-12-24",
+          "start_close_usd": 75.15,
+          "end_close_usd": 65.57,
+          "shares": 133,
+          "cash_left_usd": 5.05,
+          "dividends_paid": 0,
+          "dividends_usd": 0,
+          "earned_not_yet_paid_usd": 266.0,
+          "price_change_usd": -1274.14,
+          "total_usd": -1274.14,
+          "total_pct": -12.741,
+          "lowest": {
+            "value_usd": 6897.11,
+            "below_start_usd": 3102.89,
+            "below_start_pct": 31.029,
+            "date": "2026-12-16"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strkKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strkKpiData"
         },
         {
           "ticker": "STRD",
@@ -213,8 +353,28 @@
           "days": 90,
           "amount_usd": 10000,
           "window_start": "2026-09-26",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2026-09-28",
+          "end_date": "2026-12-24",
+          "start_close_usd": 72.55,
+          "end_close_usd": 66.98,
+          "shares": 137,
+          "cash_left_usd": 60.65,
+          "dividends_paid": 0,
+          "dividends_usd": 0,
+          "earned_not_yet_paid_usd": 342.5,
+          "price_change_usd": -763.09,
+          "total_usd": -763.09,
+          "total_pct": -7.631,
+          "lowest": {
+            "value_usd": 7090.12,
+            "below_start_usd": 2909.88,
+            "below_start_pct": 29.099,
+            "date": "2026-12-16"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strdKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strdKpiData"
         }
       ],
       "benchmarks": [
@@ -263,8 +423,28 @@
           "days": 180,
           "amount_usd": 10000,
           "window_start": "2026-06-28",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2026-06-29",
+          "end_date": "2026-12-24",
+          "start_close_usd": 83.67,
+          "end_close_usd": 98.76,
+          "shares": 119,
+          "cash_left_usd": 43.27,
+          "dividends_paid": 45,
+          "dividends_usd": 681.77,
+          "earned_not_yet_paid_usd": 14.28,
+          "price_change_usd": 1795.71,
+          "total_usd": 2477.48,
+          "total_pct": 24.775,
+          "lowest": {
+            "value_usd": 10000.0,
+            "below_start_usd": 0.0,
+            "below_start_pct": 0.0,
+            "date": "2026-06-29"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strcKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strcKpiData"
         },
         {
           "ticker": "SATA",
@@ -293,7 +473,7 @@
           },
           "as_of": "2026-12-24",
           "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-24&toDate=2026-12-26",
-          "dividends_source": "https://api.nasdaq.com/api/quote/SATA/dividends?assetclass=stocks"
+          "dividends_source": "https://strive.com/api/treasury"
         },
         {
           "ticker": "SATS",
@@ -310,8 +490,28 @@
           "days": 180,
           "amount_usd": 10000,
           "window_start": "2026-06-28",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2026-06-29",
+          "end_date": "2026-12-24",
+          "start_close_usd": 91.98,
+          "end_close_usd": 95.13,
+          "shares": 108,
+          "cash_left_usd": 66.16,
+          "dividends_paid": 1,
+          "dividends_usd": 270.0,
+          "earned_not_yet_paid_usd": 270.0,
+          "price_change_usd": 340.2,
+          "total_usd": 610.2,
+          "total_pct": 6.102,
+          "lowest": {
+            "value_usd": 9703.0,
+            "below_start_usd": 297.0,
+            "below_start_pct": 2.97,
+            "date": "2026-12-16"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strfKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strfKpiData"
         },
         {
           "ticker": "STRK",
@@ -319,8 +519,28 @@
           "days": 180,
           "amount_usd": 10000,
           "window_start": "2026-06-28",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2026-06-29",
+          "end_date": "2026-12-24",
+          "start_close_usd": 59.49,
+          "end_close_usd": 65.57,
+          "shares": 168,
+          "cash_left_usd": 5.68,
+          "dividends_paid": 1,
+          "dividends_usd": 336.0,
+          "earned_not_yet_paid_usd": 336.0,
+          "price_change_usd": 1021.44,
+          "total_usd": 1357.44,
+          "total_pct": 13.574,
+          "lowest": {
+            "value_usd": 9047.44,
+            "below_start_usd": 952.56,
+            "below_start_pct": 9.526,
+            "date": "2026-12-16"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strkKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strkKpiData"
         },
         {
           "ticker": "STRD",
@@ -328,8 +548,28 @@
           "days": 180,
           "amount_usd": 10000,
           "window_start": "2026-06-28",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2026-06-29",
+          "end_date": "2026-12-24",
+          "start_close_usd": 56.25,
+          "end_close_usd": 66.98,
+          "shares": 177,
+          "cash_left_usd": 43.75,
+          "dividends_paid": 1,
+          "dividends_usd": 442.5,
+          "earned_not_yet_paid_usd": 442.5,
+          "price_change_usd": 1899.21,
+          "total_usd": 2341.71,
+          "total_pct": 23.417,
+          "lowest": {
+            "value_usd": 9568.12,
+            "below_start_usd": 431.88,
+            "below_start_pct": 4.319,
+            "date": "2026-12-16"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strdKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strdKpiData"
         }
       ],
       "benchmarks": [
@@ -378,8 +618,28 @@
           "days": 365,
           "amount_usd": 10000,
           "window_start": "2025-12-25",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2025-12-26",
+          "end_date": "2026-12-24",
+          "start_close_usd": 99.15,
+          "end_close_usd": 98.76,
+          "shares": 100,
+          "cash_left_usd": 85.0,
+          "dividends_paid": 51,
+          "dividends_usd": 1141.67,
+          "earned_not_yet_paid_usd": 12.0,
+          "price_change_usd": -39.0,
+          "total_usd": 1102.67,
+          "total_pct": 11.027,
+          "lowest": {
+            "value_usd": 8014.92,
+            "below_start_usd": 1985.08,
+            "below_start_pct": 19.851,
+            "date": "2026-06-26"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strcKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strcKpiData"
         },
         {
           "ticker": "SATA",
@@ -408,7 +668,7 @@
           },
           "as_of": "2026-12-24",
           "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-24&toDate=2026-12-26",
-          "dividends_source": "https://api.nasdaq.com/api/quote/SATA/dividends?assetclass=stocks"
+          "dividends_source": "https://strive.com/api/treasury"
         },
         {
           "ticker": "SATS",
@@ -425,8 +685,28 @@
           "days": 365,
           "amount_usd": 10000,
           "window_start": "2025-12-25",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2025-12-26",
+          "end_date": "2026-12-24",
+          "start_close_usd": 106.02,
+          "end_close_usd": 95.13,
+          "shares": 94,
+          "cash_left_usd": 34.12,
+          "dividends_paid": 3,
+          "dividends_usd": 705.0,
+          "earned_not_yet_paid_usd": 235.0,
+          "price_change_usd": -1023.66,
+          "total_usd": -318.66,
+          "total_pct": -3.187,
+          "lowest": {
+            "value_usd": 8199.9,
+            "below_start_usd": 1800.1,
+            "below_start_pct": 18.001,
+            "date": "2026-06-26"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strfKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strfKpiData"
         },
         {
           "ticker": "STRK",
@@ -434,8 +714,28 @@
           "days": 365,
           "amount_usd": 10000,
           "window_start": "2025-12-25",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2025-12-26",
+          "end_date": "2026-12-24",
+          "start_close_usd": 82.23,
+          "end_close_usd": 65.57,
+          "shares": 121,
+          "cash_left_usd": 50.17,
+          "dividends_paid": 3,
+          "dividends_usd": 726.0,
+          "earned_not_yet_paid_usd": 242.0,
+          "price_change_usd": -2015.86,
+          "total_usd": -1289.86,
+          "total_pct": -12.899,
+          "lowest": {
+            "value_usd": 6550.29,
+            "below_start_usd": 3449.71,
+            "below_start_pct": 34.497,
+            "date": "2026-06-25"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strkKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strkKpiData"
         },
         {
           "ticker": "STRD",
@@ -443,8 +743,28 @@
           "days": 365,
           "amount_usd": 10000,
           "window_start": "2025-12-25",
-          "skipped": true,
-          "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+          "skipped": false,
+          "start_date": "2025-12-26",
+          "end_date": "2026-12-24",
+          "start_close_usd": 76.46,
+          "end_close_usd": 66.98,
+          "shares": 130,
+          "cash_left_usd": 60.2,
+          "dividends_paid": 3,
+          "dividends_usd": 975.0,
+          "earned_not_yet_paid_usd": 325.0,
+          "price_change_usd": -1232.4,
+          "total_usd": -257.4,
+          "total_pct": -2.574,
+          "lowest": {
+            "value_usd": 6885.2,
+            "below_start_usd": 3114.8,
+            "below_start_pct": 31.148,
+            "date": "2026-06-25"
+          },
+          "as_of": "2026-12-24",
+          "source": "https://api.strategy.com/btc/strdKpiData",
+          "dividends_source": "https://api.strategy.com/btc/strdKpiData"
         }
       ],
       "benchmarks": [
@@ -513,23 +833,23 @@
             "est_income_usd": 299.61,
             "est_income_reason": null,
             "pay_in_hold": true,
-            "pay_in_hold_basis": "stated schedule: pays every business day; no pay date is in today's feed",
+            "pay_in_hold_basis": "declared next pay date 2026-12-28",
             "worst_drop_pct": 25.482,
             "hold_odds": {
               "days": 90,
-              "holds": 173,
+              "holds": 189,
               "bought_from": "2025-12-24",
-              "bought_to": "2026-09-02",
+              "bought_to": "2026-09-25",
               "closes_from": "2025-12-24",
               "tbill_pct": 4.23,
               "tbill_hold_pct": 1.043,
-              "beat_tbill": 112,
-              "beat_tbill_pct": 64.7,
-              "lost": 58,
-              "lost_pct": 33.5,
-              "ahead": 115,
-              "ahead_pct": 66.5,
-              "median_pct": 2.82,
+              "beat_tbill": 116,
+              "beat_tbill_pct": 61.4,
+              "lost": 69,
+              "lost_pct": 36.5,
+              "ahead": 120,
+              "ahead_pct": 63.5,
+              "median_pct": 2.76,
               "worst_pct": -22.53,
               "worst_bought": "2026-03-30"
             },
@@ -548,7 +868,7 @@
             "par_usd": 100,
             "stated_rate_pct": 12.0,
             "schedule": "every business day",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-28",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
@@ -566,7 +886,7 @@
             "est_income_usd": 393.85,
             "est_income_reason": null,
             "pay_in_hold": true,
-            "pay_in_hold_basis": "stated schedule: pays every business day; no pay date is in today's feed",
+            "pay_in_hold_basis": "declared next pay date 2026-12-28",
             "worst_drop_pct": 33.323,
             "hold_odds": {
               "days": 90,
@@ -601,7 +921,7 @@
             "par_usd": 100,
             "stated_rate_pct": 13.25,
             "schedule": "every business day",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-28",
             "flags": [
               "price_moves",
               "issuer_sets_rate"
@@ -618,7 +938,7 @@
             "est_income_usd": 450.67,
             "est_income_reason": null,
             "pay_in_hold": true,
-            "pay_in_hold_basis": "stated schedule: pays every business day; no pay date is in today's feed",
+            "pay_in_hold_basis": "declared next pay date 2026-12-28",
             "worst_drop_pct": 34.654,
             "hold_odds": null,
             "hold_odds_reason": "not enough history: 0 past holds of 90 days fit in 49 trading days of closes; 60 are needed",
@@ -636,7 +956,7 @@
             "par_usd": 100,
             "stated_rate_pct": 15.0,
             "schedule": "every business day",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-28",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
@@ -653,28 +973,28 @@
             "name": "Strategy Strife preferred",
             "kind": "preferred",
             "yield_pct": 10.512,
-            "est_income_usd": null,
-            "est_income_reason": "cannot tell: pays quarterly, and no pay date is in today's feed",
-            "pay_in_hold": null,
-            "pay_in_hold_basis": "cannot tell: pays quarterly, and no pay date is in today's feed",
+            "est_income_usd": 259.2,
+            "est_income_reason": null,
+            "pay_in_hold": true,
+            "pay_in_hold_basis": "declared next pay date 2026-12-31",
             "worst_drop_pct": 20.556,
             "hold_odds": {
               "days": 90,
-              "holds": 173,
+              "holds": 189,
               "bought_from": "2025-12-24",
-              "bought_to": "2026-09-02",
+              "bought_to": "2026-09-25",
               "closes_from": "2025-12-24",
               "tbill_pct": 4.23,
               "tbill_hold_pct": 1.043,
               "beat_tbill": 95,
-              "beat_tbill_pct": 54.9,
-              "lost": 72,
-              "lost_pct": 41.6,
+              "beat_tbill_pct": 50.3,
+              "lost": 88,
+              "lost_pct": 46.6,
               "ahead": 101,
-              "ahead_pct": 58.4,
-              "median_pct": 1.98,
-              "worst_pct": -8.46,
-              "worst_bought": "2026-03-30"
+              "ahead_pct": 53.4,
+              "median_pct": 1.16,
+              "worst_pct": -14.15,
+              "worst_bought": "2026-09-17"
             },
             "hold_odds_reason": null,
             "profile": {
@@ -690,12 +1010,11 @@
             "par_usd": 100,
             "stated_rate_pct": 10.0,
             "schedule": "quarterly",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-31",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
               "fixed_rate",
-              "no_payment_in_window",
               "stale"
             ],
             "as_of": "2026-12-24",
@@ -707,28 +1026,28 @@
             "name": "Strategy Strike preferred",
             "kind": "preferred",
             "yield_pct": 12.201,
-            "est_income_usd": null,
-            "est_income_reason": "cannot tell: pays quarterly, and no pay date is in today's feed",
-            "pay_in_hold": null,
-            "pay_in_hold_basis": "cannot tell: pays quarterly, and no pay date is in today's feed",
+            "est_income_usd": 300.85,
+            "est_income_reason": null,
+            "pay_in_hold": true,
+            "pay_in_hold_basis": "declared next pay date 2026-12-31",
             "worst_drop_pct": 41.227,
             "hold_odds": {
               "days": 90,
-              "holds": 173,
+              "holds": 189,
               "bought_from": "2025-12-24",
-              "bought_to": "2026-09-02",
+              "bought_to": "2026-09-25",
               "closes_from": "2025-12-24",
               "tbill_pct": 4.23,
               "tbill_hold_pct": 1.043,
               "beat_tbill": 63,
-              "beat_tbill_pct": 36.4,
-              "lost": 106,
-              "lost_pct": 61.3,
+              "beat_tbill_pct": 33.3,
+              "lost": 122,
+              "lost_pct": 64.6,
               "ahead": 67,
-              "ahead_pct": 38.7,
-              "median_pct": -6.17,
-              "worst_pct": -25.82,
-              "worst_bought": "2026-03-27"
+              "ahead_pct": 35.4,
+              "median_pct": -7.69,
+              "worst_pct": -27.56,
+              "worst_bought": "2026-09-08"
             },
             "hold_odds_reason": null,
             "profile": {
@@ -744,12 +1063,11 @@
             "par_usd": 100,
             "stated_rate_pct": 8.0,
             "schedule": "quarterly",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-31",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
               "fixed_rate",
-              "no_payment_in_window",
               "stale"
             ],
             "as_of": "2026-12-24",
@@ -761,26 +1079,26 @@
             "name": "Strategy Stride preferred",
             "kind": "preferred",
             "yield_pct": 14.93,
-            "est_income_usd": null,
-            "est_income_reason": "cannot tell: pays quarterly, and no pay date is in today's feed",
-            "pay_in_hold": null,
-            "pay_in_hold_basis": "cannot tell: pays quarterly, and no pay date is in today's feed",
+            "est_income_usd": 368.14,
+            "est_income_reason": null,
+            "pay_in_hold": true,
+            "pay_in_hold_basis": "declared next pay date 2026-12-31",
             "worst_drop_pct": 37.296,
             "hold_odds": {
               "days": 90,
-              "holds": 173,
+              "holds": 189,
               "bought_from": "2025-12-24",
-              "bought_to": "2026-09-02",
+              "bought_to": "2026-09-25",
               "closes_from": "2025-12-24",
               "tbill_pct": 4.23,
               "tbill_hold_pct": 1.043,
               "beat_tbill": 83,
-              "beat_tbill_pct": 48.0,
-              "lost": 82,
-              "lost_pct": 47.4,
+              "beat_tbill_pct": 43.9,
+              "lost": 98,
+              "lost_pct": 51.9,
               "ahead": 91,
-              "ahead_pct": 52.6,
-              "median_pct": 0.61,
+              "ahead_pct": 48.1,
+              "median_pct": -0.69,
               "worst_pct": -28.39,
               "worst_bought": "2026-03-27"
             },
@@ -798,12 +1116,11 @@
             "par_usd": 100,
             "stated_rate_pct": 10.0,
             "schedule": "quarterly",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-31",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
               "fixed_rate",
-              "no_payment_in_window",
               "stale"
             ],
             "as_of": "2026-12-24",
@@ -812,11 +1129,11 @@
           }
         ],
         "summary": [
-          "STRC, 90-day holds over the past year: beat a T-bill 65% of the time, lost money 34% of the time, middle result +2.82%, worst -22.53%.",
+          "STRC, 90-day holds over the past year: beat a T-bill 61% of the time, lost money 37% of the time, middle result +2.76%, worst -22.53%.",
           "SATA, 90-day holds over the past year: beat a T-bill 75% of the time, lost money 20% of the time, middle result +3.38%, worst -29.74%.",
-          "STRF, 90-day holds over the past year: beat a T-bill 55% of the time, lost money 42% of the time, middle result +1.98%, worst -8.46%.",
-          "STRK, 90-day holds over the past year: beat a T-bill 36% of the time, lost money 61% of the time, middle result -6.17%, worst -25.82%.",
-          "STRD, 90-day holds over the past year: beat a T-bill 48% of the time, lost money 47% of the time, middle result +0.61%, worst -28.39%."
+          "STRF, 90-day holds over the past year: beat a T-bill 50% of the time, lost money 47% of the time, middle result +1.16%, worst -14.15%.",
+          "STRK, 90-day holds over the past year: beat a T-bill 33% of the time, lost money 65% of the time, middle result -7.69%, worst -27.56%.",
+          "STRD, 90-day holds over the past year: beat a T-bill 44% of the time, lost money 52% of the time, middle result -0.69%, worst -28.39%."
         ],
         "benchmarks": [
           {
@@ -848,13 +1165,13 @@
             "id": "usdc_aave_v3",
             "kind": "usdc_lending",
             "name": "USDC lending on Aave v3 (Ethereum)",
-            "yield_pct": 3.51,
-            "est_income_usd": 86.55,
+            "yield_pct": 3.499,
+            "est_income_usd": 86.28,
             "holdable": true,
             "flags": [
               "smart_contract_risk"
             ],
-            "as_of": "2026-12-24",
+            "as_of": "2026-12-25",
             "source": "https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f9501"
           }
         ],
@@ -873,8 +1190,28 @@
             "days": 90,
             "amount_usd": 10000,
             "window_start": "2026-09-26",
-            "skipped": true,
-            "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+            "skipped": false,
+            "start_date": "2026-09-28",
+            "end_date": "2026-12-24",
+            "start_close_usd": 99.1,
+            "end_close_usd": 98.76,
+            "shares": 100,
+            "cash_left_usd": 90.0,
+            "dividends_paid": 39,
+            "dividends_usd": 275.0,
+            "earned_not_yet_paid_usd": 12.0,
+            "price_change_usd": -34.0,
+            "total_usd": 241.0,
+            "total_pct": 2.41,
+            "lowest": {
+              "value_usd": 9006.0,
+              "below_start_usd": 994.0,
+              "below_start_pct": 9.94,
+              "date": "2026-12-04"
+            },
+            "as_of": "2026-12-24",
+            "source": "https://api.strategy.com/btc/strcKpiData",
+            "dividends_source": "https://api.strategy.com/btc/strcKpiData"
           },
           {
             "ticker": "SATA",
@@ -903,7 +1240,7 @@
             },
             "as_of": "2026-12-24",
             "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-24&toDate=2026-12-26",
-            "dividends_source": "https://api.nasdaq.com/api/quote/SATA/dividends?assetclass=stocks"
+            "dividends_source": "https://strive.com/api/treasury"
           },
           {
             "ticker": "SATS",
@@ -920,8 +1257,28 @@
             "days": 90,
             "amount_usd": 10000,
             "window_start": "2026-09-26",
-            "skipped": true,
-            "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+            "skipped": false,
+            "start_date": "2026-09-28",
+            "end_date": "2026-12-24",
+            "start_close_usd": 103.55,
+            "end_close_usd": 95.13,
+            "shares": 96,
+            "cash_left_usd": 59.2,
+            "dividends_paid": 0,
+            "dividends_usd": 0,
+            "earned_not_yet_paid_usd": 240.0,
+            "price_change_usd": -808.32,
+            "total_usd": -808.32,
+            "total_pct": -8.083,
+            "lowest": {
+              "value_usd": 8385.28,
+              "below_start_usd": 1614.72,
+              "below_start_pct": 16.147,
+              "date": "2026-12-16"
+            },
+            "as_of": "2026-12-24",
+            "source": "https://api.strategy.com/btc/strfKpiData",
+            "dividends_source": "https://api.strategy.com/btc/strfKpiData"
           },
           {
             "ticker": "STRK",
@@ -929,8 +1286,28 @@
             "days": 90,
             "amount_usd": 10000,
             "window_start": "2026-09-26",
-            "skipped": true,
-            "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+            "skipped": false,
+            "start_date": "2026-09-28",
+            "end_date": "2026-12-24",
+            "start_close_usd": 75.15,
+            "end_close_usd": 65.57,
+            "shares": 133,
+            "cash_left_usd": 5.05,
+            "dividends_paid": 0,
+            "dividends_usd": 0,
+            "earned_not_yet_paid_usd": 266.0,
+            "price_change_usd": -1274.14,
+            "total_usd": -1274.14,
+            "total_pct": -12.741,
+            "lowest": {
+              "value_usd": 6897.11,
+              "below_start_usd": 3102.89,
+              "below_start_pct": 31.029,
+              "date": "2026-12-16"
+            },
+            "as_of": "2026-12-24",
+            "source": "https://api.strategy.com/btc/strkKpiData",
+            "dividends_source": "https://api.strategy.com/btc/strkKpiData"
           },
           {
             "ticker": "STRD",
@@ -938,8 +1315,28 @@
             "days": 90,
             "amount_usd": 10000,
             "window_start": "2026-09-26",
-            "skipped": true,
-            "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+            "skipped": false,
+            "start_date": "2026-09-28",
+            "end_date": "2026-12-24",
+            "start_close_usd": 72.55,
+            "end_close_usd": 66.98,
+            "shares": 137,
+            "cash_left_usd": 60.65,
+            "dividends_paid": 0,
+            "dividends_usd": 0,
+            "earned_not_yet_paid_usd": 342.5,
+            "price_change_usd": -763.09,
+            "total_usd": -763.09,
+            "total_pct": -7.631,
+            "lowest": {
+              "value_usd": 7090.12,
+              "below_start_usd": 2909.88,
+              "below_start_pct": 29.099,
+              "date": "2026-12-16"
+            },
+            "as_of": "2026-12-24",
+            "source": "https://api.strategy.com/btc/strdKpiData",
+            "dividends_source": "https://api.strategy.com/btc/strdKpiData"
           }
         ],
         "benchmarks": [
@@ -1007,23 +1404,23 @@
             "est_income_usd": 14980.68,
             "est_income_reason": null,
             "pay_in_hold": true,
-            "pay_in_hold_basis": "stated schedule: pays every business day; no pay date is in today's feed",
+            "pay_in_hold_basis": "declared next pay date 2026-12-28",
             "worst_drop_pct": 25.482,
             "hold_odds": {
               "days": 180,
-              "holds": 111,
+              "holds": 126,
               "bought_from": "2025-12-24",
-              "bought_to": "2026-06-04",
+              "bought_to": "2026-06-26",
               "closes_from": "2025-12-24",
               "tbill_pct": 4.23,
               "tbill_hold_pct": 2.086,
-              "beat_tbill": 71,
-              "beat_tbill_pct": 64.0,
-              "lost": 28,
-              "lost_pct": 25.2,
-              "ahead": 83,
-              "ahead_pct": 74.8,
-              "median_pct": 4.04,
+              "beat_tbill": 82,
+              "beat_tbill_pct": 65.1,
+              "lost": 31,
+              "lost_pct": 24.6,
+              "ahead": 95,
+              "ahead_pct": 75.4,
+              "median_pct": 4.25,
               "worst_pct": -18.92,
               "worst_bought": "2025-12-30"
             },
@@ -1042,7 +1439,7 @@
             "par_usd": 100,
             "stated_rate_pct": 12.0,
             "schedule": "every business day",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-28",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
@@ -1060,7 +1457,7 @@
             "est_income_usd": 19692.74,
             "est_income_reason": null,
             "pay_in_hold": true,
-            "pay_in_hold_basis": "stated schedule: pays every business day; no pay date is in today's feed",
+            "pay_in_hold_basis": "declared next pay date 2026-12-28",
             "worst_drop_pct": 33.323,
             "hold_odds": {
               "days": 180,
@@ -1095,7 +1492,7 @@
             "par_usd": 100,
             "stated_rate_pct": 13.25,
             "schedule": "every business day",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-28",
             "flags": [
               "price_moves",
               "issuer_sets_rate"
@@ -1112,7 +1509,7 @@
             "est_income_usd": 22533.29,
             "est_income_reason": null,
             "pay_in_hold": true,
-            "pay_in_hold_basis": "stated schedule: pays every business day; no pay date is in today's feed",
+            "pay_in_hold_basis": "declared next pay date 2026-12-28",
             "worst_drop_pct": 34.654,
             "hold_odds": null,
             "hold_odds_reason": "not enough history: 0 past holds of 180 days fit in 49 trading days of closes; 60 are needed",
@@ -1130,7 +1527,7 @@
             "par_usd": 100,
             "stated_rate_pct": 15.0,
             "schedule": "every business day",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-28",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
@@ -1151,23 +1548,23 @@
             "est_income_usd": 12960.0,
             "est_income_reason": null,
             "pay_in_hold": true,
-            "pay_in_hold_basis": "stated schedule: pays quarterly; no pay date is in today's feed",
+            "pay_in_hold_basis": "declared next pay date 2026-12-31",
             "worst_drop_pct": 20.556,
             "hold_odds": {
               "days": 180,
-              "holds": 111,
+              "holds": 126,
               "bought_from": "2025-12-24",
-              "bought_to": "2026-06-04",
+              "bought_to": "2026-06-26",
               "closes_from": "2025-12-24",
               "tbill_pct": 4.23,
               "tbill_hold_pct": 2.086,
-              "beat_tbill": 80,
-              "beat_tbill_pct": 72.1,
-              "lost": 18,
-              "lost_pct": 16.2,
-              "ahead": 93,
-              "ahead_pct": 83.8,
-              "median_pct": 5.66,
+              "beat_tbill": 89,
+              "beat_tbill_pct": 70.6,
+              "lost": 21,
+              "lost_pct": 16.7,
+              "ahead": 105,
+              "ahead_pct": 83.3,
+              "median_pct": 5.42,
               "worst_pct": -13.65,
               "worst_bought": "2025-12-29"
             },
@@ -1185,7 +1582,7 @@
             "par_usd": 100,
             "stated_rate_pct": 10.0,
             "schedule": "quarterly",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-31",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
@@ -1205,23 +1602,23 @@
             "est_income_usd": 15042.33,
             "est_income_reason": null,
             "pay_in_hold": true,
-            "pay_in_hold_basis": "stated schedule: pays quarterly; no pay date is in today's feed",
+            "pay_in_hold_basis": "declared next pay date 2026-12-31",
             "worst_drop_pct": 41.227,
             "hold_odds": {
               "days": 180,
-              "holds": 111,
+              "holds": 126,
               "bought_from": "2025-12-24",
-              "bought_to": "2026-06-04",
+              "bought_to": "2026-06-26",
               "closes_from": "2025-12-24",
               "tbill_pct": 4.23,
               "tbill_hold_pct": 2.086,
-              "beat_tbill": 23,
-              "beat_tbill_pct": 20.7,
-              "lost": 85,
-              "lost_pct": 76.6,
-              "ahead": 26,
-              "ahead_pct": 23.4,
-              "median_pct": -6.17,
+              "beat_tbill": 27,
+              "beat_tbill_pct": 21.4,
+              "lost": 96,
+              "lost_pct": 76.2,
+              "ahead": 30,
+              "ahead_pct": 23.8,
+              "median_pct": -6.15,
               "worst_pct": -29.21,
               "worst_bought": "2025-12-29"
             },
@@ -1239,7 +1636,7 @@
             "par_usd": 100,
             "stated_rate_pct": 8.0,
             "schedule": "quarterly",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-31",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
@@ -1259,23 +1656,23 @@
             "est_income_usd": 18406.85,
             "est_income_reason": null,
             "pay_in_hold": true,
-            "pay_in_hold_basis": "stated schedule: pays quarterly; no pay date is in today's feed",
+            "pay_in_hold_basis": "declared next pay date 2026-12-31",
             "worst_drop_pct": 37.296,
             "hold_odds": {
               "days": 180,
-              "holds": 111,
+              "holds": 126,
               "bought_from": "2025-12-24",
-              "bought_to": "2026-06-04",
+              "bought_to": "2026-06-26",
               "closes_from": "2025-12-24",
               "tbill_pct": 4.23,
               "tbill_hold_pct": 2.086,
-              "beat_tbill": 23,
-              "beat_tbill_pct": 20.7,
-              "lost": 76,
-              "lost_pct": 68.5,
-              "ahead": 35,
-              "ahead_pct": 31.5,
-              "median_pct": -2.63,
+              "beat_tbill": 27,
+              "beat_tbill_pct": 21.4,
+              "lost": 87,
+              "lost_pct": 69.0,
+              "ahead": 39,
+              "ahead_pct": 31.0,
+              "median_pct": -2.71,
               "worst_pct": -24.01,
               "worst_bought": "2025-12-30"
             },
@@ -1293,7 +1690,7 @@
             "par_usd": 100,
             "stated_rate_pct": 10.0,
             "schedule": "quarterly",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-31",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
@@ -1307,11 +1704,11 @@
           }
         ],
         "summary": [
-          "STRC, 180-day holds over the past year: beat a T-bill 64% of the time, lost money 25% of the time, middle result +4.04%, worst -18.92%.",
+          "STRC, 180-day holds over the past year: beat a T-bill 65% of the time, lost money 25% of the time, middle result +4.25%, worst -18.92%.",
           "SATA, 180-day holds over the past year: beat a T-bill 76% of the time, lost money 18% of the time, middle result +6.53%, worst -25.72%.",
-          "STRF, 180-day holds over the past year: beat a T-bill 72% of the time, lost money 16% of the time, middle result +5.66%, worst -13.65%.",
-          "STRK, 180-day holds over the past year: beat a T-bill 21% of the time, lost money 77% of the time, middle result -6.17%, worst -29.21%.",
-          "STRD, 180-day holds over the past year: beat a T-bill 21% of the time, lost money 68% of the time, middle result -2.63%, worst -24.01%."
+          "STRF, 180-day holds over the past year: beat a T-bill 71% of the time, lost money 17% of the time, middle result +5.42%, worst -13.65%.",
+          "STRK, 180-day holds over the past year: beat a T-bill 21% of the time, lost money 76% of the time, middle result -6.15%, worst -29.21%.",
+          "STRD, 180-day holds over the past year: beat a T-bill 21% of the time, lost money 69% of the time, middle result -2.71%, worst -24.01%."
         ],
         "benchmarks": [
           {
@@ -1343,13 +1740,13 @@
             "id": "usdc_aave_v3",
             "kind": "usdc_lending",
             "name": "USDC lending on Aave v3 (Ethereum)",
-            "yield_pct": 3.51,
-            "est_income_usd": 4327.4,
+            "yield_pct": 3.499,
+            "est_income_usd": 4313.84,
             "holdable": true,
             "flags": [
               "smart_contract_risk"
             ],
-            "as_of": "2026-12-24",
+            "as_of": "2026-12-25",
             "source": "https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f9501"
           }
         ],
@@ -1368,8 +1765,28 @@
             "days": 180,
             "amount_usd": 250000,
             "window_start": "2026-06-28",
-            "skipped": true,
-            "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+            "skipped": false,
+            "start_date": "2026-06-29",
+            "end_date": "2026-12-24",
+            "start_close_usd": 83.67,
+            "end_close_usd": 98.76,
+            "shares": 2987,
+            "cash_left_usd": 77.71,
+            "dividends_paid": 45,
+            "dividends_usd": 17113.02,
+            "earned_not_yet_paid_usd": 358.44,
+            "price_change_usd": 45073.83,
+            "total_usd": 62186.85,
+            "total_pct": 24.875,
+            "lowest": {
+              "value_usd": 250000.0,
+              "below_start_usd": 0.0,
+              "below_start_pct": 0.0,
+              "date": "2026-06-29"
+            },
+            "as_of": "2026-12-24",
+            "source": "https://api.strategy.com/btc/strcKpiData",
+            "dividends_source": "https://api.strategy.com/btc/strcKpiData"
           },
           {
             "ticker": "SATA",
@@ -1398,7 +1815,7 @@
             },
             "as_of": "2026-12-24",
             "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-24&toDate=2026-12-26",
-            "dividends_source": "https://api.nasdaq.com/api/quote/SATA/dividends?assetclass=stocks"
+            "dividends_source": "https://strive.com/api/treasury"
           },
           {
             "ticker": "SATS",
@@ -1415,8 +1832,28 @@
             "days": 180,
             "amount_usd": 250000,
             "window_start": "2026-06-28",
-            "skipped": true,
-            "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+            "skipped": false,
+            "start_date": "2026-06-29",
+            "end_date": "2026-12-24",
+            "start_close_usd": 91.98,
+            "end_close_usd": 95.13,
+            "shares": 2717,
+            "cash_left_usd": 90.34,
+            "dividends_paid": 1,
+            "dividends_usd": 6792.5,
+            "earned_not_yet_paid_usd": 6792.5,
+            "price_change_usd": 8558.55,
+            "total_usd": 15351.05,
+            "total_pct": 6.14,
+            "lowest": {
+              "value_usd": 242528.25,
+              "below_start_usd": 7471.75,
+              "below_start_pct": 2.989,
+              "date": "2026-12-16"
+            },
+            "as_of": "2026-12-24",
+            "source": "https://api.strategy.com/btc/strfKpiData",
+            "dividends_source": "https://api.strategy.com/btc/strfKpiData"
           },
           {
             "ticker": "STRK",
@@ -1424,8 +1861,28 @@
             "days": 180,
             "amount_usd": 250000,
             "window_start": "2026-06-28",
-            "skipped": true,
-            "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+            "skipped": false,
+            "start_date": "2026-06-29",
+            "end_date": "2026-12-24",
+            "start_close_usd": 59.49,
+            "end_close_usd": 65.57,
+            "shares": 4202,
+            "cash_left_usd": 23.02,
+            "dividends_paid": 1,
+            "dividends_usd": 8404.0,
+            "earned_not_yet_paid_usd": 8404.0,
+            "price_change_usd": 25548.16,
+            "total_usd": 33952.16,
+            "total_pct": 13.581,
+            "lowest": {
+              "value_usd": 226174.66,
+              "below_start_usd": 23825.34,
+              "below_start_pct": 9.53,
+              "date": "2026-12-16"
+            },
+            "as_of": "2026-12-24",
+            "source": "https://api.strategy.com/btc/strkKpiData",
+            "dividends_source": "https://api.strategy.com/btc/strkKpiData"
           },
           {
             "ticker": "STRD",
@@ -1433,8 +1890,28 @@
             "days": 180,
             "amount_usd": 250000,
             "window_start": "2026-06-28",
-            "skipped": true,
-            "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+            "skipped": false,
+            "start_date": "2026-06-29",
+            "end_date": "2026-12-24",
+            "start_close_usd": 56.25,
+            "end_close_usd": 66.98,
+            "shares": 4444,
+            "cash_left_usd": 25.0,
+            "dividends_paid": 1,
+            "dividends_usd": 11110.0,
+            "earned_not_yet_paid_usd": 11110.0,
+            "price_change_usd": 47684.12,
+            "total_usd": 58794.12,
+            "total_pct": 23.518,
+            "lowest": {
+              "value_usd": 239156.64,
+              "below_start_usd": 10843.36,
+              "below_start_pct": 4.337,
+              "date": "2026-12-16"
+            },
+            "as_of": "2026-12-24",
+            "source": "https://api.strategy.com/btc/strdKpiData",
+            "dividends_source": "https://api.strategy.com/btc/strdKpiData"
           }
         ],
         "benchmarks": [
@@ -1502,10 +1979,10 @@
             "est_income_usd": 12151.0,
             "est_income_reason": null,
             "pay_in_hold": true,
-            "pay_in_hold_basis": "stated schedule: pays every business day; no pay date is in today's feed",
+            "pay_in_hold_basis": "declared next pay date 2026-12-28",
             "worst_drop_pct": 25.482,
             "hold_odds": null,
-            "hold_odds_reason": "not enough history: 0 past holds of 365 days fit in 235 trading days of closes; 60 are needed",
+            "hold_odds_reason": "not enough history: 1 past holds of 365 days fit in 252 trading days of closes; 60 are needed",
             "profile": {
               "rate_type": "variable",
               "issuer_aims_price_near_100": true,
@@ -1520,7 +1997,7 @@
             "par_usd": 100,
             "stated_rate_pct": 12.0,
             "schedule": "every business day",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-28",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
@@ -1539,7 +2016,7 @@
             "est_income_usd": 15973.0,
             "est_income_reason": null,
             "pay_in_hold": true,
-            "pay_in_hold_basis": "stated schedule: pays every business day; no pay date is in today's feed",
+            "pay_in_hold_basis": "declared next pay date 2026-12-28",
             "worst_drop_pct": 33.323,
             "hold_odds": null,
             "hold_odds_reason": "not enough history: 1 past holds of 365 days fit in 252 trading days of closes; 60 are needed",
@@ -1557,7 +2034,7 @@
             "par_usd": 100,
             "stated_rate_pct": 13.25,
             "schedule": "every business day",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-28",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
@@ -1575,7 +2052,7 @@
             "est_income_usd": 18277.0,
             "est_income_reason": null,
             "pay_in_hold": true,
-            "pay_in_hold_basis": "stated schedule: pays every business day; no pay date is in today's feed",
+            "pay_in_hold_basis": "declared next pay date 2026-12-28",
             "worst_drop_pct": 34.654,
             "hold_odds": null,
             "hold_odds_reason": "not enough history: 0 past holds of 365 days fit in 49 trading days of closes; 60 are needed",
@@ -1593,7 +2070,7 @@
             "par_usd": 100,
             "stated_rate_pct": 15.0,
             "schedule": "every business day",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-28",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
@@ -1613,10 +2090,10 @@
             "est_income_usd": 10512.0,
             "est_income_reason": null,
             "pay_in_hold": true,
-            "pay_in_hold_basis": "stated schedule: pays quarterly; no pay date is in today's feed",
+            "pay_in_hold_basis": "declared next pay date 2026-12-31",
             "worst_drop_pct": 20.556,
             "hold_odds": null,
-            "hold_odds_reason": "not enough history: 0 past holds of 365 days fit in 235 trading days of closes; 60 are needed",
+            "hold_odds_reason": "not enough history: 1 past holds of 365 days fit in 252 trading days of closes; 60 are needed",
             "profile": {
               "rate_type": "fixed",
               "issuer_aims_price_near_100": false,
@@ -1630,7 +2107,7 @@
             "par_usd": 100,
             "stated_rate_pct": 10.0,
             "schedule": "quarterly",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-31",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
@@ -1651,10 +2128,10 @@
             "est_income_usd": 12201.0,
             "est_income_reason": null,
             "pay_in_hold": true,
-            "pay_in_hold_basis": "stated schedule: pays quarterly; no pay date is in today's feed",
+            "pay_in_hold_basis": "declared next pay date 2026-12-31",
             "worst_drop_pct": 41.227,
             "hold_odds": null,
-            "hold_odds_reason": "not enough history: 0 past holds of 365 days fit in 235 trading days of closes; 60 are needed",
+            "hold_odds_reason": "not enough history: 1 past holds of 365 days fit in 252 trading days of closes; 60 are needed",
             "profile": {
               "rate_type": "fixed",
               "issuer_aims_price_near_100": false,
@@ -1668,7 +2145,7 @@
             "par_usd": 100,
             "stated_rate_pct": 8.0,
             "schedule": "quarterly",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-31",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
@@ -1689,10 +2166,10 @@
             "est_income_usd": 14930.0,
             "est_income_reason": null,
             "pay_in_hold": true,
-            "pay_in_hold_basis": "stated schedule: pays quarterly; no pay date is in today's feed",
+            "pay_in_hold_basis": "declared next pay date 2026-12-31",
             "worst_drop_pct": 37.296,
             "hold_odds": null,
-            "hold_odds_reason": "not enough history: 0 past holds of 365 days fit in 235 trading days of closes; 60 are needed",
+            "hold_odds_reason": "not enough history: 1 past holds of 365 days fit in 252 trading days of closes; 60 are needed",
             "profile": {
               "rate_type": "fixed",
               "issuer_aims_price_near_100": false,
@@ -1706,7 +2183,7 @@
             "par_usd": 100,
             "stated_rate_pct": 10.0,
             "schedule": "quarterly",
-            "next_pay_date": null,
+            "next_pay_date": "2026-12-31",
             "flags": [
               "price_moves",
               "issuer_sets_rate",
@@ -1751,13 +2228,13 @@
             "id": "usdc_aave_v3",
             "kind": "usdc_lending",
             "name": "USDC lending on Aave v3 (Ethereum)",
-            "yield_pct": 3.51,
-            "est_income_usd": 3510.0,
+            "yield_pct": 3.499,
+            "est_income_usd": 3499.0,
             "holdable": true,
             "flags": [
               "smart_contract_risk"
             ],
-            "as_of": "2026-12-24",
+            "as_of": "2026-12-25",
             "source": "https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f9501"
           }
         ],
@@ -1776,8 +2253,28 @@
             "days": 365,
             "amount_usd": 100000,
             "window_start": "2025-12-25",
-            "skipped": true,
-            "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+            "skipped": false,
+            "start_date": "2025-12-26",
+            "end_date": "2026-12-24",
+            "start_close_usd": 99.15,
+            "end_close_usd": 98.76,
+            "shares": 1008,
+            "cash_left_usd": 56.8,
+            "dividends_paid": 51,
+            "dividends_usd": 11508.0,
+            "earned_not_yet_paid_usd": 120.96,
+            "price_change_usd": -393.12,
+            "total_usd": 11114.88,
+            "total_pct": 11.115,
+            "lowest": {
+              "value_usd": 79990.36,
+              "below_start_usd": 20009.64,
+              "below_start_pct": 20.01,
+              "date": "2026-06-26"
+            },
+            "as_of": "2026-12-24",
+            "source": "https://api.strategy.com/btc/strcKpiData",
+            "dividends_source": "https://api.strategy.com/btc/strcKpiData"
           },
           {
             "ticker": "SATA",
@@ -1806,7 +2303,7 @@
             },
             "as_of": "2026-12-24",
             "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-24&toDate=2026-12-26",
-            "dividends_source": "https://api.nasdaq.com/api/quote/SATA/dividends?assetclass=stocks"
+            "dividends_source": "https://strive.com/api/treasury"
           },
           {
             "ticker": "SATS",
@@ -1823,8 +2320,28 @@
             "days": 365,
             "amount_usd": 100000,
             "window_start": "2025-12-25",
-            "skipped": true,
-            "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+            "skipped": false,
+            "start_date": "2025-12-26",
+            "end_date": "2026-12-24",
+            "start_close_usd": 106.02,
+            "end_close_usd": 95.13,
+            "shares": 943,
+            "cash_left_usd": 23.14,
+            "dividends_paid": 3,
+            "dividends_usd": 7072.5,
+            "earned_not_yet_paid_usd": 2357.5,
+            "price_change_usd": -10269.27,
+            "total_usd": -3196.77,
+            "total_pct": -3.197,
+            "lowest": {
+              "value_usd": 81941.55,
+              "below_start_usd": 18058.45,
+              "below_start_pct": 18.058,
+              "date": "2026-06-26"
+            },
+            "as_of": "2026-12-24",
+            "source": "https://api.strategy.com/btc/strfKpiData",
+            "dividends_source": "https://api.strategy.com/btc/strfKpiData"
           },
           {
             "ticker": "STRK",
@@ -1832,8 +2349,28 @@
             "days": 365,
             "amount_usd": 100000,
             "window_start": "2025-12-25",
-            "skipped": true,
-            "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+            "skipped": false,
+            "start_date": "2025-12-26",
+            "end_date": "2026-12-24",
+            "start_close_usd": 82.23,
+            "end_close_usd": 65.57,
+            "shares": 1216,
+            "cash_left_usd": 8.32,
+            "dividends_paid": 3,
+            "dividends_usd": 7296.0,
+            "earned_not_yet_paid_usd": 2432.0,
+            "price_change_usd": -20258.56,
+            "total_usd": -12962.56,
+            "total_pct": -12.963,
+            "lowest": {
+              "value_usd": 65331.84,
+              "below_start_usd": 34668.16,
+              "below_start_pct": 34.668,
+              "date": "2026-06-25"
+            },
+            "as_of": "2026-12-24",
+            "source": "https://api.strategy.com/btc/strkKpiData",
+            "dividends_source": "https://api.strategy.com/btc/strkKpiData"
           },
           {
             "ticker": "STRD",
@@ -1841,8 +2378,28 @@
             "days": 365,
             "amount_usd": 100000,
             "window_start": "2025-12-25",
-            "skipped": true,
-            "reason": "daily closes stop at 2026-12-01, before the last close on 2026-12-24: a result would leave out the price moves since"
+            "skipped": false,
+            "start_date": "2025-12-26",
+            "end_date": "2026-12-24",
+            "start_close_usd": 76.46,
+            "end_close_usd": 66.98,
+            "shares": 1307,
+            "cash_left_usd": 66.78,
+            "dividends_paid": 3,
+            "dividends_usd": 9802.5,
+            "earned_not_yet_paid_usd": 3267.5,
+            "price_change_usd": -12390.36,
+            "total_usd": -2587.86,
+            "total_pct": -2.588,
+            "lowest": {
+              "value_usd": 68684.28,
+              "below_start_usd": 31315.72,
+              "below_start_pct": 31.316,
+              "date": "2026-06-25"
+            },
+            "as_of": "2026-12-24",
+            "source": "https://api.strategy.com/btc/strdKpiData",
+            "dividends_source": "https://api.strategy.com/btc/strdKpiData"
           }
         ],
         "benchmarks": [
