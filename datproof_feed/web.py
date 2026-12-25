@@ -58,8 +58,8 @@ def respond(method: str, path: str, headers: Mapping[str, str], body: bytes) -> 
         return _error(413, -32600, f"message larger than {MAX_BODY} bytes")
     try:
         text = body.decode("utf-8")
-        msg = json.loads(text)
-    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError):  # RecursionError: nested too deep
+        msg = server.parse(text)
+    except (ValueError, RecursionError):
         return _error(400, -32700, "parse error")
     if not isinstance(msg, dict):  # batches were removed from the spec in 2025-06-18
         return _error(400, -32600, "invalid request: send one JSON-RPC object")

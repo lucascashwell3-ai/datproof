@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import pathlib
+import subprocess
 
 import pytest
 
@@ -57,6 +59,23 @@ def test_stamp_off(tmp_path):
 
 
 # ---------- the build ----------
+
+def test_the_stamp_tools_backup_is_not_kept_but_an_old_one_is_left_alone(tmp_path, monkeypatch):
+    new, old = tmp_path / "a.json.ots", tmp_path / "b.json.ots"
+    for p in (new, old):
+        p.write_bytes(b"unfinished")
+    (tmp_path / "b.json.ots.bak").write_bytes(b"from before")
+
+    def ots(cmd, **kw):
+        if cmd[1] == "upgrade":
+            pathlib.Path(cmd[2] + ".bak").write_bytes(b"unfinished")
+        return subprocess.CompletedProcess(cmd, 0, b"", b"")
+    monkeypatch.setattr(snapshot.shutil, "which", lambda name: "/bin/ots")
+    monkeypatch.setattr(snapshot.subprocess, "run", ots)
+    monkeypatch.delenv("DATPROOF_STAMP", raising=False)
+    assert "2 earlier" in snapshot.stamp(tmp_path / "c.json", [new, old])
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["a.json.ots", "b.json.ots", "b.json.ots.bak"]
+
 
 def run(tmp_path, *extra, fetch=None):
     return build.main(["--out", str(tmp_path), "--date", TODAY.isoformat(), *extra], fetch=fetch or fake_fetch())

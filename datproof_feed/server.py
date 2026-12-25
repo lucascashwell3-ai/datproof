@@ -16,6 +16,7 @@ import math
 import os
 import pathlib
 import re
+import time
 from collections import Counter
 import sys
 import urllib.request
@@ -25,7 +26,7 @@ from datproof_feed import scenarios as sc
 
 DEFAULT_FEED = "https://datproof.com/v1"
 HOME = "https://datproof.com/"  # the page, with charts
-SERVER_INFO = {"name": "datproof", "version": "1.1.0"}
+SERVER_INFO = {"name": "datproof", "version": "1.1.1"}
 # MCP versions this server speaks (all with the initialize handshake). initialize echoes the client's version
 # when it is one of these, else offers the newest.
 SUPPORTED_PROTOCOLS = ("2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25")
@@ -169,12 +170,24 @@ def urllib_get(url: str, timeout: float) -> bytes:
 fetch_bytes = urllib_get
 
 
+KEEP_SECONDS = 300  # one question reads the same file more than once, and the feed changes a few times a day
+_kept: dict[str, tuple[float, bytes]] = {}  # address -> (when read, the file); only files that exist get in
+
+
+def _from_web(url: str) -> bytes:
+    at, body = _kept.get(url, (0.0, b""))
+    if not body or time.monotonic() - at >= KEEP_SECONDS:
+        body = fetch_bytes(url, FETCH_TIMEOUT)
+        _kept[url] = (time.monotonic(), body)
+    return body
+
+
 def load(name: str):
-    """Read one published file, e.g. 'instruments.json', from DATPROOF_FEED."""
+    """Read one published file, e.g. 'instruments.json', from DATPROOF_FEED. From the web it is kept for a few minutes."""
     base = os.environ.get("DATPROOF_FEED", DEFAULT_FEED).rstrip("/")
     try:
         if base.startswith(("http://", "https://")):
-            return json.loads(fetch_bytes(f"{base}/{name}", FETCH_TIMEOUT).decode("utf-8"))
+            return json.loads(_from_web(f"{base}/{name}").decode("utf-8"))
         return json.loads((pathlib.Path(base) / name).read_text(encoding="utf-8"))
     except Exception as e:  # noqa: BLE001 - reported to the caller as a tool error
         raise ToolError(f"could not read {name} from the feed: {e}") from e
@@ -648,11 +661,19 @@ def handle(msg: dict) -> dict | None:
     return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32601, "message": f"method not found: {method}"}}
 
 
-def reply_to_text(text: str) -> dict | None:
+def parse(text: str | bytes):
+    """One message, or ValueError (RecursionError for thousands of nested brackets) when it cannot be read or could
+    not be written back: not JSON, a number thousands of digits long, or half of a two-part character."""
+    msg = json.loads(text)
+    json.dumps(msg, ensure_ascii=False).encode("utf-8")
+    return msg
+
+
+def reply_to_text(text: str | bytes) -> dict | None:
     """One message as text in, one reply out (None for notifications). Shared by stdio and the web."""
     try:
-        msg = json.loads(text)
-    except (json.JSONDecodeError, RecursionError):  # RecursionError: thousands of nested brackets
+        msg = parse(text)
+    except (ValueError, RecursionError):
         return {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "parse error"}}
     if not isinstance(msg, dict):
         return {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "invalid request"}}
@@ -660,7 +681,7 @@ def reply_to_text(text: str) -> dict | None:
 
 
 def main() -> None:
-    for line in sys.stdin:
+    for line in sys.stdin.buffer:  # bytes: a character that cannot be read is one bad message, not the end
         line = line.strip()
         if not line:
             continue

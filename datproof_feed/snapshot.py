@@ -111,6 +111,10 @@ def stamp(path: pathlib.Path, older: list[pathlib.Path]) -> str:
         return "failed (see the job log)"
     done = 0
     for p in older:
+        bak = p.with_name(p.name + ".bak")
+        had = bak.exists()
         r = subprocess.run([ots, "upgrade", str(p)], capture_output=True, timeout=120)
+        if not had:
+            bak.unlink(missing_ok=True)  # the tool's copy of the unfinished stamp: of no use to a reader
         done += r.returncode == 0
     return f"stamped; {done} earlier stamp(s) confirmed in bitcoin"

@@ -49,3 +49,6 @@ briefs/
 
 # headline font fetched at build time (its licence bars a public repo)
 .cache/
+
+# Copies the timestamp tool leaves beside an upgraded stamp
+*.ots.bak

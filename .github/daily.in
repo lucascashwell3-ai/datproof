@@ -1,7 +1,5 @@
 httpx
 requests
-beautifulsoup4
-lxml
 pypdf
 pytest
 pyyaml
