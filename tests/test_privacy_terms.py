@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 HOME = pages.HOME
 LEGAL = ("privacy", "terms")
-COUNTER = re.compile(r"gc\.zgo\.at|data-goatcounter|goatcounter\.com/count|cloudflareinsights")
+COUNTER = re.compile(r"gc\.zgo\.at|count\.js|data-goatcounter|goatcounter\.com/count|cloudflareinsights")
 OVERCLAIM = re.compile(r"GDPR|CCPA|compl(y|iant|iance)|guarantee|secure|arbitration|governing law|jurisdiction|years of age",
                        re.I)
 
@@ -101,6 +101,15 @@ def test_last_updated_is_fixed_not_the_feed_date():
     a = pages.legal_files((SITE / "index.html").read_text())
     assert pages.sitemap(feed2).count(f"<lastmod>{pages.LEGAL_UPDATED}</lastmod>") >= 4
     assert f"Last updated: {pages.day(pages.LEGAL_UPDATED)}" in a["privacy/index.md"]
+
+
+def test_the_privacy_page_says_the_ticker_is_sent_and_story_links_it():
+    """The installed plug-in downloads instrument/<TICKER>.json, so what is typed as the ticker does leave the computer."""
+    for rel in ("privacy/index.html", "privacy/index.md"):
+        text = rendered()[rel]
+        assert "The ticker is sent; amounts and limits are not." in text, rel
+        assert "nothing you type" not in text, rel
+    assert '<a href="../privacy/">Privacy</a>' in (SITE / "story" / "index.html").read_text()
 
 
 def test_no_page_names_a_person_or_the_counter_account():

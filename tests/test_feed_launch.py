@@ -1,5 +1,6 @@
 """The home page is the product page: one address everywhere, /next/ sends readers home, the grid
 page lives at /grid/, and the daily job writes the home page and never the old paths."""
+import hashlib
 import json
 import pathlib
 import re
@@ -98,20 +99,20 @@ def test_counter_is_off_when_empty_and_the_page_matches_the_config():
 
 def test_counter_switches_on_with_one_value():
     tag = pages.counter_tag({"counter": {"provider": "goatcounter", "code": "datproof"}})
-    assert tag == '<script data-goatcounter="https://datproof.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+    assert tag == '<script data-goatcounter="https://datproof.goatcounter.com/count" async src="count.js"></script>'
     tag = pages.counter_tag({"counter": {"provider": "cloudflare", "code": "0123456789abcdef0123456789abcdef"}})
     assert 'data-cf-beacon=\'{"token": "0123456789abcdef0123456789abcdef"}\'' in tag
     feed = pages.load(SITE / "v1")
     out = pages.render(feed, read("site/index.html"), {"counter": {"provider": "goatcounter", "code": "datproof"}})
-    assert out["index.html"].count("gc.zgo.at/count.js") == 1
-    assert "gc.zgo.at" not in out["index.md"] and "gc.zgo.at" not in out["llms.txt"]
+    assert out["index.html"].count('src="count.js"') == 1 and "gc.zgo.at" not in "".join(out.values())
+    assert "count.js" not in out["index.md"] and "count.js" not in out["llms.txt"]
 
 
 def test_the_live_counter_is_one_cookie_free_script_and_leaves_when_emptied():
     cfg = json.loads(read("site/config.json"))
     assert cfg["counter"] == {"provider": "goatcounter", "code": "lucascashwell"}
     want = ('<script data-goatcounter="https://lucascashwell.goatcounter.com/count" async '
-            'src="https://gc.zgo.at/count.js"></script>')
+            'src="count.js"></script>')
     page = read("site/index.html")
     assert page.count("<script data-goatcounter=") == 1 and page.count(want) == 1
     for rel in ("site/index.md", "site/llms.txt", "site/grid/index.html", "site/next/index.html"):
@@ -126,6 +127,13 @@ def test_the_live_counter_is_one_cookie_free_script_and_leaves_when_emptied():
     off = pages.render(feed, on, {"counter": {"provider": "", "code": ""}})["index.html"]
     assert "goatcounter" not in off and "gc.zgo.at" not in off
     assert "<!--feed:counter--><!--/feed:counter-->" in off
+
+
+def test_the_counter_script_is_goatcounters_own_file_unchanged():
+    ours, theirs = (SITE / "count.js").read_text(encoding="utf-8").split("\n\n", 1)
+    assert "ISC License" in ours and "Copyright" in ours
+    # public/count.js of GoatCounter 2.7.0, from the published module zgo.at/goatcounter/v2
+    assert hashlib.sha256(theirs.encode()).hexdigest() == "030ad75a7c80a04107a9b91f79e4b1572da0a583a80a9b67e111b310da11cbe9"
 
 
 def test_a_bad_counter_value_is_refused_not_printed():
