@@ -1,6 +1,8 @@
 """Build site/grid/index.html (the /grid/ page) from data/moves/*.csv + data/ticker.json. Every number on the page traces to a row with a source_url."""
-import csv, json, pathlib, datetime as dt, html, re
+import csv, json, pathlib, datetime as dt, html, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from datproof_feed import policy  # noqa: E402
 MOVES = ROOT / "data" / "moves"
 TICKER = ROOT / "data" / "ticker.json"
 CREDIT_JSON = ROOT / "data" / "credit.json"  # scripts/fetch_credit.py
@@ -91,7 +93,7 @@ def main():
         "credit": json.loads(CREDIT_JSON.read_text()) if CREDIT_JSON.exists() else {},
     }
     html_out = TEMPLATE.read_text().replace("/*__DATA__*/", "window.DATA=" + script_json(data) + ";")
-    OUT.write_text(html_out)
+    OUT.write_text(policy.add(html_out))
     print(f"built: {len(series)} companies, {purchase_days} purchase days, {total_btc:,.0f} BTC, credit ytd ${credit_ytd:,.0f}")
 if __name__ == "__main__":
     main()

@@ -1,6 +1,6 @@
 # DATproof: privacy
 
-Last updated: 28 Nov 2026. Page: https://datproof.com/privacy/
+Last updated: 25 Dec 2026. Page: https://datproof.com/privacy/
 
 DATproof is a free, open-source data project. This page says what happens to your data when you visit datproof.com or use the DATproof plug-in.
 
@@ -12,7 +12,7 @@ DATproof, an open-source project. Its code is public on [GitHub](https://github.
 
 On the site, only a visit count on the home page; no other page has the counter.
 
-- The counter is GoatCounter. Your browser sends it the page address, the page that sent you, the page title and your screen width. Like any server, it also sees your IP address and browser.
+- The counter is GoatCounter; its script comes from datproof.com. GoatCounter gets the page address, the page that sent you, the page title and your screen width. Like any server, it also sees your IP address and browser.
 - GoatCounter says it stores no IP addresses, no full browser details and no tracking ID, and keeps only totals: visits per page, the sites that sent them, browsers, systems, countries, languages and screen widths.
 
 ## What DATproof does not collect
@@ -31,7 +31,7 @@ On the site, only a visit count on the home page; no other page has the counter.
 
 ## The plug-in
 
-- Installed on your computer, it only downloads the public feed from datproof.com (GitHub sees this as it sees a visit) and sends nothing you type.
+- Installed on your computer, it downloads the public feed from datproof.com (to GitHub, a visit). The ticker is sent; amounts and limits are not.
 - The hosted copy at mcp.datproof.com gets what your AI app sends: the tool’s name and what you asked (a ticker, an amount, your limits). It reads the public feed and replies. DATproof keeps no logs, database, accounts, cookies or call count.
 - Cloudflare runs the hosted copy and sees the address that connects, often your AI app’s server, not your device. Its [privacy policy](https://www.cloudflare.com/privacypolicy/) says what it processes may include IP addresses and traffic routing data. It keeps totals (requests, errors, processing time), viewable for three months ([Workers metrics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/)). Its request logs ([Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/)) are off.
 

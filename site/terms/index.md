@@ -1,6 +1,6 @@
 # DATproof: terms
 
-Last updated: 28 Nov 2026. Page: https://datproof.com/terms/
+Last updated: 25 Dec 2026. Page: https://datproof.com/terms/
 
 These terms cover datproof.com, its data feed and its plug-in.
 

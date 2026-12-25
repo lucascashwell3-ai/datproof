@@ -33,6 +33,8 @@ import sys
 import tempfile
 from decimal import ROUND_HALF_UP, Decimal
 
+from datproof_feed import policy
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 BASE = "https://datproof.com"
@@ -1505,7 +1507,7 @@ date is unknown. It compares facts with limits the owner set; it is not advice a
 FEEDBACK = "https://github.com/lucascashwell3-ai/datproof/issues/new?template=feedback.md"
 SECURITY = "https://github.com/lucascashwell3-ai/datproof/security/policy"  # SECURITY.md: how to report privately
 # Change a page's words, then change this date. Never the feed date: the pages only change when their words do.
-LEGAL_UPDATED = "2026-11-28"
+LEGAL_UPDATED = "2026-12-25"
 REPO = "https://github.com/lucascashwell3-ai/datproof"
 CF_PRIVACY = "https://www.cloudflare.com/privacypolicy/"
 CF_METRICS = "https://developers.cloudflare.com/workers/observability/metrics-and-analytics/"
@@ -1524,8 +1526,8 @@ PRIVACY = ("privacy", "Privacy", "What a visit to DATproof sends, and to whom.",
               f"[issues page]({ISSUES}); security problems go through its [security policy]({SECURITY})."]),
             ("What DATproof collects",
              ["On the site, only a visit count on the home page; no other page has the counter.",
-              ["The counter is GoatCounter. Your browser sends it the page address, the page that sent you, the page "
-               "title and your screen width. Like any server, it also sees your IP address and browser.",
+              ["The counter is GoatCounter; its script comes from datproof.com. GoatCounter gets the page address, "
+               "the page that sent you, the page title and your screen width. Like any server, it also sees your IP address and browser.",
                "GoatCounter says it stores no IP addresses, no full browser details and no tracking ID, and keeps "
                "only totals: visits per page, the sites that sent them, browsers, systems, countries, languages "
                "and screen widths."]]),
@@ -1546,8 +1548,8 @@ PRIVACY = ("privacy", "Privacy", "What a visit to DATproof sends, and to whom.",
                "GoatCounter counts home page visits ([GoatCounter privacy](https://www.goatcounter.com/privacy)).",
                "Cloudflare runs the hosted plug-in (below)."]]),
             ("The plug-in",
-             [["Installed on your computer, it only downloads the public feed from datproof.com (GitHub sees this as "
-               "it sees a visit) and sends nothing you type.",
+             [["Installed on your computer, it downloads the public feed from datproof.com (to GitHub, a visit). "
+               "The ticker is sent; amounts and limits are not.",
                f"The hosted copy at {HOSTED_HOST} gets what your AI app sends: the tool’s name and what you asked "
                "(a ticker, an amount, your limits). It reads the public feed and replies. DATproof keeps no logs, "
                "database, accounts, cookies or call count.",
@@ -1686,7 +1688,7 @@ def legal_md(page: tuple) -> str:
 def legal_files(home_html: str) -> dict[str, str]:
     out = {}
     for page in LEGAL:
-        out[f"{page[0]}/index.html"] = legal_html(page, home_html)
+        out[f"{page[0]}/index.html"] = policy.add(legal_html(page, home_html))
         out[f"{page[0]}/index.md"] = legal_md(page)
     return out
 
@@ -1694,10 +1696,11 @@ def legal_files(home_html: str) -> dict[str, str]:
 # ---------- visitor counter: off until site/config.json names one ----------
 
 # A cookie-free counter that records no personal data. site/config.json holds
-# {"counter": {"provider": "", "code": ""}}; with provider empty, nothing is added to the page.
+# {"counter": {"provider": "", "code": ""}}; with provider empty, nothing is added to the page. GoatCounter's script
+# is our own copy (site/count.js), so a change on their side cannot reach the page.
 COUNTERS = {
     "goatcounter": (re.compile(r"^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$"),
-                    '<script data-goatcounter="https://{code}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'),
+                    '<script data-goatcounter="https://{code}.goatcounter.com/count" async src="count.js"></script>'),
     "cloudflare": (re.compile(r"^[0-9a-f]{32}$"),
                    '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{code}"}}\'></script>'),
 }
@@ -1787,7 +1790,7 @@ def render(feed: dict, next_html: str, config: dict | None = None) -> dict[str, 
     left = sorted(set(m.group(2) for m in MARK.finditer(page)) - set(MARKERS))
     if left:
         raise PageError(f"markers on the page that nothing fills: {left}")
-    out = {"index.html": page, "index.md": next_md(feed), "llms.txt": llms_txt(feed), "sitemap.xml": sitemap(feed),
+    out = {"index.html": policy.add(page), "index.md": next_md(feed), "llms.txt": llms_txt(feed), "sitemap.xml": sitemap(feed),
            **legal_files(next_html)}
     for path, text in out.items():
         m = BAD.search(text)
