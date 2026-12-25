@@ -19,6 +19,7 @@ import pathlib
 
 from datproof_feed import backing, scenarios, sources
 from datproof_feed.compare import METHOD, _tbill_pct, buy_price_table, hold_odds_table, sharpe_table
+from datproof_feed.compare import history as cmp_history
 
 MAX_CHANGES = 90
 DATA = pathlib.Path(__file__).resolve().parents[1] / "data"
@@ -202,6 +203,8 @@ def publish(snap: dict, out, prev: dict | None) -> None:
     snap = {**snap, **side}
     full = [{**i, "hold_odds": hold_odds_table(i, tbill), "by_buy_price": buy_price_table(i),
              "sharpe": sharpe_table(i, tbill),
+             **({"closes_to": str(i["closes"]["rows"][-1][0])[:10]} if (i.get("closes") or {}).get("rows") else {}),
+             **({"history_warning": w} if (w := cmp_history(i).get("warning")) else {}),
              **({"backing": crash[i["ticker"]]} if i["ticker"] in crash else {})}
             for i in snap.get("instruments", [])]
     lean = {**snap, "instruments": [{k: v for k, v in i.items() if k not in ("dividends", "closes")}

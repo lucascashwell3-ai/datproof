@@ -1,5 +1,7 @@
 # DATproof
 
+[![DATproof MCP server](https://glama.ai/mcp/servers/lucascashwell3-ai/datproof/badges/score.svg)](https://glama.ai/mcp/servers/lucascashwell3-ai/datproof)
+
 **Where idle cash can earn more than a savings account, with the record and the risks.**
 
 A free daily page and data feed for anyone with idle cash at a US broker or bank, and the AI
@@ -14,7 +16,7 @@ no orders. Not advice.
 - **Plug-in for your AI agent, one command:**
 
 ```bash
-claude mcp add datproof -- uvx --from git+https://github.com/lucascashwell3-ai/datproof@bdab0e3250013783a6c5d9372dfe5ba0fb70ac80 datproof-mcp
+claude mcp add datproof -- uvx --from git+https://github.com/lucascashwell3-ai/datproof@6cd791f5b3fbdfaa5fd30cd266823a628a8d8da0 datproof-mcp
 ```
 
 - **Or use it without installing:** the hosted copy at `https://mcp.datproof.com/mcp` (streamable HTTP).
@@ -56,9 +58,10 @@ its source and date; a number that could not be fetched is empty, with the reaso
   past-year fall, largest share of an average day's trading, the oldest any figure may be in
   business days, and a current dividend. For each it returns the fact with its date and source and a
   result: pass, fail, no limit set, or cannot tell (the fact is missing, undated or older than
-  allowed). The age limit applies to every figure behind a check, not only the feed's date: any
-  figure older than it reads cannot tell, and figures from company filings (debt, for instance) can
-  be weeks old. A current dividend fails on a missed payment or when the last payment is overdue for
+  allowed). The age limit applies to every daily figure behind a check:
+  any older than it reads cannot tell. Debt from a quarterly filing shows its own date and is too old
+  only once the next filing is overdue. The past-year fall reads cannot tell when the daily closes behind
+  it stop short of the last close. A current dividend fails on a missed payment or when the last payment is overdue for
   the issue's own pay schedule, and reads cannot tell when the schedule or a date is unknown. `limits_met`
   is true only when every limit sent passed. With an amount, it adds the last close, the whole shares
   that amount buys and the cash left. It compares facts with the owner's limits; it is not a
@@ -78,7 +81,7 @@ its source and date; a number that could not be fetched is empty, with the reaso
 
 ```bash
 # 1. Run the tool server for any MCP client (or, from a clone: python3 -m datproof_feed.server)
-uvx --from git+https://github.com/lucascashwell3-ai/datproof@bdab0e3250013783a6c5d9372dfe5ba0fb70ac80 datproof-mcp
+uvx --from git+https://github.com/lucascashwell3-ai/datproof@6cd791f5b3fbdfaa5fd30cd266823a628a8d8da0 datproof-mcp
 
 # 2. Optional: add the Claude Code skill that walks through the questions
 cp -r skills/park-idle-cash ~/.claude/skills/

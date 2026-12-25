@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "datproof-feed"
-version = "1.0.0"
+version = "1.1.0"
 description = "Daily facts on where idle cash can sit, with an MCP server for AI agents. Not advice."
 readme = "README.md"
 requires-python = ">=3.10"

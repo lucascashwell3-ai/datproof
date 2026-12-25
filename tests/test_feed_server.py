@@ -135,7 +135,7 @@ def test_every_answer_carries_the_feed_date(feed_dir, monkeypatch):
     res = _call("compare", {"amount_usd": 1000, "days": 30, "max_drop_pct": 50})
     body = json.loads(res["content"][0]["text"])
     assert body["feed_date"] == date and body["feed_age_business_days"] == 0 and "feed_warning" not in body
-    assert res["content"][1]["text"] == f"Feed date: {date}."
+    assert res["content"][1]["text"].startswith(f"Feed date: {date}.")
 
 
 def test_an_old_feed_warns(feed_dir, monkeypatch):
@@ -148,6 +148,33 @@ def test_an_old_feed_warns(feed_dir, monkeypatch):
     body = json.loads(res["content"][0]["text"])
     assert body["feed_age_business_days"] > server.MAX_AGE_BUSINESS_DAYS and "business days old" in body["feed_warning"]
     assert "Warning:" in res["content"][1]["text"]
+
+
+def test_a_new_feed_still_names_what_it_could_not_refresh(feed_dir, monkeypatch):
+    """24 December 2026: the feed was dated today, while closes and dividend records stopped weeks before."""
+    monkeypatch.setenv("DATPROOF_FEED", str(feed_dir))
+    path = feed_dir / "instruments.json"
+    feed = json.loads(path.read_text())
+    for i in feed["instruments"]:
+        i["closes_to"] = i["close_usd"]["as_of"]
+        i["dividends_reason"] = None
+    path.write_text(json.dumps(feed))
+    clean = _call("method")
+    assert "feed_gaps" not in json.loads(clean["content"][0]["text"]) and "Not up to date" not in clean["content"][1]["text"]
+    first = feed["instruments"][0]
+    first.update(closes_to="2026-10-01", dividends_reason="ReadTimeout", dividends_kept_from="2026-10-02")
+    path.write_text(json.dumps(feed))
+    res = _call("method")
+    gaps = json.loads(res["content"][0]["text"])["feed_gaps"]
+    assert gaps[0].startswith(f"{first['ticker']}: daily closes stop at 2026-10-01")
+    assert "2026-10-02" in gaps[1] and "Not up to date" in res["content"][1]["text"]
+
+
+def test_days_that_are_rounded_say_so(feed_dir, monkeypatch):
+    monkeypatch.setenv("DATPROOF_FEED", str(feed_dir))
+    body = json.loads(_call("compare", {"days": 120})["content"][0]["text"])
+    assert body["inputs"]["days"] == 90 and "not the 120 days asked for" in body["days_note"]
+    assert "days_note" not in json.loads(_call("compare", {"days": 90})["content"][0]["text"])
 
 
 def test_two_business_days_is_still_fresh(feed_dir, monkeypatch):

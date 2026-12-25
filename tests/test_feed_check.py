@@ -22,7 +22,7 @@ def dated(value, unit, as_of="2026-11-27", **extra):
 FEED = {
     "date": "2026-11-27", "built_at": "2026-11-27T03:00:00Z",
     "instruments": [{
-        "ticker": "STRC", "kind": "preferred",
+        "ticker": "STRC", "kind": "preferred", "closes_to": "2026-11-26",
         "close_usd": dated(98.0, "usd", "2026-11-26"),
         "stated_rate_pct": dated(12.0, "pct"),
         "avg_volume_30d": dated(1_000_000, "shares", "2026-11-26"),
@@ -71,7 +71,8 @@ def test_every_limit_passes_in_the_fixed_order():
                                   "source": [SRC + "pct", SRC + "usd"]}  # date and sources follow its inputs
     assert c["backing"]["fact"]["source"] == [SRC + "btc_usd", SRC + "btc", SRC + "strc_out", SRC + "strf_out",
                                               SRC + "debt"]
-    assert c["backing"]["fact"]["as_of"] == "2026-11-24"  # the filing debt is the oldest figure behind it
+    assert c["backing"]["fact"]["as_of"] == "2026-11-27"  # the oldest daily figure behind it
+    assert c["backing"]["fact"]["filing_as_of"] == "2026-11-24"  # the filing debt keeps its own date
     assert c["share_of_daily_trading"]["fact"]["value"] == round(8000 / 98_000_000 * 100, 4)
     assert c["feed_age"]["fact"]["value"] == 1
     assert c["yield"]["question"] == "Is STRC's yield at today's price at least 10%?"
@@ -143,6 +144,37 @@ def test_an_old_fact_cannot_be_told_under_max_age():
     assert by_id(run(f, limits={"min_backing_ratio": 1}))["backing"]["result"] == "pass"  # no age limit sent
 
 
+def test_closes_that_stop_early_never_pass_the_past_year_fall():
+    """The last close can come from another source than the daily closes. When those stop weeks earlier, a fall in
+    between is missing, so the past-year fall is dated by the closes and cannot be judged, with or without an age limit."""
+    f = edited(lambda i, _: i.update(closes_to="2026-11-04"))
+    for limits in ({"max_drop_pct": 25}, {"max_drop_pct": 25, "max_age_business_days": 90}):
+        out = run(f, limits=limits)
+        row = by_id(out)["past_year_drop"]
+        assert row["result"] == "cannot tell" and "2026-11-04" in row["why"] and out["limits_met"] is None
+        assert row["fact"]["as_of"] == "2026-11-04" and row["fact"]["warning"]
+    assert by_id(run(f))["past_year_drop"]["fact"]["warning"]  # said even when no limit was sent
+    unknown = edited(lambda i, _: i.pop("closes_to"))
+    assert by_id(run(unknown, limits={"max_drop_pct": 25}))["past_year_drop"]["result"] == "cannot tell"
+
+
+def test_a_fall_already_past_the_limit_fails_even_when_closes_stop_early():
+    f = edited(lambda i, _: i.update(closes_to="2026-11-04"))
+    out = run(f, limits={"max_drop_pct": 1})
+    row = by_id(out)["past_year_drop"]
+    assert row["result"] == "fail" and row["fact"]["warning"] and out["limits_met"] is False
+
+
+def test_a_filing_figure_is_judged_by_the_filing_calendar():
+    def debt(day):
+        return edited(lambda i, f: f["backing"]["static"]["strategy"]["debt_usd"].update(as_of=day))
+    limits = {"min_backing_ratio": 1, "max_age_business_days": 2}
+    row = by_id(run(debt("2026-09-30"), limits=limits))["backing"]
+    assert row["result"] == "pass" and row["fact"]["filing_as_of"] == "2026-09-30"
+    row = by_id(run(debt("2026-06-30"), limits=limits))["backing"]
+    assert row["result"] == "cannot tell" and "overdue" in row["why"]
+
+
 def test_an_old_feed_fails_the_age_limit():
     out = run(today=dt.date(2026, 12, 11), limits={"max_age_business_days": 5})
     assert by_id(out)["feed_age"]["fact"]["value"] == 10
@@ -153,7 +185,8 @@ def test_unreadable_dividends_cannot_be_told():
     f = edited(lambda i, _: i.update(payments={"paid": None, "in_a_row": None, "gaps": [], "last_paid": None},
                                      dividends_reason="HTTP 503"))
     row = by_id(run(f, limits={"dividends_current": True}))["dividends"]
-    assert row["result"] == "cannot tell" and "HTTP 503" in row["why"]
+    assert row["result"] == "cannot tell" and "could not read" in row["why"]
+    assert "HTTP 503" not in json.dumps(row)  # a source's raw error is not passed on
 
 
 def test_a_missed_dividend_fails():

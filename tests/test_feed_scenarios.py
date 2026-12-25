@@ -110,3 +110,21 @@ def test_build_on_saved_source_copies():
     assert snapshot.validate(snap_) == []
     by = {r["ticker"]: r for r in sc.build(snap_)["lookback"][0]["instruments"]}
     assert by["STRC"]["skipped"] is False and by["STRC"]["shares"] > 0
+
+
+def test_a_result_that_would_leave_out_recent_price_moves_is_skipped():
+    """24 December 2026: STRC's daily closes stopped on 1 December, and its fall since was left out."""
+    s = snap()["instruments"][0]
+    s["closes"]["rows"] = s["closes"]["rows"][:-1]  # stops 2026-03-02; the last close is 2026-03-30
+    r = sc.lookback_instrument(s, dt.date(2026, 3, 31), 90, 10000)
+    assert r["skipped"] is True
+    assert "stop at 2026-03-02" in r["reason"] and "2026-03-30" in r["reason"]
+
+
+def test_situations_keep_the_feeds_order_and_never_rank():
+    s = snap()
+    better = json.loads(json.dumps(s["instruments"][0]))
+    better.update(ticker="ZED", yield_pct={"value": 20.0})
+    s["instruments"].append(better)
+    for sit in sc.build(s)["situations"]:
+        assert [o["ticker"] for o in sit["today"]["options"]] == ["TEST", "ZED"]

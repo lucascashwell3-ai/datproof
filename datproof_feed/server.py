@@ -25,7 +25,7 @@ from datproof_feed import scenarios as sc
 
 DEFAULT_FEED = "https://datproof.com/v1"
 HOME = "https://datproof.com/"  # the page, with charts
-SERVER_INFO = {"name": "datproof", "version": "1.0.0"}
+SERVER_INFO = {"name": "datproof", "version": "1.1.0"}
 # MCP versions this server speaks (all with the initialize handshake). initialize echoes the client's version
 # when it is one of these, else offers the newest.
 SUPPORTED_PROTOCOLS = ("2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25")
@@ -63,7 +63,8 @@ TOOLS = [
           "12-month CD, money market fund, T-bill or broker cash; a named, sourced rate). Same rows for each "
           "ticker, in a fixed order: dividends over that time at today's yield, the difference, how past holds "
           "of that length turned out (dividends plus price change: share that came out ahead, typical, worst; "
-          "or the date results begin), whole shares at the last close, the price against $100, and links to "
+          "or the date results begin), the largest price fall of the past year, the last day those past results "
+          "cover, whole shares at the last close, the price against $100, and links to "
           "brokers' own pages. Every figure carries its date and source. Not ranked; not advice; places no "
           "order.",
           {"type": "object", "properties": {
@@ -92,7 +93,7 @@ TOOLS = [
           {"type": "object", "properties": {}}),
     _tool("changes", "Day-to-day changes",
           "Returns what changed in the feed from day to day (rates, pay schedules, missed payments, sources), "
-          "newest first.",
+          "newest first. Price moves are not listed here; the daily closes are in instrument.",
           {"type": "object", "properties": {}}),
     _tool("scenarios", "Past results for a sum",
           "Returns what a sum of cash did over the past 30, 90, 180 and 365 days in each of " + WHAT + " "
@@ -138,9 +139,10 @@ TOOLS = [
                                                        "description": "how many business days old any figure "
                                                                       "may be: the feed itself fails when older, "
                                                                       "and any figure behind a check that is older "
-                                                                      "reads cannot tell. Figures from company "
-                                                                      "filings (debt, for instance) can be weeks "
-                                                                      "old"},
+                                                                      "reads cannot tell. Debt comes from the "
+                                                                      "issuer's quarterly filing: it is shown "
+                                                                      "with its own date and is too old only once "
+                                                                      "the next filing is overdue"},
                              "dividends_current": {"type": "boolean",
                                                    "description": "true: fails if the feed shows a missed payment "
                                                                   "or the last payment is overdue for the issue's "
@@ -182,14 +184,26 @@ def _today() -> dt.date:
     return dt.datetime.now(dt.timezone.utc).date()
 
 
-def business_days_between(a: dt.date, b: dt.date) -> int:
-    """Weekdays after a, up to and including b (market holidays are not taken out)."""
-    n, d = 0, a
-    while d < b:
-        d += dt.timedelta(days=1)
-        if d.weekday() < 5:
-            n += 1
-    return n
+business_days_between = cmp.business_days_between
+
+
+def feed_gaps(feed: dict) -> list[str]:
+    """What the feed could not refresh although its own date is new, one plain sentence per gap."""
+    behind, unread = {}, {}
+    for ins in feed.get("instruments") or []:
+        if not isinstance(ins, dict) or ins.get("kind") != "preferred":
+            continue
+        hist = cmp.history(ins)
+        if hist["warning"]:
+            behind.setdefault(hist["closes_to"], []).append(str(ins.get("ticker")))
+        if ins.get("dividends_reason"):
+            unread.setdefault(ins.get("dividends_kept_from"), []).append(str(ins.get("ticker")))
+    out = [f"{', '.join(t)}: " + (f"daily closes stop at {to}, so past results and the past-year fall leave out any "
+                                   "price move since" if to else "the feed does not say where the daily closes end, so past "
+                                   "results may be out of date") for to, t in behind.items()]
+    out += [f"{', '.join(t)}: dividend payments could not be read for this feed date"
+            + (f"; the dividend list is the one read on {kept}" if kept else "") for kept, t in unread.items()]
+    return out
 
 
 def feed_stamp() -> dict:
@@ -202,6 +216,9 @@ def feed_stamp() -> dict:
         return {"feed_date": None, "feed_warning": f"the feed's date could not be read ({e}); treat every figure as possibly old"}
     age = business_days_between(date, _today())
     out = {"feed_date": date.isoformat(), "feed_built_at": feed.get("built_at"), "feed_age_business_days": age}
+    gaps = feed_gaps(feed)
+    if gaps:
+        out["feed_gaps"] = gaps
     if age > MAX_AGE_BUSINESS_DAYS:
         out["feed_warning"] = (f"this feed is from {date.isoformat()}, {age} business days old; prices, yields and odds "
                                "may have moved since. Say so when quoting them.")
@@ -265,7 +282,11 @@ def situation_answer(args: dict) -> dict:
     except ValueError as e:
         raise ToolError(str(e)) from e
     if args.get("days") is not None and args.get("hold") is None:
-        out["inputs"]["days_asked"] = args["days"]
+        asked, used = args["days"], out["inputs"]["days"]
+        out["inputs"]["days_asked"] = asked
+        if asked != used:
+            out["days_note"] = (f"every figure here is for {used} days, the nearest length this tool works out, "
+                                f"not the {asked} days asked for. Say so when quoting them.")
     m = args.get("max_drop_pct")
     if m is not None:
         if isinstance(m, bool) or not isinstance(m, (int, float)) or m < 0:
@@ -335,11 +356,15 @@ def _check_inputs(args: dict, feed: dict):
     return ins, amount, limits
 
 
+FILING_DAYS = 140  # a quarter, plus the 45 days a company has to file the next one: a filed figure is current until then
+
+
 def _dated(value, unit: str, parts: list, today: dt.date, max_age):
     """A fact with the oldest date and every source of the feed figures behind it, plus the reason it cannot
     be judged (None when it can). A figure that is missing, carries a reason, is marked stale by the feed,
-    has no date or source, or is older than max_age business days cannot be judged."""
-    dates, sources, why = [], [], None
+    has no date or source, or is older than max_age business days cannot be judged. A figure marked filing (from a
+    quarterly report) is judged against the filing calendar instead, and its date is given as filing_as_of."""
+    dates, filed, sources, why = [], [], [], None
     for p in parts:
         if not isinstance(p, dict):
             why = why or "a figure behind it is not in the feed"
@@ -347,7 +372,7 @@ def _dated(value, unit: str, parts: list, today: dt.date, max_age):
         if p.get("stale"):
             why = why or "the feed marks a figure behind it as stale"
         try:
-            dates.append(dt.date.fromisoformat(str(p.get("as_of"))[:10]))
+            (filed if p.get("filing") else dates).append(dt.date.fromisoformat(str(p.get("as_of"))[:10]))
         except ValueError:
             why = why or "a figure behind it has no date"
         if p.get("source"):
@@ -358,13 +383,16 @@ def _dated(value, unit: str, parts: list, today: dt.date, max_age):
     if value is None:
         why = "the feed has no figure for this" + (f" ({parts[0].get('reason')})" if parts and isinstance(parts[0], dict)
                                                    and parts[0].get("reason") else "")
-    as_of = min(dates).isoformat() if dates and len(dates) == len(parts) else None
+    as_of = min(dates).isoformat() if dates and len(dates) + len(filed) == len(parts) else None
     if why is None and not parts:
         why = "the feed gives no date or source for this"
-    if why is None and max_age is not None and business_days_between(min(dates), today) > max_age:
+    if why is None and max_age is not None and dates and business_days_between(min(dates), today) > max_age:
         why = f"dated {as_of}, more than {max_age} business days old"
+    if why is None and max_age is not None and filed and (today - min(filed)).days > FILING_DAYS:
+        why = f"its filing figure is dated {min(filed).isoformat()}, and the next quarterly filing is overdue"
     fact = {"value": value, "unit": unit, "as_of": as_of,
-            "source": sources[0] if len(sources) == 1 else (sources or None)}
+            "source": sources[0] if len(sources) == 1 else (sources or None),
+            **({"filing_as_of": min(filed).isoformat()} if filed else {})}
     return fact, why
 
 
@@ -390,7 +418,8 @@ def _backing_parts(ins: dict, feed: dict) -> list:
         parts.append(wide.get(f"{t}_outstanding_usd"))
     issuer = str(b.get("issuer", "")).lower()
     static = ((feed.get("backing") or {}).get("static") or {}).get(issuer) or {}
-    parts.append(wide.get(f"{issuer}_debt_usd") or static.get("debt_usd"))
+    debt = static.get("debt_usd")
+    parts.append(wide.get(f"{issuer}_debt_usd") or ({**debt, "filing": True} if isinstance(debt, dict) else debt))
     return parts
 
 
@@ -438,6 +467,9 @@ def check_answer(args: dict, feed: dict, today: dt.date) -> dict:
     y, close, drop, val = (ins.get(k) or {} for k in ("yield_pct", "close_usd", "worst_drop_pct", "avg_value_30d_usd"))
     back = ins.get("backing") or {}
     # The average trading value carries its own date; its sources are those of its inputs.
+    # The past-year fall is only as recent as the daily closes behind it, whatever the last close's own date.
+    hist = cmp.history(ins)
+    drop_parts = [{**p, "as_of": hist["closes_to"]} if isinstance(p, dict) else p for p in _inputs(ins, drop)]
     val_parts = []
     if val:
         srcs = [p.get("source") for p in _inputs(ins, val) if isinstance(p, dict) and p.get("source")]
@@ -473,7 +505,7 @@ def check_answer(args: dict, feed: dict, today: dt.date) -> dict:
         ("past_year_drop", "max_drop_pct",
          f"Was {t}'s biggest price fall over the past year {_fmt(L('max_drop_pct'))}% or less?",
          f"What was {t}'s biggest price fall over the past year?",
-         drop.get("value"), "pct", _inputs(ins, drop), lambda v, lim: v <= lim),
+         drop.get("value"), "pct", drop_parts, lambda v, lim: v <= lim),
         ("share_of_daily_trading", "max_share_of_daily_trading_pct",
          f"Is ${_fmt(amount)} at most {_fmt(L('max_share_of_daily_trading_pct'))}% of {t}'s average day of "
          "trading (30 days)?",
@@ -495,9 +527,12 @@ def check_answer(args: dict, feed: dict, today: dt.date) -> dict:
         lim = limits.get(key)
         # The feed age is the age itself, so max_age does not make it "cannot tell".
         fact, why = _dated(value, unit, parts, today, None if cid == "feed_age" else max_age)
+        if cid == "past_year_drop" and value is not None and hist["warning"]:
+            why = fact["warning"] = hist["warning"]
+            if lim is not None and _number(value) and value > lim:
+                why = None  # a fall already past the limit stays past it, whatever the missing days hold
         if cid == "dividends" and not divs_known:
-            why = "the feed could not read this issue's dividends" + (f" ({ins['dividends_reason']})"
-                                                                      if ins.get("dividends_reason") else "")
+            why = "the feed could not read this issue's dividend payments today"
             fact["reason"] = why
         row = {"id": cid, "question": q_none if lim is None else q_lim, "limit": lim, "fact": fact}
         if cid == "dividends" and divs_known:
@@ -508,6 +543,8 @@ def check_answer(args: dict, feed: dict, today: dt.date) -> dict:
                 why = why or rhythm.get("reason")  # an unknown schedule or date is never a pass
         if lim is None:
             row["result"] = "no limit set"
+            if why is not None:
+                row["why"] = why  # still said, so an old figure is not quoted as a fresh one
         elif why is not None:
             row["result"], row["why"] = "cannot tell", why
         else:
@@ -571,6 +608,9 @@ def handle(msg: dict) -> dict | None:
     mid, method, params = msg.get("id"), msg.get("method"), msg.get("params") or {}
     if "id" not in msg:
         return None  # notifications/initialized and any other notification
+    if not isinstance(params, dict) or not isinstance(params.get("arguments") or {}, dict):
+        return {"jsonrpc": "2.0", "id": mid,
+                "error": {"code": -32602, "message": "invalid params: params and arguments must be JSON objects"}}
 
     def ok(result):
         return {"jsonrpc": "2.0", "id": mid, "result": result}
@@ -595,12 +635,16 @@ def handle(msg: dict) -> dict | None:
             stamp = feed_stamp()
             if isinstance(data, dict):
                 data = {**data, **stamp}
-            line = (f"Feed date: {stamp.get('feed_date')}." + (f" Warning: {stamp['feed_warning']}" if stamp.get("feed_warning") else ""))
+            line = (f"Feed date: {stamp.get('feed_date')}." + (f" Warning: {stamp['feed_warning']}" if stamp.get("feed_warning") else "")
+                    + (f" Not up to date: {'. '.join(stamp['feed_gaps'])}." if stamp.get("feed_gaps") else ""))
             return ok({"content": [{"type": "text", "text": json.dumps(data, ensure_ascii=False)},
                                    {"type": "text", "text": line},
                                    {"type": "text", "text": NOTICE}], "isError": False})
         except ToolError as e:
             return ok({"content": [{"type": "text", "text": str(e)}], "isError": True})
+        except Exception:  # noqa: BLE001 - one odd argument must not stop the server or show its insides
+            return ok({"content": [{"type": "text", "text": "the tool could not answer with those arguments; "
+                                    "tools/list gives each argument's type and allowed values"}], "isError": True})
     return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32601, "message": f"method not found: {method}"}}
 
 
@@ -608,7 +652,7 @@ def reply_to_text(text: str) -> dict | None:
     """One message as text in, one reply out (None for notifications). Shared by stdio and the web."""
     try:
         msg = json.loads(text)
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, RecursionError):  # RecursionError: thousands of nested brackets
         return {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "parse error"}}
     if not isinstance(msg, dict):
         return {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "invalid request"}}

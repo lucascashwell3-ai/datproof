@@ -156,7 +156,7 @@ They are ordinary Nasdaq-listed stocks, so a broker that offers an IRA or HSA wi
 
 One line of setup, or none: the hosted copy is at https://mcp.datproof.com/mcp (streamable HTTP, no sign-in). Your agent reads DATproof; any order goes through your own broker, placed by you.
 
-    claude mcp add datproof -- uvx --from git+https://github.com/lucascashwell3-ai/datproof@bdab0e3250013783a6c5d9372dfe5ba0fb70ac80 datproof-mcp
+    claude mcp add datproof -- uvx --from git+https://github.com/lucascashwell3-ai/datproof@6cd791f5b3fbdfaa5fd30cd266823a628a8d8da0 datproof-mcp
 
 Example. You ask: "I have $8,000 sitting idle for about three months. What are my options?"
 

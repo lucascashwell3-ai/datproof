@@ -143,6 +143,40 @@ def test_initialize_offers_a_version_it_speaks(feed_dir):
     assert init(None) == server.LATEST_PROTOCOL
 
 
+# ---------- odd input gets a plain error, never a dropped connection or a 500 ----------
+
+def _tool_call(params):
+    return {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": params}
+
+
+ODD = [  # (message, the error code; None = a tool error in the reply)
+    (_tool_call([1]), -32602),
+    (_tool_call({"name": "compare", "arguments": "x"}), -32602),
+    (_tool_call({"name": "compare", "arguments": {"hold": ["3 months"]}}), None),
+    (_tool_call({"name": "compare", "arguments": {"amount_usd": float("inf")}}), None),
+    (_tool_call({"name": "compare", "arguments": {"amount_usd": float("nan")}}), None),
+]
+
+
+@pytest.mark.parametrize("msg,code", ODD)
+def test_odd_arguments_get_a_plain_error(url, feed_dir, msg, code):
+    status, _, body = post(url, msg)
+    reply = json.loads(body)
+    assert status == 200
+    if code is None:
+        assert reply["result"]["isError"] is True
+        assert "NaN to integer" not in body.decode() and "unhashable" not in body.decode()
+    else:
+        assert reply["error"]["code"] == code
+    assert talk(feed_dir, msg, MESSAGES[2])[1]["result"]["tools"]  # the pipe server is still up for the next call
+
+
+def test_deeply_nested_message_is_a_parse_error(url):
+    status, _, body = post(url, b"[" * 60000)
+    assert status == 400 and json.loads(body)["error"]["code"] == -32700
+    assert server.reply_to_text("[" * 60000)["error"]["code"] == -32700
+
+
 # ---------- the call count ----------
 
 SECRET_AMOUNT = 987654.32
