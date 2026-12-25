@@ -98,5 +98,5 @@ def test_check_names_strategys_feed_and_no_number_of_days():
     strc["avg_value_30d_usd"]["source"] = "https://api.strategy.com/btc/strcKpiData"
     out = server.check_answer({"ticker": "STRC", "amount_usd": 10_000, "limits": {}}, feed, dt.date(2026, 11, 20))
     row = next(c for c in out["checks"] if c["id"] == "share_of_daily_trading")
-    assert "30 days" not in row["question"] and "api.strategy.com" in json.dumps(row["fact"])
+    assert "30 days" not in row["question"] and row["fact"]["source"] == strc["avg_value_30d_usd"]["source"]
     assert "past 30 days" not in pages.liquid(feed)
