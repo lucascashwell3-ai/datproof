@@ -12,6 +12,7 @@ Figures below are from the feed dated 26 Dec 2026 and are rebuilt every day.
 
 - https://datproof.com/ : yields beside savings, CDs, a money market fund and T-bills; past results; a bitcoin crash test; what can go wrong; a "your situation" worked example; where to buy; questions.
 - https://datproof.com/index.md : the same page as Markdown.
+- https://datproof.com/strc-for-idle-cash/ : When is STRC a good place for idle cash? Past results by the price paid and the time held, a year of closes, and what $10,000 earns beside savings and T-bills. Markdown: https://datproof.com/strc-for-idle-cash/index.md
 
 ## Today
 

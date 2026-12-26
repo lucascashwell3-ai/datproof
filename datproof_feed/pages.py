@@ -12,6 +12,7 @@ Reads only the published /v1/ files. Writes:
   site/llms.txt            the short guide for AI readers, with today's figures
   site/sitemap.xml         the home page, its Markdown twin, llms.txt and the feed, dated to the feed;
                            the privacy and terms pages, dated to their own last change
+  site/strc-for-idle-cash/     one question answered from the day's feed, and its Markdown twin (answers.py)
   site/privacy/, site/terms/   the privacy and terms pages and their Markdown twins (fixed words, below)
 
 The old address /next/ is a fixed page that sends readers to the home page; nothing here writes it.
@@ -33,7 +34,7 @@ import sys
 import tempfile
 from decimal import ROUND_HALF_UP, Decimal
 
-from datproof_feed import policy
+from datproof_feed import answers, policy
 from datproof_feed.compare import own_value
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -605,7 +606,8 @@ def below_block(feed: dict) -> str:
     table = (f'<table class="bp"><caption class="vh">Past {BUY_DAYS}-day holds by price paid</caption>'
              f'<thead><tr><th scope="col">Bought at</th>{head}</tr></thead><tbody>{body}</tbody></table>')
     return (f'<p class="sub">{buy_lede(cols, True)}</p><div class="bp-wrap">{table}</div>'
-            f'<p class="fine">{e(below_fine(cols))}</p>')
+            f'<p class="fine">{e(below_fine(cols))}</p>'
+            f'<p style="margin-top:1rem"><a href="{answers.SLUG}/">{e(answers.QUESTION)}</a></p>')
 
 
 # ---------- how past holds turned out ----------
@@ -1417,6 +1419,7 @@ Example. You ask: "{CHAT_Q}"
 
 {chat_tag(feed)}
 
+- {answers.QUESTION} {HOME}{answers.SLUG}/ (Markdown: {HOME}{answers.SLUG}/index.md)
 - JSON feed: {BASE}/v1/instruments.json
 - For AI readers: {BASE}/llms.txt
 
@@ -1470,6 +1473,7 @@ Figures below are from the feed dated {day(feed['date'])} and are rebuilt every 
 
 - {HOME} : yields beside savings, CDs, a money market fund and T-bills; past results; a bitcoin crash test; what can go wrong; a "your situation" worked example; where to buy; questions.
 - {BASE}/index.md : the same page as Markdown.
+- {HOME}{answers.SLUG}/ : {answers.QUESTION} Past results by the price paid and the time held, a year of closes, and what $10,000 earns beside savings and T-bills. Markdown: {HOME}{answers.SLUG}/index.md
 
 ## Today
 
@@ -1735,7 +1739,7 @@ def load_config(site: pathlib.Path) -> dict:
 
 # ---------- sitemap.xml ----------
 
-SITEMAP = ("", "index.md", "llms.txt", "v1/instruments.json")  # under HOME; /v1/ has no index page of its own
+SITEMAP = ("", "index.md", f"{answers.SLUG}/", f"{answers.SLUG}/index.md", "llms.txt", "v1/instruments.json")  # under HOME; /v1/ has no index page of its own
 
 
 def sitemap(feed: dict) -> str:
@@ -1804,7 +1808,23 @@ def render(feed: dict, next_html: str, config: dict | None = None) -> dict[str, 
         m = BAD.search(text)
         if m:
             raise PageError(f"{path} would print '{m.group(0)}'")
-    return out
+    return {**out, **answer_files(feed, next_html)}
+
+
+def answer_files(feed: dict, home_html: str) -> dict[str, str]:
+    """The answer pages. A gap in one leaves its last good copy up and says so; it never holds back the home page."""
+    try:
+        made = answers.files(feed, home_html, sys.modules[__name__])
+        if not made:
+            raise PageError("a figure it rests on is missing")
+        for path, text in made.items():
+            m = BAD.search(text)
+            if m:
+                raise PageError(f"{path} would print '{m.group(0)}'")
+    except Exception as err:
+        print(f"::warning::{answers.SLUG}/ not rebuilt ({type(err).__name__}: {err}); the last good copy stays up")
+        return {}
+    return {path: policy.add(text) if path.endswith(".html") else text for path, text in made.items()}
 
 
 def main(argv: list[str] | None = None) -> int:
