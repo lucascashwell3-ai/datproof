@@ -72,7 +72,7 @@ Assets behind each $1 owed, counting everything ahead in line.
 
 | Name | Assets behind each $1 owed | What and when |
 |---|---|---|
-| STRC | $3.28 | Strategy · $47.0B of bitcoin and cash |
+| STRC | $3.27 | Strategy · $47.0B of bitcoin and cash |
 | Ares Capital | $1.88 | business development company · 30 Sep 2026 (https://www.sec.gov/Archives/edgar/data/1287750/000162828026067383/arcc-20260930.htm) |
 | SATA | $1.86 | Strive · $2.6B of bitcoin and cash |
 | Blue Owl Capital | $1.84 | business development company · 30 Sep 2026 (https://www.sec.gov/Archives/edgar/data/1655888/000165588826000069/obdc-20260930.htm) |
@@ -87,7 +87,7 @@ Assets behind each $1 owed, counting everything ahead in line.
 | SATA | 55%, to $22,115 | 83% | 1.5 years (Strive's stated 18 months, 18 Dec 2026) |
 | SATS | 23%, to $38,300 | 70% | 1.5 years (Strive's stated 18 months, 18 Dec 2026) |
 
-Municipal bonds have no such figure: they are backed by taxing power or project revenue, not by a pool of assets. Fall to where assets equal what is owed, at stated amounts. Bitcoin $49,473 (26 Dec 2026), record $126,080. Holdings from issuer dashboards, Strategy debt from its 10-Q (30 Sep 2026), other rows from filings as dated.
+Municipal bonds have no such figure: they are backed by taxing power or project revenue, not by a pool of assets. Fall to where assets equal what is owed, at stated amounts. Bitcoin $49,457 (26 Dec 2026), record $126,080. Holdings from issuer dashboards, Strategy debt from its 10-Q (30 Sep 2026), other rows from filings as dated.
 
 ## What can go wrong
 
