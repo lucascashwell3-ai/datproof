@@ -1161,13 +1161,13 @@
             "id": "usdc_aave_v3",
             "kind": "usdc_lending",
             "name": "USDC lending on Aave v3 (Ethereum)",
-            "yield_pct": 3.563,
-            "est_income_usd": 87.85,
+            "yield_pct": 3.564,
+            "est_income_usd": 87.88,
             "holdable": true,
             "flags": [
               "smart_contract_risk"
             ],
-            "as_of": "2026-12-25",
+            "as_of": "2026-12-26",
             "source": "https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f9501"
           }
         ],
@@ -1732,13 +1732,13 @@
             "id": "usdc_aave_v3",
             "kind": "usdc_lending",
             "name": "USDC lending on Aave v3 (Ethereum)",
-            "yield_pct": 3.563,
-            "est_income_usd": 4392.74,
+            "yield_pct": 3.564,
+            "est_income_usd": 4393.97,
             "holdable": true,
             "flags": [
               "smart_contract_risk"
             ],
-            "as_of": "2026-12-25",
+            "as_of": "2026-12-26",
             "source": "https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f9501"
           }
         ],
@@ -2214,13 +2214,13 @@
             "id": "usdc_aave_v3",
             "kind": "usdc_lending",
             "name": "USDC lending on Aave v3 (Ethereum)",
-            "yield_pct": 3.563,
-            "est_income_usd": 3563.0,
+            "yield_pct": 3.564,
+            "est_income_usd": 3564.0,
             "holdable": true,
             "flags": [
               "smart_contract_risk"
             ],
-            "as_of": "2026-12-25",
+            "as_of": "2026-12-26",
             "source": "https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f9501"
           }
         ],
