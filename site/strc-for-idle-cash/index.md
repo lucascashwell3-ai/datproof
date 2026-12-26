@@ -49,7 +49,7 @@ Every price together, dividends plus price change, over the same closes.
 
 ## What stands behind it
 
-Strategy holds $3.27 of bitcoin and cash for each $1 it owes on STRC and everything ahead of it in line.
+Strategy holds $3.28 of bitcoin and cash for each $1 it owes on STRC and everything ahead of it in line.
 
 ## Common questions
 
