@@ -170,6 +170,7 @@ Example. You ask: "I have $8,000 sitting idle for about three months. What are m
 
 Example from today's data, 26 Dec 2026.
 
+- When is STRC a good place for idle cash? https://datproof.com/strc-for-idle-cash/ (Markdown: https://datproof.com/strc-for-idle-cash/index.md)
 - JSON feed: https://datproof.com/v1/instruments.json
 - For AI readers: https://datproof.com/llms.txt
 

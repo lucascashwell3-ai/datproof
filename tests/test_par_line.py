@@ -65,7 +65,8 @@ def test_chart_draws_through_the_guides():
 def test_section_text_ties_no_issue_without_the_aim_to_100():
     html = (ROOT / "site" / "index.html").read_text()
     src = html[html.index("<!--feed:liquidsrc-->"):html.index("<!--/feed:liquidsrc-->")]
-    assert "SATS" not in src
+    near = src[src.index("Closed within"):].split(". ")[0]  # the trading-value line after it may name every stock
+    assert "$5 of $100" in near and "SATS" not in near
     md = (ROOT / "site" / "index.md").read_text()
     sec = md[md.index("## Liquid and steady"):md.index("## Bought under $100")]
-    assert all("SATS" not in line for line in sec.splitlines() if "$100" in line)
+    assert all("SATS" not in part for line in sec.splitlines() for part in line.split(". ") if "$100" in part)
