@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-25",
-  "built_at": "2026-12-25T20:42:06Z",
+  "date": "2026-12-26",
+  "built_at": "2026-12-26T00:06:27Z",
   "sources": {
     "nasdaq": "failed",
     "strategy": "ok",
@@ -12,17 +12,17 @@
   },
   "source_errors": {
     "nasdaq": [
-      "https://api.nasdaq.com/api/quote/STRC/historical?assetclass=stocks&fromdate=2025-12-24&todate=2026-12-25&limit=400: the source did not answer in time",
+      "https://api.nasdaq.com/api/quote/STRC/historical?assetclass=stocks&fromdate=2025-12-25&todate=2026-12-26&limit=400: the source did not answer in time",
       "https://api.nasdaq.com/api/quote/STRC/dividends?assetclass=stocks: the source did not answer in time",
-      "https://api.nasdaq.com/api/quote/SATA/historical?assetclass=stocks&fromdate=2025-12-24&todate=2026-12-25&limit=400: skipped: the source had already failed to answer in this run",
+      "https://api.nasdaq.com/api/quote/SATA/historical?assetclass=stocks&fromdate=2025-12-25&todate=2026-12-26&limit=400: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/SATA/dividends?assetclass=stocks: skipped: the source had already failed to answer in this run",
-      "https://api.nasdaq.com/api/quote/SATS/historical?assetclass=stocks&fromdate=2025-12-24&todate=2026-12-25&limit=400: skipped: the source had already failed to answer in this run",
+      "https://api.nasdaq.com/api/quote/SATS/historical?assetclass=stocks&fromdate=2025-12-25&todate=2026-12-26&limit=400: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/SATS/dividends?assetclass=stocks: skipped: the source had already failed to answer in this run",
-      "https://api.nasdaq.com/api/quote/STRF/historical?assetclass=stocks&fromdate=2025-12-24&todate=2026-12-25&limit=400: skipped: the source had already failed to answer in this run",
+      "https://api.nasdaq.com/api/quote/STRF/historical?assetclass=stocks&fromdate=2025-12-25&todate=2026-12-26&limit=400: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/STRF/dividends?assetclass=stocks: skipped: the source had already failed to answer in this run",
-      "https://api.nasdaq.com/api/quote/STRK/historical?assetclass=stocks&fromdate=2025-12-24&todate=2026-12-25&limit=400: skipped: the source had already failed to answer in this run",
+      "https://api.nasdaq.com/api/quote/STRK/historical?assetclass=stocks&fromdate=2025-12-25&todate=2026-12-26&limit=400: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/STRK/dividends?assetclass=stocks: skipped: the source had already failed to answer in this run",
-      "https://api.nasdaq.com/api/quote/STRD/historical?assetclass=stocks&fromdate=2025-12-24&todate=2026-12-25&limit=400: skipped: the source had already failed to answer in this run",
+      "https://api.nasdaq.com/api/quote/STRD/historical?assetclass=stocks&fromdate=2025-12-25&todate=2026-12-26&limit=400: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/STRD/dividends?assetclass=stocks: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/VMFXX/summary?assetclass=mutualfunds: skipped: the source had already failed to answer in this run"
     ]
@@ -50,13 +50,13 @@
     "STRD.avg_volume_30d",
     "mmf_vmfxx.yield_pct"
   ],
-  "snapshot": "days/2026-12-25-2042.json",
-  "snapshot_sha256": "19f83c467d4a760579cfdc4eaaa3ca6371ac676719aa1abf7fbb457d5bd98e37",
-  "stamp": "stamped; 9 earlier stamp(s) confirmed in bitcoin",
+  "snapshot": "days/2026-12-26.json",
+  "snapshot_sha256": "7e0a616107e233a99d50800551fbc9598dce7f501b5e107a5e66c7005fa82b79",
+  "stamp": "stamped; 10 earlier stamp(s) confirmed in bitcoin",
   "health": {
     "level": "note",
     "red": false,
-    "checked_at": "2026-12-25T20:42:16Z",
+    "checked_at": "2026-12-26T00:06:42Z",
     "broken": [],
     "repair": [],
     "accepted": [],
