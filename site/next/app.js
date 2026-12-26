@@ -132,11 +132,13 @@
     var flags = (ins.flags || []).slice();
     if (ins.kind === "preferred") { add(flags, "price_moves"); add(flags, "issuer_sets_rate"); }
     if ((ins.trading_days || 0) < SHORT_HISTORY_DAYS) add(flags, "short_history");
-    var vol = v(ins.avg_volume_30d), close = v(ins.close_usd);
-    if (vol === null || close === null || amount > THIN_TRADING_SHARE * vol * close) add(flags, "thin_trading");
+    var vol = v(ins.avg_volume_30d), close = v(ins.close_usd), own = ins.avg_value_30d_usd;
+    if (!own || !own.source || v(own) === null) own = null;  // the issuer's own average, in place of volume times price
+    var traded = own ? own.value : vol === null || close === null ? null : vol * close;
+    if (traded === null || amount > THIN_TRADING_SHARE * traded) add(flags, "thin_trading");
     if (((ins.payments || {}).gaps || []).length) add(flags, "payment_gap");
     if (!payInHold(ins, asOf, days)[0]) add(flags, "no_payment_in_window");
-    if (stale(ins.close_usd, ins.stated_rate_pct, ins.yield_pct, ins.worst_drop_pct, ins.avg_volume_30d)) add(flags, "stale");
+    if (stale(ins.close_usd, ins.stated_rate_pct, ins.yield_pct, ins.worst_drop_pct, own || ins.avg_volume_30d)) add(flags, "stale");
     return order(flags);
   }
 

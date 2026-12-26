@@ -2,7 +2,8 @@
 
 Prices, volume and dividends come from Nasdaq. When Nasdaq does not answer:
   SATA, SATS              Strive's own daily bars (the same closes and volume, a year back)
-  STRC, STRF, STRK, STRD  the last close on Strategy's own feed, added to the closes already published
+  STRC, STRF, STRK, STRD  the last close on Strategy's own feed, added to the closes already published, and its
+                          own average trading value in dollars (it gives no share count to average)
 Dividends then come from the issuers' own lists (Strategy's feed, Strive's payment record), on top of the list
 already published. data/record_fills.json holds closes and declared dividends read from a named page for days no
 source covered. A figure with no second source keeps the last published one, with its own date, marked stale and
@@ -66,6 +67,25 @@ def strategy_closes(kpi: list | dict, now: dt.datetime | None = None) -> list[tu
     if not out:
         raise ValueError("the session is still open")
     return out
+
+
+def strategy_average(kpi: list | dict, now: dt.datetime | None = None) -> tuple[dt.date, int]:
+    """(date, average dollars traded a day) from Strategy's feed, which gives it in millions and does not say how many
+    days it covers. The unit is proved on the same answer: the day's own dollars, in the same unit, must be the day's
+    shares times its price. While a session is open the day's part-count is in it, and it is not used."""
+    now = now or _utc()
+    row = kpi[0] if isinstance(kpi, list) else kpi
+    at = dt.datetime.fromisoformat(row["timeStampUtc"].replace("Z", "")).replace(tzinfo=dt.timezone.utc)
+    if now - at < SETTLED:
+        raise ValueError("the session is still open")
+
+    def millions(key):
+        return float(str(row[key]).replace(",", ""))
+
+    average, day, worked = millions("averageVolume"), millions("dailyVolume"), float(row["sharesVolume"]) * float(row["ufPrice"]) / 1e6
+    if not average > 0 or abs(day - worked) > 0.051 + AGREE * worked:  # the feed rounds to 0.1 million
+        raise ValueError("the average trading value is not in the unit expected")
+    return at.date(), round(average * 1e6)
 
 
 def kept_rows(old: dict | None) -> list[tuple[dt.date, float]]:

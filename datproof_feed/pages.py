@@ -34,6 +34,7 @@ import tempfile
 from decimal import ROUND_HALF_UP, Decimal
 
 from datproof_feed import policy
+from datproof_feed.compare import own_value
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -481,7 +482,8 @@ def liquid(feed: dict) -> str:
     s = "Sell at the market price, which moves every day and tends to move with bitcoin."
     if vals:
         parts = [f"{t} {millions(v)}" for t, v in vals]
-        s += f" Average trading value over the past 30 days: {names(parts)} a day."
+        window = "" if any(own_value(i) for i in lead(feed)) else " over the past 30 days"
+        s += f" Average trading value{window}: {names(parts)} a day."
     return s
 
 
@@ -490,9 +492,15 @@ def liquid_src(feed: dict) -> str:
     s = "Daily closes over the past year, with each dividend paid."
     if near:
         s += " Closed within $5 of $100 on " + names([f"{rnd(n * 100)}% of days ({t})" for t, n in near]) + "."
-    vol = [(i.get("avg_value_30d_usd") or {}).get("as_of") for i in lead(feed) if val(i.get("avg_value_30d_usd"))]
+    vals = [i for i in lead(feed) if val(i.get("avg_value_30d_usd"))]
+    own = [i for i in vals if own_value(i)]
+    vol = [i["avg_value_30d_usd"].get("as_of") for i in vals if i not in own]
+    if own:
+        s += (f" Trading value for {names([i['ticker'] for i in own])} is Strategy's own daily average, "
+              f"to {day(own[0]['avg_value_30d_usd']['as_of'])}.")
     if vol and vol[0]:
-        s += f" Trading value is 30-day average volume times the last close, to {day(vol[0])}."
+        what = f"Trading value for {names([i['ticker'] for i in vals if i not in own])}" if own else "Trading value"
+        s += f" {what} is 30-day average volume times the last close, to {day(vol[0])}."
     return s
 
 

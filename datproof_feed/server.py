@@ -484,6 +484,7 @@ def check_answer(args: dict, feed: dict, today: dt.date) -> dict:
     hist = cmp.history(ins)
     drop_parts = [{**p, "as_of": hist["closes_to"]} if isinstance(p, dict) else p for p in _inputs(ins, drop)]
     val_parts = []
+    window = "" if cmp.own_value(ins) else " (30 days)"  # the issuer's own average does not name its days
     if val:
         srcs = [p.get("source") for p in _inputs(ins, val) if isinstance(p, dict) and p.get("source")]
         val_parts = [{**val, "source": s} for s in srcs] or [val]
@@ -521,9 +522,9 @@ def check_answer(args: dict, feed: dict, today: dt.date) -> dict:
          drop.get("value"), "pct", drop_parts, lambda v, lim: v <= lim),
         ("share_of_daily_trading", "max_share_of_daily_trading_pct",
          f"Is ${_fmt(amount)} at most {_fmt(L('max_share_of_daily_trading_pct'))}% of {t}'s average day of "
-         "trading (30 days)?",
-         (f"What share of {t}'s average day of trading (30 days) is ${_fmt(amount)}?" if amount is not None
-          else f"What is {t}'s average day of trading (30 days), in dollars?"),
+         f"trading{window}?",
+         (f"What share of {t}'s average day of trading{window} is ${_fmt(amount)}?" if amount is not None
+          else f"What is {t}'s average day of trading{window}, in dollars?"),
          (None if share is None else round(share, 4)) if amount is not None else val.get("value"),
          "pct" if amount is not None else "usd", val_parts, lambda v, lim: share <= lim),
         ("feed_age", "max_age_business_days",

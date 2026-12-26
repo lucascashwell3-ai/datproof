@@ -18,7 +18,7 @@ import json
 import pathlib
 
 from datproof_feed import backing, scenarios, sources
-from datproof_feed.compare import METHOD, _tbill_pct, buy_price_table, hold_odds_table, sharpe_table
+from datproof_feed.compare import METHOD, _tbill_pct, buy_price_table, hold_odds_table, own_value, sharpe_table
 from datproof_feed.compare import history as cmp_history
 
 MAX_CHANGES = 90
@@ -40,7 +40,7 @@ def tidy(ins: dict, date: str, listings: dict) -> dict:
     """Facts the day file states too bluntly, set right at publish time:
     - a monthly-reset rate (variable rate, set by the issuer each month) is not out of date between resets;
     - a fixed-rate issue is flagged fixed_rate, not issuer_sets_rate;
-    - the 30-day average trading value in dollars;
+    - the average trading value in dollars (30-day volume times the close, or the issuer's own average);
     - where the issue is listed and its full security name."""
     ins = {**ins}
     prof = ins.get("profile") or {}
@@ -56,11 +56,15 @@ def tidy(ins: dict, date: str, listings: dict) -> dict:
     flags = list(ins.get("flags") or [])
     if rate_type == "fixed":
         flags = ["fixed_rate" if f == "issuer_sets_rate" else f for f in flags]
-    if "stale" in flags and not any(isinstance(v, dict) and v.get("stale") for v in ins.values()):
+    own = own_value(ins)
+    if own:
+        ins["avg_value_30d_usd"] = own = {**own, "stale": _days(own["as_of"], date) > STALE_DAYS}
+    unused = "avg_volume_30d" if own else None
+    if "stale" in flags and not any(isinstance(v, dict) and v.get("stale") for k, v in ins.items() if k != unused):
         flags.remove("stale")
     ins["flags"] = flags
     vol, close = ins.get("avg_volume_30d"), ins.get("close_usd")
-    if isinstance(vol, dict) and isinstance(close, dict):
+    if not own and isinstance(vol, dict) and isinstance(close, dict):
         v = vol.get("value") * close.get("value") if vol.get("value") is not None and close.get("value") is not None else None
         ins["avg_value_30d_usd"] = {"value": round(v) if v is not None else None, "unit": "usd",
                                     "formula": "avg_volume_30d * close_usd", "inputs": ["avg_volume_30d", "close_usd"],

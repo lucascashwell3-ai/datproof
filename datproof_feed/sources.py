@@ -22,6 +22,7 @@ import re
 import statistics
 
 from datproof_feed import backup, market_days
+from datproof_feed.compare import own_value
 from datproof_feed.reasons import Skipped, reason as _err
 from datproof_feed.snapshot import derived, missing, num
 
@@ -628,7 +629,8 @@ def _instrument(sym: str, old: dict | None, today: dt.date, d0: str, d1: str, ge
         flags.append("short_history")
     if inst["payments"]["gaps"]:
         flags.append("payment_gap")
-    if any(isinstance(v, dict) and v.get("stale") for v in inst.values()):
+    unused = "avg_volume_30d" if own_value(inst) else None
+    if any(isinstance(v, dict) and v.get("stale") for k, v in inst.items() if k != unused):
         flags.append("stale")
     inst["flags"] = flags
     inst["profile"] = profile_for(sym, profiles, profiles_err)
@@ -679,9 +681,26 @@ def _backup_prices(sym: str, inst: dict, old: dict | None, why: str, today: dt.d
     inst["close_usd"] = backup.keep(close, (old or {}).get("close_usd"), today.isoformat())
     inst["avg_volume_30d"] = backup.keep(volume, (old or {}).get("avg_volume_30d"), today.isoformat())
     inst["volume_rows"] = count or (old or {}).get("volume_rows") or 0
+    if volume["value"] is None and SECURITIES[sym]["issuer"] == "Strategy":
+        value = _strategy_value(sym, old, today, get)
+        if value:
+            inst["avg_value_30d_usd"] = value
     inst["price_backup"] = why
     whole, pending = backup.join([r[:2] for r in theirs], kept, filled if kept else [])
     return source, at, [(d, c, vols.get(d, 0)) for d, c in whole], pending
+
+
+def _strategy_value(sym: str, old: dict | None, today: dt.date, get) -> dict | None:
+    """Strategy's own average trading value, or the one already published while a session is open or the feed fails."""
+    url = STRATEGY_KPI.format(sym=sym.lower())
+    try:
+        payload, at = get("strategy", url)
+        day, value = backup.strategy_average(payload)
+        check(day <= today, f"{sym} average dated {day}")
+        return num(value, "usd", day, url, at, today)
+    except Exception:  # noqa: BLE001 - the published one is next, then volume times price as before
+        was = own_value(old or {})
+        return num(was["value"], "usd", was["as_of"], was["source"], was["fetched_at"], today) if was else None
 
 
 def _backup_dividends(sym: str, old: dict | None, today: dt.date, get, notes: list[str]) -> tuple[list, list | None, str | None]:
