@@ -52,7 +52,7 @@ def test_the_answer_matches_the_published_closes(feed):
 
 def test_page_and_twin_say_the_same(feed):
     files, c = render(feed), answers.content(feed, pages)
-    for text in (c["lede"], c["often"], c["bands_note"], *[cell for row in c["bands"] + c["earn"] + c["holds"] for cell in row]):
+    for text in (c["lede"], c["often"], c["bands_note"], c["wait"], c["falls_note"], *[cell for row in c["bands"] + c["falls"] + c["earn"] + c["holds"] for cell in row]):
         assert pages.e(text) in files[PAGE] and text in files[TWIN], text
 
 
@@ -102,3 +102,25 @@ def test_the_answer_follows_the_results(feed):
     assert with_bands(feed, dips_lost).startswith("It depends on the price you pay")
     lede = with_bands(feed, no_dips)
     assert "under $" not in lede and re.search(r"Of \d+ three-month holds over the past year", lede)
+
+
+def series(*prices):
+    return [(dt.date(2026, 1, 1) + dt.timedelta(days=n), p) for n, p in enumerate(prices)]
+
+
+def test_the_wait_to_get_back_to_100():
+    # par, a small slip and back; par, a fall to $95 and back; par, then under and not back yet
+    w = answers.waits(series(100, 99.2, 100, 97, 95, 98, 99.5, 97.5, 98))
+    assert [(low, days, over) for _, low, days, over in w["falls"]] == [(95, 4, True), (97.5, 2, False)]
+    assert w["buys"] == [1, 3, None]
+    words = answers._wait_words(w["buys"])
+    assert "2 days on average" in words and "within 3 days" in words and "3 buys" in words and "1 is still waiting" in words
+    assert "Half were" not in answers._wait_words([4, None, None])
+    assert answers.waits(series(100, 99.9, 100)) == {"falls": [], "buys": []} and answers._wait_words([None]) is None
+
+
+def test_no_falls_no_section(feed):
+    flat = dict(feed, _closes={answers.TICKER: [[d, 100.0] for d, _ in feed["_closes"][answers.TICKER]]})
+    page, twin = answers.to_html(flat, (SITE / "index.html").read_text(), pages), answers.to_md(flat, pages)
+    assert page and answers.WAIT_HEAD not in page and answers.WAIT_HEAD not in twin
+    assert answers.WAIT_HEAD in render(feed)[PAGE]

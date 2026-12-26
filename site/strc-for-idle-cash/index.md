@@ -21,6 +21,19 @@ Three months of dividends come to about $2.96 a share. If the price falls by mor
 
 STRC closed under $95 on 57 of 251 trading days, in 9 separate dips. The lowest close was $74.57 on 26 Jun 2026.
 
+## How long it takes to get back to $100
+
+| Fall | Lowest close | Back near $100 after |
+| --- | --- | --- |
+| From 23 Jan 2026 | $93.67 | 17 days |
+| From 14 May 2026 | $74.57 | 138 days |
+| From 15 Oct 2026 | $97.72 | 13 days |
+| From 13 Nov 2026 | $87.06 | 41 days so far, not back yet |
+
+Falls to $98 or lower, counted from the last close at $99.50 or higher to the next one. One year of closes, so a short record.
+
+After buying near $100 and seeing it slip by 50 cents or more, the wait to get back was 31 days on average. Half were back within 8 days. That is 88 buys, one for each close near $100; 9 are still waiting and not in the average.
+
 ## What $10,000 earns in three months
 
 | Where | Pays a year | $10,000 for 3 months | Can you get back less? |

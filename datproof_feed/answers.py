@@ -4,6 +4,8 @@ as it was and the rest of the site still goes out."""
 from __future__ import annotations
 
 import datetime as dt
+import math
+import statistics
 
 from datproof_feed import compare as cmp
 
@@ -11,6 +13,9 @@ SLUG = "strc-for-idle-cash"
 TICKER = "STRC"
 QUESTION = "When is STRC a good place for idle cash?"
 LINE = 95  # a band edge in the feed's by_buy_price: holds bought under it against holds bought at it or over
+AT_PAR = 99.5  # a close this high counts as back at $100
+SLIP = 0.5     # a buy near $100 starts waiting once a close is this far under the price paid
+FALL = 2       # a fall gets its own row once a close is this far under $100
 AMOUNT = 10_000
 DAYS = 90
 SPANS = [(30, "1 month"), (90, "3 months"), (180, "6 months")]
@@ -57,6 +62,36 @@ def facts(feed: dict) -> dict | None:
             "tax": (feed.get("tax_statements") or {}).get("Strategy") or {}}
 
 
+def waits(rows: list[tuple[dt.date, float]]) -> dict:
+    """How long it took to get back to $100. `falls`: each stretch between two closes at par that went $2 or more under it, as
+    (last day at par, lowest close, days, over). `buys`: for each close at par that then slipped, days from the slip to the next
+    close at par, or None while it is still under."""
+    par = [n for n, (_, c) in enumerate(rows) if c >= AT_PAR]
+    end, falls, buys = rows[-1][0], [], []
+    for a, b in zip(par, [*par[1:], None]):
+        between = [c for _, c in rows[a + 1:b]]
+        if between and min(between) <= 100 - FALL:
+            falls.append((rows[a][0], min(between), ((rows[b][0] if b else end) - rows[a][0]).days, b is not None))
+    for a in par:
+        slip = next((n for n in range(a + 1, len(rows)) if rows[n][1] < rows[a][1] - SLIP), None)
+        if slip is not None:
+            back = next((n for n in par if n >= slip), None)
+            buys.append((rows[back][0] - rows[slip][0]).days if back is not None else None)
+    return {"falls": falls, "buys": buys}
+
+
+def _wait_words(buys: list[int | None]) -> str | None:
+    done = [b for b in buys if b is not None]
+    if not done:
+        return None
+    still, half = len(buys) - len(done), statistics.median([math.inf if b is None else b for b in buys])
+    days = lambda n: f"{n} day{'' if n == 1 else 's'}"  # noqa: E731
+    return (f"After buying near $100 and seeing it slip by 50 cents or more, the wait to get back was {days(round(statistics.mean(done)))} on average"
+            + (f". Half were back within {days(math.ceil(half))}" if math.isfinite(half) else "")
+            + f". That is {len(buys)} buys, one for each close near $100"
+            + (f"; {still} {'is' if still == 1 else 'are'} still waiting and not in the average." if still else "."))
+
+
 def _in_band(b: dict, price: float) -> bool:
     return (b.get("from_usd") is None or price >= b["from_usd"]) and (b.get("under_usd") is None or price < b["under_usd"])
 
@@ -98,6 +133,8 @@ def content(feed: dict, p) -> dict | None:
     same = f", and {most} of the {un} three-month holds under ${LINE} began in the same dip" if most > 1 else ""
     runs = sum(1 for (_, a), (_, c) in zip([(None, 1e9), *f["rows"]], f["rows"]) if c < LINE <= a)
     span = f"{p.day(o['closes_from'])} to {p.day(f['closes_to'])}"
+    w = waits(f["rows"])
+    falls = [["From " + p.day(d.isoformat()), p.usd(low, 2), f"{n} days" + ("" if over else " so far, not back yet")] for d, low, n, over in w["falls"]]
     asks = [("Is STRC insured like a savings account?",
              "No. It is a preferred stock on Nasdaq, not a bank deposit, so FDIC insurance does not cover it."),
             ("How often does it pay?",
@@ -123,7 +160,9 @@ def content(feed: dict, p) -> dict | None:
     if f["tax"].get("source_url"):
         src.append(("Strategy on taxes", f["tax"]["source_url"]))
     return {"f": f, "lede": lede, "earn": earn, "holds": holds, "bands": bands, "span": span, "asks": asks,
-            "behind": behind, "sources": src,
+            "behind": behind, "sources": src, "falls": falls, "wait": _wait_words(w["buys"]),
+            "falls_note": (f"Falls to ${100 - FALL} or lower, counted from the last close at ${AT_PAR:.2f} or higher to the next one. One year of closes, "
+                           "so a short record."),
             "bands_note": (f"Holds that lost money, then the average result. Dividends plus price change, bought on each trading day. "
                            f"Daily closes, {span}. The holds overlap{same}. "
                            f"This is one year's record, not a rule."),
@@ -140,6 +179,7 @@ def content(feed: dict, p) -> dict | None:
 
 HEAD_EARN = ["Where", "Pays a year", f"${AMOUNT:,} for 3 months", "Can you get back less?"]
 HEAD_HOLDS = ["Held for", "Ended ahead", "Beat a T-bill", "Typical", "Worst"]
+HEAD_FALLS = ["Fall", "Lowest close", "Back near $100 after"]
 HEAD_BANDS = ["Price paid"] + [f"Held {name}" for _, name in SPANS]
 
 
@@ -207,6 +247,16 @@ CSS = """.aq > * { max-width: 52rem; }
 }"""
 
 
+WAIT_HEAD = "How long it takes to get back to $100"
+
+
+def _wait_html(c: dict, p) -> str:
+    if not c["falls"] or not c["wait"]:
+        return ""
+    return (f"  <h2>{WAIT_HEAD}</h2>\n  {_table(HEAD_FALLS, c['falls'], p, 'Each fall from $100 and the days to get back')}\n"
+            f'  <p class="fine">{p.e(c["falls_note"])}</p>\n  <p>{p.e(c["wait"])}</p>\n')
+
+
 def to_html(feed: dict, home_html: str, p) -> str | None:
     c = content(feed, p)
     if not c:
@@ -223,7 +273,7 @@ def to_html(feed: dict, home_html: str, p) -> str | None:
   <h2>How often it trades under ${LINE}</h2>
   {chart(f, p)}
   <p>{p.e(c['often'])}</p>
-  <h2>What {p.usd(AMOUNT)} earns in three months</h2>
+{_wait_html(c, p)}  <h2>What {p.usd(AMOUNT)} earns in three months</h2>
   {_table(HEAD_EARN, c['earn'], p, f"What {p.usd(AMOUNT)} earns in three months, by place")}
   <p class="fine">{p.e(c['earn_note'])}</p>
   <h2>How long to wait</h2>
@@ -256,6 +306,7 @@ def to_md(feed: dict, p) -> str | None:
     parts = [f"# {QUESTION}", f"Updated {p.day(feed['date'])}. Page: {p.HOME}{SLUG}/", c["lede"],
              "## Results by the price you pay", _md_table(HEAD_BANDS, c["bands"]), c["bands_note"], c["cushion"],
              f"## How often it trades under ${LINE}", c["often"],
+             *([f"## {WAIT_HEAD}", _md_table(HEAD_FALLS, c["falls"]), c["falls_note"], c["wait"]] if c["falls"] and c["wait"] else []),
              f"## What {p.usd(AMOUNT)} earns in three months", _md_table(HEAD_EARN, c["earn"]), c["earn_note"],
              "## How long to wait", _md_table(HEAD_HOLDS, c["holds"]), c["holds_note"]]
     parts += ["## Which cash it suits", "\n".join(f"- {h}: {t}" for h, t in c["suits"])]
