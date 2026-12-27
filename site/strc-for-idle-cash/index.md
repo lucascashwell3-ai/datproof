@@ -1,6 +1,6 @@
 # When is STRC a good place for idle cash?
 
-Updated 26 Dec 2026. Page: https://datproof.com/strc-for-idle-cash/
+Updated 27 Dec 2026. Page: https://datproof.com/strc-for-idle-cash/
 
 Going by the past year, when it was bought on a dip and given time. Of 44 three-month holds bought under $95, none lost money. Of 144 bought at $95 or more, 69 did. STRC last closed at $98.76, and yields 12.2% a year at that price against 4.6% in a top high-yield savings account.
 
@@ -62,7 +62,7 @@ Every price together, dividends plus price change, over the same closes.
 
 ## What stands behind it
 
-Strategy holds $3.27 of bitcoin and cash for each $1 it owes on STRC and everything ahead of it in line.
+Strategy holds $3.32 of bitcoin and cash for each $1 it owes on STRC and everything ahead of it in line.
 
 ## Common questions
 
@@ -78,7 +78,7 @@ Strategy holds $3.27 of bitcoin and cash for each $1 it owes on STRC and everyth
 
 - [STRC price, 24 Dec 2026](https://api.strategy.com/btc/strcKpiData)
 - [STRC rate, 24 Dec 2026](https://api.strategy.com/btc/strcKpiData)
-- [Top high-yield savings, 26 Dec 2026](https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/)
+- [Top high-yield savings, 27 Dec 2026](https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/)
 - [4-week T-bill, 24 Dec 2026](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202612)
 - [Money market fund (SPAXX), 24 Dec 2026](https://www.fidelity.com/investing/cash-management)
 - [Strategy's filing on the rate and the $100 price](https://www.sec.gov/Archives/edgar/data/1050446/000119312525165531/d852456d424b5.htm)
