@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-28",
-  "built_at": "2026-12-28T23:03:22Z",
+  "date": "2026-12-29",
+  "built_at": "2026-12-29T00:16:12Z",
   "sources": {
     "nasdaq": "failed",
     "strategy": "ok",
@@ -12,17 +12,17 @@
   },
   "source_errors": {
     "nasdaq": [
-      "https://api.nasdaq.com/api/quote/STRC/historical?assetclass=stocks&fromdate=2025-12-27&todate=2026-12-28&limit=400: the source did not answer in time",
+      "https://api.nasdaq.com/api/quote/STRC/historical?assetclass=stocks&fromdate=2025-12-28&todate=2026-12-29&limit=400: the source did not answer in time",
       "https://api.nasdaq.com/api/quote/STRC/dividends?assetclass=stocks: the source did not answer in time",
-      "https://api.nasdaq.com/api/quote/SATA/historical?assetclass=stocks&fromdate=2025-12-27&todate=2026-12-28&limit=400: skipped: the source had already failed to answer in this run",
+      "https://api.nasdaq.com/api/quote/SATA/historical?assetclass=stocks&fromdate=2025-12-28&todate=2026-12-29&limit=400: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/SATA/dividends?assetclass=stocks: skipped: the source had already failed to answer in this run",
-      "https://api.nasdaq.com/api/quote/SATS/historical?assetclass=stocks&fromdate=2025-12-27&todate=2026-12-28&limit=400: skipped: the source had already failed to answer in this run",
+      "https://api.nasdaq.com/api/quote/SATS/historical?assetclass=stocks&fromdate=2025-12-28&todate=2026-12-29&limit=400: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/SATS/dividends?assetclass=stocks: skipped: the source had already failed to answer in this run",
-      "https://api.nasdaq.com/api/quote/STRF/historical?assetclass=stocks&fromdate=2025-12-27&todate=2026-12-28&limit=400: skipped: the source had already failed to answer in this run",
+      "https://api.nasdaq.com/api/quote/STRF/historical?assetclass=stocks&fromdate=2025-12-28&todate=2026-12-29&limit=400: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/STRF/dividends?assetclass=stocks: skipped: the source had already failed to answer in this run",
-      "https://api.nasdaq.com/api/quote/STRK/historical?assetclass=stocks&fromdate=2025-12-27&todate=2026-12-28&limit=400: skipped: the source had already failed to answer in this run",
+      "https://api.nasdaq.com/api/quote/STRK/historical?assetclass=stocks&fromdate=2025-12-28&todate=2026-12-29&limit=400: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/STRK/dividends?assetclass=stocks: skipped: the source had already failed to answer in this run",
-      "https://api.nasdaq.com/api/quote/STRD/historical?assetclass=stocks&fromdate=2025-12-27&todate=2026-12-28&limit=400: skipped: the source had already failed to answer in this run",
+      "https://api.nasdaq.com/api/quote/STRD/historical?assetclass=stocks&fromdate=2025-12-28&todate=2026-12-29&limit=400: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/STRD/dividends?assetclass=stocks: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/VMFXX/summary?assetclass=mutualfunds: skipped: the source had already failed to answer in this run"
     ]
@@ -32,10 +32,14 @@
   "nulls": [],
   "stale": [
     "STRC.avg_volume_30d",
+    "SATA.stated_rate_pct",
+    "SATA.yield_pct",
     "STRF.avg_volume_30d",
     "STRK.avg_volume_30d",
     "STRD.avg_volume_30d",
-    "mmf_vmfxx.yield_pct"
+    "mmf_vmfxx.yield_pct",
+    "coverage.issuers[1].btc_held",
+    "coverage.issuers[1].dividend_reserve_months"
   ],
   "held": [],
   "accepted": [],
@@ -46,13 +50,13 @@
     "STRD.avg_volume_30d",
     "mmf_vmfxx.yield_pct"
   ],
-  "snapshot": "days/2026-12-28.json",
-  "snapshot_sha256": "ecd7cfc7ad4f53539917fa5b02ce236beb6dcbf792dba642c7485b21efdc6057",
+  "snapshot": "days/2026-12-29.json",
+  "snapshot_sha256": "46291d9f6319694673a4258e18dc297268499648cdc51faa6544485de2c2147e",
   "stamp": "stamped; 16 earlier stamp(s) confirmed in bitcoin",
   "health": {
     "level": "note",
     "red": false,
-    "checked_at": "2026-12-28T23:03:33Z",
+    "checked_at": "2026-12-29T00:16:25Z",
     "broken": [],
     "repair": [],
     "accepted": [],
@@ -62,7 +66,10 @@
       "kept from an earlier day: STRF.avg_volume_30d",
       "kept from an earlier day: STRK.avg_volume_30d",
       "kept from an earlier day: STRD.avg_volume_30d",
-      "kept from an earlier day: mmf_vmfxx.yield_pct"
+      "kept from an earlier day: mmf_vmfxx.yield_pct",
+      "rate mmf_spaxx: source date is 5 days old (limit 4)",
+      "rate muni_mub: source date is 5 days old (limit 4)",
+      "step bank rates ended with code 1; its last good output stays up"
     ]
   }
 }
