@@ -41,7 +41,7 @@ After buying near $100 and seeing it slip by 50 cents or more, the wait to get b
 | STRC | 12.2% | $300 | Yes, the price moves daily |
 | Top high-yield savings | 4.6% | $113 | No, up to the $250,000 FDIC limit |
 | 4-week T-bill | 4.2% | $104 | No, if held to the end |
-| Money market fund (SPAXX) | 3.8% | $93 | Rarely |
+| Money market fund (SPAXX) | 3.8% | $94 | Rarely |
 
 Dividends or interest only, before tax, at today's rates.
 
@@ -62,7 +62,7 @@ Every price together, dividends plus price change, over the same closes.
 
 ## What stands behind it
 
-Strategy holds $3.32 of bitcoin and cash for each $1 it owes on STRC and everything ahead of it in line.
+Strategy holds $3.24 of bitcoin and cash for each $1 it owes on STRC and everything ahead of it in line.
 
 ## Common questions
 
@@ -77,10 +77,10 @@ Strategy holds $3.32 of bitcoin and cash for each $1 it owes on STRC and everyth
 ## Sources
 
 - [STRC price, 28 Dec 2026](https://api.strategy.com/btc/strcKpiData)
-- [STRC rate, 28 Dec 2026](https://api.strategy.com/btc/strcKpiData)
+- [STRC rate, 29 Dec 2026](https://api.strategy.com/btc/strcKpiData)
 - [Top high-yield savings, 29 Dec 2026](https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/)
 - [4-week T-bill, 28 Dec 2026](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202612)
-- [Money market fund (SPAXX), 24 Dec 2026](https://www.fidelity.com/investing/cash-management)
+- [Money market fund (SPAXX), 28 Dec 2026](https://www.fidelity.com/investing/cash-management)
 - [Strategy's filing on the rate and the $100 price](https://www.sec.gov/Archives/edgar/data/1050446/000119312525165531/d852456d424b5.htm)
 - [Strategy on taxes](https://www.sec.gov/Archives/edgar/data/1050446/000119312526033573/mstr-ex99_1.htm)
 

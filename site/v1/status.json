@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "built_at": "2026-12-29T04:15:06Z",
+  "built_at": "2026-12-29T20:31:16Z",
   "sources": {
     "nasdaq": "failed",
     "strategy": "ok",
@@ -50,13 +50,13 @@
     "STRD.avg_volume_30d",
     "mmf_vmfxx.yield_pct"
   ],
-  "snapshot": "days/2026-12-29-0415.json",
-  "snapshot_sha256": "b3858f59f032a4d03a4f835458e97656dcf1669f3d215787fd92c95c6196fff6",
-  "stamp": "stamped; 18 earlier stamp(s) confirmed in bitcoin",
+  "snapshot": "days/2026-12-29-2031.json",
+  "snapshot_sha256": "8ac0c326e6a769a282c297b56d74bd1903e827236a49af88f2c8accb4edf2325",
+  "stamp": "stamped; 19 earlier stamp(s) confirmed in bitcoin",
   "health": {
     "level": "note",
     "red": false,
-    "checked_at": "2026-12-29T04:15:19Z",
+    "checked_at": "2026-12-29T20:31:30Z",
     "broken": [],
     "repair": [],
     "accepted": [],
@@ -67,7 +67,6 @@
       "kept from an earlier day: STRK.avg_volume_30d",
       "kept from an earlier day: STRD.avg_volume_30d",
       "kept from an earlier day: mmf_vmfxx.yield_pct",
-      "rate mmf_spaxx: source date is 5 days old (limit 4)",
       "rate muni_mub: source date is 5 days old (limit 4)",
       "step bank rates ended with code 1; its last good output stays up"
     ]

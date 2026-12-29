@@ -115,17 +115,17 @@
       "tickers": {
         "STRC": {
           "url": "https://www.sofi.com/invest/stock/STRC/",
-          "status": "not checked by script",
+          "status": "ok",
           "checked_on": "2026-12-29"
         },
         "SATA": {
           "url": "https://www.sofi.com/invest/stock/SATA/",
-          "status": "not checked by script",
+          "status": "ok",
           "checked_on": "2026-12-29"
         },
         "SATS": {
           "url": "https://www.sofi.com/invest/stock/SATS/",
-          "status": "not checked by script",
+          "status": "ok",
           "checked_on": "2026-12-29"
         }
       }
