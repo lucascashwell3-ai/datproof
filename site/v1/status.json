@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "built_at": "2026-12-29T00:16:12Z",
+  "built_at": "2026-12-29T04:15:06Z",
   "sources": {
     "nasdaq": "failed",
     "strategy": "ok",
@@ -50,13 +50,13 @@
     "STRD.avg_volume_30d",
     "mmf_vmfxx.yield_pct"
   ],
-  "snapshot": "days/2026-12-29.json",
-  "snapshot_sha256": "46291d9f6319694673a4258e18dc297268499648cdc51faa6544485de2c2147e",
-  "stamp": "stamped; 16 earlier stamp(s) confirmed in bitcoin",
+  "snapshot": "days/2026-12-29-0415.json",
+  "snapshot_sha256": "b3858f59f032a4d03a4f835458e97656dcf1669f3d215787fd92c95c6196fff6",
+  "stamp": "stamped; 18 earlier stamp(s) confirmed in bitcoin",
   "health": {
     "level": "note",
     "red": false,
-    "checked_at": "2026-12-29T00:16:25Z",
+    "checked_at": "2026-12-29T04:15:19Z",
     "broken": [],
     "repair": [],
     "accepted": [],
