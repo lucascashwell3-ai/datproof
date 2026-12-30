@@ -17,9 +17,9 @@ Figures below are from the feed dated 30 Dec 2026 and are rebuilt every day.
 ## Today
 
 - STRC, SATA and SATS pay 12.1% to 18.3% a year at today's prices.
-- High-yield savings pays 4.60% (30 Dec 2026); a 4-week T-bill 4.20%.
+- High-yield savings pays 4.60% (30 Dec 2026); a 4-week T-bill 4.18%.
 - STRC and SATA: variable rate, which the issuers say they adjust to keep the price near $100; SATS: fixed 15% rate, price free to move.
-- Past year, dividends plus price change: STRC +12.8% and SATA +1.1%.
+- Past year, dividends plus price change: STRC +13.2% and SATA +0.9%.
 - Example, from today's feed: $8,000 for three months, before tax, dividends only: STRC $239, SATA $314 and SATS $361; high-yield savings would earn about $91.
 - The price moves and tends to move with bitcoin. For cash that can sit three months or more.
 
