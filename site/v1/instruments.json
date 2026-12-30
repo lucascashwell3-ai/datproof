@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "built_at": "2026-12-30T02:42:28Z",
+  "built_at": "2026-12-30T19:57:30Z",
   "sources": {
     "nasdaq": "failed",
     "strategy": "ok",
@@ -41,7 +41,7 @@
         "unit": "usd",
         "as_of": "2026-12-29",
         "source": "https://api.strategy.com/btc/strcKpiData",
-        "fetched_at": "2026-12-30T02:40:58Z",
+        "fetched_at": "2026-12-30T19:56:01Z",
         "stale": false,
         "reason": null
       },
@@ -72,9 +72,9 @@
       "stated_rate_pct": {
         "value": 12.0,
         "unit": "pct",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/strcKpiData",
-        "fetched_at": "2026-12-30T02:40:58Z",
+        "fetched_at": "2026-12-30T19:56:01Z",
         "stale": false,
         "reason": null
       },
@@ -105,10 +105,10 @@
       "schedule": "every business day",
       "next_pay_date": "2026-12-31",
       "payments": {
-        "paid": 58,
-        "in_a_row": 58,
+        "paid": 59,
+        "in_a_row": 59,
         "gaps": [],
-        "last_paid": "2026-12-29",
+        "last_paid": "2026-12-30",
         "since": "2025-08-31",
         "schedules": [
           "monthly",
@@ -455,8 +455,8 @@
       "backing": {
         "issuer": "Strategy",
         "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
-        "backing_x": 3.25,
-        "assets_usd": 45833386518,
+        "backing_x": 3.27,
+        "assets_usd": 46118075233,
         "claims_usd": 14110893000,
         "debt_usd": 6750000000,
         "ahead": [
@@ -464,19 +464,19 @@
         ],
         "ahead_usd": 1283968900,
         "own_usd": 6076924100,
-        "break_even_btc_usd": 10909,
-        "below_today_pct": 77.3,
+        "break_even_btc_usd": 10910,
+        "below_today_pct": 77.4,
         "below_record_pct": 91.3,
         "cash_years": 3.04,
         "cash_years_meaning": "cash set aside for dividends and interest, in years of the yearly bill; not the issuer's own years-covered figure, which counts bitcoin too",
         "cash_years_basis": "USD Reserve set aside for dividends and interest / Strategy's own yearly bill (all dividends plus interest)",
         "inputs": {
           "btc_usd": {
-            "value": 48011.6,
+            "value": 48344.84,
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "btc_record_usd": {
@@ -484,7 +484,7 @@
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.strategy.com/btc/bitcoinKpis",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "btc_held": {
@@ -492,15 +492,15 @@
             "unit": "btc",
             "as_of": "2026-12-30",
             "source": "https://api.strategy.com/btc/bitcoinKpis",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "cash_usd": {
-            "value": 4783458436,
+            "value": 4783226881,
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.strategy.com/btc/bitcoinKpis",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null,
             "formula": "totalReserve - btcNav (the dashboard's dollars on hand)"
           }
@@ -518,16 +518,16 @@
         "unit": "usd",
         "as_of": "2026-12-29",
         "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-29&toDate=2026-12-31",
-        "fetched_at": "2026-12-30T02:42:24Z",
+        "fetched_at": "2026-12-30T19:57:28Z",
         "stale": false,
         "reason": null
       },
       "avg_volume_30d": {
-        "value": 400071.0,
+        "value": 400185.3,
         "unit": "shares",
         "as_of": "2026-12-29",
         "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-29&toDate=2026-12-31",
-        "fetched_at": "2026-12-30T02:42:24Z",
+        "fetched_at": "2026-12-30T19:57:28Z",
         "stale": false,
         "reason": null
       },
@@ -538,7 +538,7 @@
         "unit": "pct",
         "as_of": "2026-12-24",
         "source": "https://strive.com/treasury/api/dashboard/calculated?fromDate=2026-12-23&toDate=2026-12-31",
-        "fetched_at": "2026-12-30T02:42:25Z",
+        "fetched_at": "2026-12-30T19:57:28Z",
         "stale": false,
         "reason": null,
         "rate_set_on": "2026-12-24"
@@ -570,10 +570,10 @@
       "schedule": "every business day",
       "next_pay_date": "2026-12-31",
       "payments": {
-        "paid": 141,
-        "in_a_row": 141,
+        "paid": 142,
+        "in_a_row": 142,
         "gaps": [],
-        "last_paid": "2026-12-29",
+        "last_paid": "2026-12-30",
         "since": "2025-12-15",
         "schedules": [
           "monthly",
@@ -614,7 +614,7 @@
       },
       "dividends_source": "https://strive.com/api/treasury",
       "avg_value_30d_usd": {
-        "value": 33345918,
+        "value": 33355445,
         "unit": "usd",
         "formula": "avg_volume_30d * close_usd",
         "inputs": [
@@ -921,26 +921,26 @@
       "backing": {
         "issuer": "Strive",
         "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
-        "backing_x": 1.83,
-        "assets_usd": 2573048949,
+        "backing_x": 1.84,
+        "assets_usd": 2587859616,
         "claims_usd": 1403017600,
         "debt_usd": 0.0,
         "ahead": [],
         "ahead_usd": 0,
         "own_usd": 1403017600,
         "break_even_btc_usd": 21686,
-        "below_today_pct": 54.8,
+        "below_today_pct": 55.1,
         "below_record_pct": 82.8,
         "cash_years": 1.5,
         "cash_years_meaning": "cash set aside for dividends and interest, in years of the yearly bill; not the issuer's own years-covered figure, which counts bitcoin too",
         "cash_years_basis": "Strive's own stated dividend reserve, in months / 12",
         "inputs": {
           "btc_usd": {
-            "value": 48011.6,
+            "value": 48344.84,
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "btc_record_usd": {
@@ -948,7 +948,7 @@
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.strategy.com/btc/bitcoinKpis",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "btc_held": {
@@ -956,7 +956,7 @@
             "unit": "btc",
             "as_of": "2026-12-24",
             "source": "https://strive.com/treasury/api/dashboard/base-data",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null,
             "filing": "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001920406/000162828026081212/asst-20261228.htm"
           },
@@ -965,7 +965,7 @@
             "unit": "usd",
             "as_of": "2026-12-24",
             "source": "https://strive.com/treasury/api/dashboard/base-data",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           }
         }
@@ -982,16 +982,16 @@
         "unit": "usd",
         "as_of": "2026-12-29",
         "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-29&toDate=2026-12-31",
-        "fetched_at": "2026-12-30T02:42:24Z",
+        "fetched_at": "2026-12-30T19:57:28Z",
         "stale": false,
         "reason": null
       },
       "avg_volume_30d": {
-        "value": 213327.4,
+        "value": 213347.8,
         "unit": "shares",
         "as_of": "2026-12-29",
         "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-29&toDate=2026-12-31",
-        "fetched_at": "2026-12-30T02:42:24Z",
+        "fetched_at": "2026-12-30T19:57:28Z",
         "stale": false,
         "reason": null
       },
@@ -1002,7 +1002,7 @@
         "unit": "pct",
         "as_of": "2026-12-30",
         "source": "https://www.sec.gov/Archives/edgar/data/1920406/000095010326015849/dp255260_8k.htm",
-        "fetched_at": "2026-12-30T02:42:25Z",
+        "fetched_at": "2026-12-30T19:57:29Z",
         "stale": false,
         "reason": null
       },
@@ -1033,10 +1033,10 @@
       "schedule": "every business day",
       "next_pay_date": "2026-12-31",
       "payments": {
-        "paid": 34,
-        "in_a_row": 34,
+        "paid": 35,
+        "in_a_row": 35,
         "gaps": [],
-        "last_paid": "2026-12-29",
+        "last_paid": "2026-12-30",
         "since": "2026-11-09",
         "schedules": [
           "daily"
@@ -1086,7 +1086,7 @@
       },
       "dividends_source": "https://strive.com/api/treasury",
       "avg_value_30d_usd": {
-        "value": 17492847,
+        "value": 17494520,
         "unit": "usd",
         "formula": "avg_volume_30d * close_usd",
         "inputs": [
@@ -1162,8 +1162,8 @@
       "backing": {
         "issuer": "Strive",
         "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
-        "backing_x": 1.21,
-        "assets_usd": 2573048949,
+        "backing_x": 1.22,
+        "assets_usd": 2587859616,
         "claims_usd": 2120808000,
         "debt_usd": 0.0,
         "ahead": [
@@ -1172,18 +1172,18 @@
         "ahead_usd": 1403017600,
         "own_usd": 717790400,
         "break_even_btc_usd": 37836,
-        "below_today_pct": 21.2,
+        "below_today_pct": 21.7,
         "below_record_pct": 70.0,
         "cash_years": 1.5,
         "cash_years_meaning": "cash set aside for dividends and interest, in years of the yearly bill; not the issuer's own years-covered figure, which counts bitcoin too",
         "cash_years_basis": "Strive's own stated dividend reserve, in months / 12",
         "inputs": {
           "btc_usd": {
-            "value": 48011.6,
+            "value": 48344.84,
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "btc_record_usd": {
@@ -1191,7 +1191,7 @@
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.strategy.com/btc/bitcoinKpis",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "btc_held": {
@@ -1199,7 +1199,7 @@
             "unit": "btc",
             "as_of": "2026-12-24",
             "source": "https://strive.com/treasury/api/dashboard/base-data",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null,
             "filing": "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001920406/000162828026081212/asst-20261228.htm"
           },
@@ -1208,7 +1208,7 @@
             "unit": "usd",
             "as_of": "2026-12-24",
             "source": "https://strive.com/treasury/api/dashboard/base-data",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           }
         }
@@ -1221,11 +1221,11 @@
       "kind": "preferred",
       "par_usd": 100,
       "close_usd": {
-        "value": 94.46,
+        "value": 94.45,
         "unit": "usd",
         "as_of": "2026-12-29",
         "source": "https://api.strategy.com/btc/strfKpiData",
-        "fetched_at": "2026-12-30T02:42:26Z",
+        "fetched_at": "2026-12-30T19:57:29Z",
         "stale": false,
         "reason": null
       },
@@ -1256,14 +1256,14 @@
       "stated_rate_pct": {
         "value": 10.0,
         "unit": "pct",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/strfKpiData",
-        "fetched_at": "2026-12-30T02:42:26Z",
+        "fetched_at": "2026-12-30T19:57:29Z",
         "stale": false,
         "reason": null
       },
       "yield_pct": {
-        "value": 10.586,
+        "value": 10.588,
         "unit": "pct",
         "formula": "stated_rate_pct*par_usd/close_usd",
         "inputs": [
@@ -1604,7 +1604,7 @@
         "from": "2025-12-29",
         "to": "2026-12-29",
         "tbill_pct": 4.2,
-        "total_return_pct": 1.12,
+        "total_return_pct": 1.11,
         "swings_pct": 22.85,
         "sharpe": -0.02,
         "example": {
@@ -1628,8 +1628,8 @@
       "backing": {
         "issuer": "Strategy",
         "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
-        "backing_x": 5.7,
-        "assets_usd": 45833386518,
+        "backing_x": 5.74,
+        "assets_usd": 46118075233,
         "claims_usd": 8033968900,
         "debt_usd": 6750000000,
         "ahead": [],
@@ -1643,11 +1643,11 @@
         "cash_years_basis": "USD Reserve set aside for dividends and interest / Strategy's own yearly bill (all dividends plus interest)",
         "inputs": {
           "btc_usd": {
-            "value": 48011.6,
+            "value": 48344.84,
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "btc_record_usd": {
@@ -1655,7 +1655,7 @@
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.strategy.com/btc/bitcoinKpis",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "btc_held": {
@@ -1663,15 +1663,15 @@
             "unit": "btc",
             "as_of": "2026-12-30",
             "source": "https://api.strategy.com/btc/bitcoinKpis",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "cash_usd": {
-            "value": 4783458436,
+            "value": 4783226881,
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.strategy.com/btc/bitcoinKpis",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null,
             "formula": "totalReserve - btcNav (the dashboard's dollars on hand)"
           }
@@ -1689,7 +1689,7 @@
         "unit": "usd",
         "as_of": "2026-12-29",
         "source": "https://api.strategy.com/btc/strkKpiData",
-        "fetched_at": "2026-12-30T02:42:26Z",
+        "fetched_at": "2026-12-30T19:57:29Z",
         "stale": false,
         "reason": null
       },
@@ -1720,9 +1720,9 @@
       "stated_rate_pct": {
         "value": 8.0,
         "unit": "pct",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/strkKpiData",
-        "fetched_at": "2026-12-30T02:42:26Z",
+        "fetched_at": "2026-12-30T19:57:29Z",
         "stale": false,
         "reason": null
       },
@@ -2092,30 +2092,30 @@
       "backing": {
         "issuer": "Strategy",
         "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
-        "backing_x": 2.8,
-        "assets_usd": 45833386518,
-        "claims_usd": 16340977400,
+        "backing_x": 2.82,
+        "assets_usd": 46118075233,
+        "claims_usd": 16342914900,
         "debt_usd": 6750000000,
         "ahead": [
           "STRF",
           "STRC",
           "STRE"
         ],
-        "ahead_usd": 8188903000,
+        "ahead_usd": 8190840500,
         "own_usd": 1402074400,
-        "break_even_btc_usd": 13518,
-        "below_today_pct": 71.8,
+        "break_even_btc_usd": 13520,
+        "below_today_pct": 72.0,
         "below_record_pct": 89.3,
         "cash_years": 3.04,
         "cash_years_meaning": "cash set aside for dividends and interest, in years of the yearly bill; not the issuer's own years-covered figure, which counts bitcoin too",
         "cash_years_basis": "USD Reserve set aside for dividends and interest / Strategy's own yearly bill (all dividends plus interest)",
         "inputs": {
           "btc_usd": {
-            "value": 48011.6,
+            "value": 48344.84,
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "btc_record_usd": {
@@ -2123,7 +2123,7 @@
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.strategy.com/btc/bitcoinKpis",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "btc_held": {
@@ -2131,15 +2131,15 @@
             "unit": "btc",
             "as_of": "2026-12-30",
             "source": "https://api.strategy.com/btc/bitcoinKpis",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "cash_usd": {
-            "value": 4783458436,
+            "value": 4783226881,
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.strategy.com/btc/bitcoinKpis",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null,
             "formula": "totalReserve - btcNav (the dashboard's dollars on hand)"
           }
@@ -2157,7 +2157,7 @@
         "unit": "usd",
         "as_of": "2026-12-29",
         "source": "https://api.strategy.com/btc/strdKpiData",
-        "fetched_at": "2026-12-30T02:42:26Z",
+        "fetched_at": "2026-12-30T19:57:29Z",
         "stale": false,
         "reason": null
       },
@@ -2188,9 +2188,9 @@
       "stated_rate_pct": {
         "value": 10.0,
         "unit": "pct",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/strdKpiData",
-        "fetched_at": "2026-12-30T02:42:26Z",
+        "fetched_at": "2026-12-30T19:57:29Z",
         "stale": false,
         "reason": null
       },
@@ -2560,9 +2560,9 @@
       "backing": {
         "issuer": "Strategy",
         "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
-        "backing_x": 2.58,
-        "assets_usd": 45833386518,
-        "claims_usd": 17743399500,
+        "backing_x": 2.6,
+        "assets_usd": 46118075233,
+        "claims_usd": 17745337000,
         "debt_usd": 6750000000,
         "ahead": [
           "STRF",
@@ -2570,21 +2570,21 @@
           "STRE",
           "STRK"
         ],
-        "ahead_usd": 9590977400,
+        "ahead_usd": 9592914900,
         "own_usd": 1402422100,
-        "break_even_btc_usd": 15158,
-        "below_today_pct": 68.4,
+        "break_even_btc_usd": 15160,
+        "below_today_pct": 68.6,
         "below_record_pct": 88.0,
         "cash_years": 3.04,
         "cash_years_meaning": "cash set aside for dividends and interest, in years of the yearly bill; not the issuer's own years-covered figure, which counts bitcoin too",
         "cash_years_basis": "USD Reserve set aside for dividends and interest / Strategy's own yearly bill (all dividends plus interest)",
         "inputs": {
           "btc_usd": {
-            "value": 48011.6,
+            "value": 48344.84,
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "btc_record_usd": {
@@ -2592,7 +2592,7 @@
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.strategy.com/btc/bitcoinKpis",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "btc_held": {
@@ -2600,15 +2600,15 @@
             "unit": "btc",
             "as_of": "2026-12-30",
             "source": "https://api.strategy.com/btc/bitcoinKpis",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null
           },
           "cash_usd": {
-            "value": 4783458436,
+            "value": 4783226881,
             "unit": "usd",
             "as_of": "2026-12-30",
             "source": "https://api.strategy.com/btc/bitcoinKpis",
-            "fetched_at": "2026-12-30T02:40:39Z",
+            "fetched_at": "2026-12-30T19:55:40Z",
             "reason": null,
             "formula": "totalReserve - btcNav (the dashboard's dollars on hand)"
           }
@@ -2627,7 +2627,7 @@
         "unit": "pct",
         "as_of": "2026-12-29",
         "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_bill_rates&field_tdr_date_value=2026&page&_format=csv",
-        "fetched_at": "2026-12-30T02:42:26Z",
+        "fetched_at": "2026-12-30T19:57:30Z",
         "stale": false,
         "reason": null
       }
@@ -2661,11 +2661,11 @@
         "smart_contract_risk"
       ],
       "yield_pct": {
-        "value": 3.4902,
+        "value": 3.4533,
         "unit": "pct",
         "as_of": "2026-12-30",
         "source": "https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f9501",
-        "fetched_at": "2026-12-30T02:42:28Z",
+        "fetched_at": "2026-12-30T19:57:30Z",
         "stale": false,
         "reason": null
       }
@@ -2676,7 +2676,7 @@
     "unit": "pct",
     "as_of": "2026-11-30",
     "source": "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0",
-    "fetched_at": "2026-12-30T02:42:28Z",
+    "fetched_at": "2026-12-30T19:57:30Z",
     "stale": false,
     "reason": null,
     "series": "CUUR0000SA0",
@@ -2695,11 +2695,11 @@
         "issuer": "Strategy",
         "basis": "Strategy's own published figure (strategy.com)",
         "years_of_dividends_covered": {
-          "value": 37.3318,
+          "value": 37.5581,
           "unit": "years",
           "as_of": "2026-12-30",
           "source": "https://www.strategy.com/",
-          "fetched_at": "2026-12-30T02:40:39Z",
+          "fetched_at": "2026-12-30T19:55:40Z",
           "stale": false,
           "reason": null,
           "meaning": "the issuer's own figure: years of dividends its bitcoin and cash together would pay at today's bitcoin price. Not the same as backing.cash_years, which counts only cash set aside."
@@ -2709,7 +2709,7 @@
           "unit": "btc",
           "as_of": "2026-12-30",
           "source": "https://www.strategy.com/",
-          "fetched_at": "2026-12-30T02:40:39Z",
+          "fetched_at": "2026-12-30T19:55:40Z",
           "stale": false,
           "reason": null
         }
@@ -2722,7 +2722,7 @@
           "unit": "btc",
           "as_of": "2026-12-24",
           "source": "https://strive.com/treasury",
-          "fetched_at": "2026-12-30T02:40:39Z",
+          "fetched_at": "2026-12-30T19:55:40Z",
           "stale": true,
           "reason": null
         },
@@ -2731,7 +2731,7 @@
           "unit": "months",
           "as_of": "2026-12-24",
           "source": "https://strive.com/treasury/api/dashboard/base-data",
-          "fetched_at": "2026-12-30T02:40:39Z",
+          "fetched_at": "2026-12-30T19:55:40Z",
           "stale": true,
           "reason": null
         }
@@ -2741,7 +2741,7 @@
   "backing": {
     "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
     "date": "2026-12-30",
-    "fetched_at": "2026-12-30T02:40:41Z",
+    "fetched_at": "2026-12-30T19:55:43Z",
     "failed_checks": [],
     "inputs": {
       "SATA_outstanding_usd": {
@@ -2749,7 +2749,7 @@
         "unit": "usd",
         "as_of": "2026-12-24",
         "source": "https://strive.com/treasury/api/dashboard/calculated?fromDate=2026-12-23&toDate=2026-12-30",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null,
         "shares": 14030176
       },
@@ -2758,52 +2758,52 @@
         "unit": "usd",
         "as_of": "2026-12-24",
         "source": "https://strive.com/treasury/api/dashboard/calculated?fromDate=2026-12-23&toDate=2026-12-30",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null,
         "shares": 7177904
       },
       "STRC_outstanding_usd": {
         "value": 6076924100.0,
         "unit": "usd",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/strcKpiData",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null,
         "basis": "the dashboard's notional at $100 stated amount a share"
       },
       "STRD_outstanding_usd": {
         "value": 1402422100.0,
         "unit": "usd",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/strdKpiData",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null,
         "basis": "the dashboard's notional at $100 stated amount a share"
       },
       "STRE_outstanding_usd": {
-        "value": 828010000.0,
+        "value": 829947500.0,
         "unit": "usd",
-        "as_of": "2026-12-24",
+        "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/streKpiData",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null,
         "basis": "the dashboard's notional at $100 stated amount a share"
       },
       "STRF_outstanding_usd": {
         "value": 1283968900.0,
         "unit": "usd",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/strfKpiData",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null,
         "basis": "the dashboard's notional at $100 stated amount a share"
       },
       "STRK_outstanding_usd": {
         "value": 1402074400.0,
         "unit": "usd",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/strkKpiData",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null,
         "basis": "the dashboard's notional at $100 stated amount a share"
       },
@@ -2812,23 +2812,23 @@
         "unit": "usd",
         "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null
       },
       "btc_usd": {
-        "value": 48011.6,
+        "value": 48344.84,
         "unit": "usd",
         "as_of": "2026-12-30",
         "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null
       },
       "btc_usd_strategy": {
-        "value": 48008.0,
+        "value": 48332.0,
         "unit": "usd",
         "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null
       },
       "strategy_btc_held": {
@@ -2836,24 +2836,24 @@
         "unit": "btc",
         "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null
       },
       "strategy_cash_usd": {
-        "value": 4783458436,
+        "value": 4783226881,
         "unit": "usd",
         "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null,
         "formula": "totalReserve - btcNav (the dashboard's dollars on hand)"
       },
       "strategy_debt_dashboard_usd": {
-        "value": 6713935266,
+        "value": 6713951604,
         "unit": "usd",
         "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null,
         "formula": "(debtPrefByBN - prefByBN) / 100 * btcNav; a cross-check on the filing figure"
       },
@@ -2862,7 +2862,7 @@
         "unit": "usd",
         "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null
       },
       "strive_btc_held": {
@@ -2870,7 +2870,7 @@
         "unit": "btc",
         "as_of": "2026-12-24",
         "source": "https://strive.com/treasury/api/dashboard/base-data",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null,
         "filing": "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001920406/000162828026081212/asst-20261228.htm"
       },
@@ -2879,7 +2879,7 @@
         "unit": "usd",
         "as_of": "2026-12-24",
         "source": "https://strive.com/treasury/api/dashboard/base-data",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null
       },
       "strive_debt_usd": {
@@ -2887,7 +2887,7 @@
         "unit": "usd",
         "as_of": "2026-12-24",
         "source": "https://strive.com/treasury/api/dashboard/base-data",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null
       },
       "strive_reserve_months": {
@@ -2895,7 +2895,7 @@
         "unit": "months",
         "as_of": "2026-12-24",
         "source": "https://strive.com/treasury/api/dashboard/base-data",
-        "fetched_at": "2026-12-30T02:40:39Z",
+        "fetched_at": "2026-12-30T19:55:40Z",
         "reason": null
       }
     },
@@ -3037,7 +3037,7 @@
     }
   },
   "comparison_rates": {
-    "fetched_at": "2026-12-30T02:40:41Z",
+    "fetched_at": "2026-12-30T19:55:43Z",
     "rates": [
       {
         "id": "checking_avg",
@@ -3047,7 +3047,7 @@
           "unit": "pct",
           "as_of": "2026-12-21",
           "source": "https://www.fdic.gov/national-rates-and-rate-caps",
-          "fetched_at": "2026-12-30T02:40:41Z",
+          "fetched_at": "2026-12-30T19:55:43Z",
           "stale": false,
           "reason": null
         }
@@ -3060,7 +3060,7 @@
           "unit": "pct",
           "as_of": "2026-12-21",
           "source": "https://www.fdic.gov/national-rates-and-rate-caps",
-          "fetched_at": "2026-12-30T02:40:41Z",
+          "fetched_at": "2026-12-30T19:55:43Z",
           "stale": false,
           "reason": null
         }
@@ -3073,7 +3073,7 @@
           "unit": "pct",
           "as_of": "2026-12-30",
           "source": "https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/",
-          "fetched_at": "2026-12-30T02:40:41Z",
+          "fetched_at": "2026-12-30T19:55:43Z",
           "stale": false,
           "reason": null
         }
@@ -3086,7 +3086,7 @@
           "unit": "pct",
           "as_of": "2026-12-30",
           "source": "https://www.bankrate.com/banking/cds/best-1-year-cd-rates/",
-          "fetched_at": "2026-12-30T02:40:41Z",
+          "fetched_at": "2026-12-30T19:55:43Z",
           "stale": false,
           "reason": null
         }
@@ -3099,7 +3099,7 @@
           "unit": "pct",
           "as_of": "2026-12-21",
           "source": "https://www.fdic.gov/national-rates-and-rate-caps",
-          "fetched_at": "2026-12-30T02:40:41Z",
+          "fetched_at": "2026-12-30T19:55:43Z",
           "stale": false,
           "reason": null
         }
@@ -3108,11 +3108,11 @@
         "id": "mmf_spaxx",
         "label": "Money market fund (Fidelity SPAXX, 7-day yield)",
         "yield_pct": {
-          "value": 3.81,
+          "value": 3.82,
           "unit": "pct",
-          "as_of": "2026-12-28",
+          "as_of": "2026-12-29",
           "source": "https://www.fidelity.com/investing/cash-management",
-          "fetched_at": "2026-12-30T02:40:41Z",
+          "fetched_at": "2026-12-30T19:55:43Z",
           "stale": false,
           "reason": null
         }
@@ -3125,7 +3125,7 @@
           "unit": "pct",
           "as_of": "2026-12-29",
           "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202612",
-          "fetched_at": "2026-12-30T02:40:41Z",
+          "fetched_at": "2026-12-30T19:55:43Z",
           "stale": false,
           "reason": null
         }
@@ -3138,7 +3138,7 @@
           "unit": "pct",
           "as_of": "2026-12-28",
           "source": "https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf-mub",
-          "fetched_at": "2026-12-30T02:40:41Z",
+          "fetched_at": "2026-12-30T19:55:43Z",
           "stale": false,
           "reason": null
         }
@@ -3152,7 +3152,7 @@
           "unit": "pct",
           "as_of": "2026-12-10",
           "source": "https://robinhood.com/us/en/support/articles/cash-program-interest-rate/",
-          "fetched_at": "2026-12-30T02:40:41Z",
+          "fetched_at": "2026-12-30T19:55:43Z",
           "stale": false,
           "reason": null
         }
