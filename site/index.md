@@ -4,7 +4,7 @@ Cash you can leave for three months or more can earn a dividend every business d
 
 [See what you could earn](https://datproof.com/#calc) · [Connect your agent](https://datproof.com/#agent)
 
-Prices at the 29 Dec 2026 close · data for 29 Dec 2026. Page with charts: https://datproof.com/
+Prices at the 29 Dec 2026 close · data for 30 Dec 2026. Page with charts: https://datproof.com/
 
 ## Income every business day
 
@@ -19,13 +19,13 @@ Prices at the 29 Dec 2026 close · data for 29 Dec 2026. Page with charts: https
 | SATS (Strive) | 18.3% | 29 Dec 2026 | $1,829 | +14.6% |
 | Checking, national average | 0.07% | 21 Dec 2026 | $7 | −3.6% |
 | Savings, national average | 0.43% | 21 Dec 2026 | $43 | −3.3% |
-| High-yield savings, best rate | 4.60% | 29 Dec 2026 | $460 | +0.9% |
-| 12-month CD, best rate | 4.90% (national average 1.84%) | 29 Dec 2026 | $490 | +1.2% |
+| High-yield savings, best rate | 4.60% | 30 Dec 2026 | $460 | +0.9% |
+| 12-month CD, best rate | 4.90% (national average 1.84%) | 30 Dec 2026 | $490 | +1.2% |
 | Money market fund | 3.81% | 28 Dec 2026 | $381 | +0.1% |
 | 4-week T-bill | 4.20% | 29 Dec 2026 | $420 | +0.5% |
-| Municipal bond fund | 4.03% | as of 24 Dec 2026 | $403 | +0.4% |
+| Municipal bond fund | 4.02% | 28 Dec 2026 | $402 | +0.3% |
 
-Digital credit is dividends only, before tax, price change left out; yield = yearly dividend on $100 / today's price. Past year: 29 Dec 2025 to 29 Dec 2026. Inflation 3.7% (US CPI, Nov 2026). Rates: FDIC 21 Dec (https://www.fdic.gov/national-rates-and-rate-caps), Bankrate 29 Dec (https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/), Fidelity 28 Dec (https://www.fidelity.com/investing/cash-management), Treasury 29 Dec (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202612), iShares 24 Dec (https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf-mub).
+Digital credit is dividends only, before tax, price change left out; yield = yearly dividend on $100 / today's price. Past year: 29 Dec 2025 to 29 Dec 2026. Inflation 3.7% (US CPI, Nov 2026). Rates: FDIC 21 Dec (https://www.fdic.gov/national-rates-and-rate-caps), Bankrate 30 Dec (https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/), Fidelity 28 Dec (https://www.fidelity.com/investing/cash-management), Treasury 29 Dec (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202612), iShares 28 Dec (https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf-mub).
 
 ## Liquid and steady
 
@@ -83,11 +83,11 @@ Assets behind each $1 owed, counting everything ahead in line.
 
 | Issue | Bitcoin can fall, from today | From its record | Cash set aside |
 |---|---|---|---|
-| STRC | 77%, to $10,910 | 91% | 3.0 years (USD Reserve $3.73B, 22 Nov 2026) |
+| STRC | 77%, to $10,909 | 91% | 3.0 years (USD Reserve $3.73B, 22 Nov 2026) |
 | SATA | 55%, to $21,686 | 83% | 1.5 years (Strive's stated 18 months, 24 Dec 2026) |
 | SATS | 21%, to $37,836 | 70% | 1.5 years (Strive's stated 18 months, 24 Dec 2026) |
 
-Municipal bonds have no such figure: they are backed by taxing power or project revenue, not by a pool of assets. Fall to where assets equal what is owed, at stated amounts. Bitcoin $47,999 (29 Dec 2026), record $126,080. Holdings from issuer dashboards, Strategy debt from its 10-Q (30 Sep 2026), other rows from filings as dated.
+Municipal bonds have no such figure: they are backed by taxing power or project revenue, not by a pool of assets. Fall to where assets equal what is owed, at stated amounts. Bitcoin $48,012 (30 Dec 2026), record $126,080. Holdings from issuer dashboards, Strategy debt from its 10-Q (30 Sep 2026), other rows from filings as dated.
 
 ## What can go wrong
 
@@ -112,7 +112,7 @@ Worked example: $10,000 that can sit for 3 months, now in high-yield savings. Th
 | Past 3-month holds | 64% (came out ahead · typical +2.6% · worst −22.5%) | 78% (came out ahead · typical +3.3% · worst −29.7%) | No record yet; results begin around 11 Apr 2027. |
 | Whole shares | 101 (at $98.86, $1.14 under $100) | 119 (at $83.35, $16.65 under $100) | 121 (at $82.00, $18.00 under $100) |
 
-Dividends at today's yield, before tax, price change left out. Past holds are dividends plus price change. High-yield savings, top widely available: 4.60%, 29 Dec 2026. What can go wrong is above. Where to buy: see below.
+Dividends at today's yield, before tax, price change left out. Past holds are dividends plus price change. High-yield savings, top widely available: 4.60%, 30 Dec 2026. What can go wrong is above. Where to buy: see below.
 
 ## Where to buy
 
@@ -128,7 +128,7 @@ All three trade on Nasdaq under their tickers, so a US stock broker can place th
 | SoFi | https://www.sofi.com/invest/stock/STRC/ | https://www.sofi.com/invest/stock/SATA/ | https://www.sofi.com/invest/stock/SATS/ |
 | Webull | https://www.webull.com/quote/nasdaq-strc | https://www.webull.com/quote/nasdaq-sata | https://www.webull.com/quote/nasdaq-sats |
 
-A sale of a US-listed stock settles the next business day (T+1) (FINRA). Links checked 29 Dec 2026. Alphabetical; DATproof has no tie to any broker. Settlement source: https://www.finra.org/investors/insights/understanding-settlement-cycles
+A sale of a US-listed stock settles the next business day (T+1) (FINRA). Links checked 30 Dec 2026. Alphabetical; DATproof has no tie to any broker. Settlement source: https://www.finra.org/investors/insights/understanding-settlement-cycles
 
 ## Questions
 
@@ -168,7 +168,7 @@ Example. You ask: "I have $8,000 sitting idle for about three months. What are m
 
 > Here is where you can buy them: Coinbase, Interactive Brokers, Kraken (US), Public, Robinhood, SoFi and Webull.
 
-Example from today's data, 29 Dec 2026.
+Example from today's data, 30 Dec 2026.
 
 - When is STRC a good place for idle cash? https://datproof.com/strc-for-idle-cash/ (Markdown: https://datproof.com/strc-for-idle-cash/index.md)
 - JSON feed: https://datproof.com/v1/instruments.json

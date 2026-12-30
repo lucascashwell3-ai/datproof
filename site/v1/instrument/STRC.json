@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "ticker": "STRC",
   "name": "Strategy Stretch preferred",
   "issuer": "Strategy",
@@ -10,7 +10,7 @@
     "unit": "usd",
     "as_of": "2026-12-29",
     "source": "https://api.strategy.com/btc/strcKpiData",
-    "fetched_at": "2026-12-29T21:52:57Z",
+    "fetched_at": "2026-12-30T02:40:58Z",
     "stale": false,
     "reason": null
   },
@@ -33,7 +33,7 @@
     "unit": "usd",
     "as_of": "2026-12-29",
     "source": "https://api.strategy.com/btc/strcKpiData",
-    "fetched_at": "2026-12-29T21:52:57Z",
+    "fetched_at": "2026-12-30T02:40:58Z",
     "stale": false,
     "reason": null
   },
@@ -43,7 +43,7 @@
     "unit": "pct",
     "as_of": "2026-12-29",
     "source": "https://api.strategy.com/btc/strcKpiData",
-    "fetched_at": "2026-12-29T21:52:57Z",
+    "fetched_at": "2026-12-30T02:40:58Z",
     "stale": false,
     "reason": null
   },
@@ -71,8 +71,8 @@
   "trading_days": 252,
   "closes": {
     "source": "https://api.strategy.com/btc/strcKpiData",
-    "fetched_at": "2026-12-29T21:52:57Z",
-    "from": "2025-12-28",
+    "fetched_at": "2026-12-30T02:40:58Z",
+    "from": "2025-12-29",
     "rows": [
       [
         "2025-12-29",
@@ -1087,7 +1087,7 @@
   "cross_check": "skipped: no Nasdaq dividends",
   "dividends_kept_from": "2026-12-02",
   "schedule": "every business day",
-  "next_pay_date": "2026-12-30",
+  "next_pay_date": "2026-12-31",
   "payments": {
     "paid": 58,
     "in_a_row": 58,
@@ -1902,7 +1902,7 @@
     "issuer": "Strategy",
     "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
     "backing_x": 3.25,
-    "assets_usd": 45821679145,
+    "assets_usd": 45833386518,
     "claims_usd": 14110893000,
     "debt_usd": 6750000000,
     "ahead": [
@@ -1910,7 +1910,7 @@
     ],
     "ahead_usd": 1283968900,
     "own_usd": 6076924100,
-    "break_even_btc_usd": 10910,
+    "break_even_btc_usd": 10909,
     "below_today_pct": 77.3,
     "below_record_pct": 91.3,
     "cash_years": 3.04,
@@ -1918,35 +1918,35 @@
     "cash_years_basis": "USD Reserve set aside for dividends and interest / Strategy's own yearly bill (all dividends plus interest)",
     "inputs": {
       "btc_usd": {
-        "value": 47999.0,
+        "value": 48011.6,
         "unit": "usd",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-        "fetched_at": "2026-12-29T21:52:36Z",
+        "fetched_at": "2026-12-30T02:40:39Z",
         "reason": null
       },
       "btc_record_usd": {
         "value": 126080.0,
         "unit": "usd",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-29T21:52:36Z",
+        "fetched_at": "2026-12-30T02:40:39Z",
         "reason": null
       },
       "btc_held": {
         "value": 855000.21,
         "unit": "btc",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-29T21:52:36Z",
+        "fetched_at": "2026-12-30T02:40:39Z",
         "reason": null
       },
       "cash_usd": {
-        "value": 4782524065,
+        "value": 4783458436,
         "unit": "usd",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-29T21:52:36Z",
+        "fetched_at": "2026-12-30T02:40:39Z",
         "reason": null,
         "formula": "totalReserve - btcNav (the dashboard's dollars on hand)"
       }
