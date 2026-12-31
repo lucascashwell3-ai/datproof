@@ -10,16 +10,16 @@
     "unit": "usd",
     "as_of": "2026-12-30",
     "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-30&toDate=2027-01-01",
-    "fetched_at": "2026-12-31T02:40:07Z",
+    "fetched_at": "2026-12-31T20:17:14Z",
     "stale": false,
     "reason": null
   },
   "avg_volume_30d": {
-    "value": 209721.4,
+    "value": 209812.0,
     "unit": "shares",
     "as_of": "2026-12-30",
     "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-30&toDate=2027-01-01",
-    "fetched_at": "2026-12-31T02:40:07Z",
+    "fetched_at": "2026-12-31T20:17:14Z",
     "stale": false,
     "reason": null
   },
@@ -30,7 +30,7 @@
     "unit": "pct",
     "as_of": "2026-12-31",
     "source": "https://www.sec.gov/Archives/edgar/data/1920406/000095010326015849/dp255260_8k.htm",
-    "fetched_at": "2026-12-31T02:40:09Z",
+    "fetched_at": "2026-12-31T20:17:15Z",
     "stale": false,
     "reason": null
   },
@@ -58,7 +58,7 @@
   "trading_days": 52,
   "closes": {
     "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-30&toDate=2027-01-01",
-    "fetched_at": "2026-12-31T02:40:07Z",
+    "fetched_at": "2026-12-31T20:17:14Z",
     "from": "2025-12-30",
     "rows": [
       [
@@ -276,10 +276,10 @@
   "schedule": "every business day",
   "next_pay_date": "2027-01-04",
   "payments": {
-    "paid": 35,
-    "in_a_row": 35,
+    "paid": 36,
+    "in_a_row": 36,
     "gaps": [],
-    "last_paid": "2026-12-30",
+    "last_paid": "2026-12-31",
     "since": "2026-11-09",
     "schedules": [
       "daily"
@@ -811,7 +811,7 @@
   ],
   "dividends_source": "https://strive.com/api/treasury",
   "avg_value_30d_usd": {
-    "value": 17199252,
+    "value": 17206682,
     "unit": "usd",
     "formula": "avg_volume_30d * close_usd",
     "inputs": [
@@ -887,8 +887,8 @@
   "backing": {
     "issuer": "Strive",
     "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
-    "backing_x": 1.27,
-    "assets_usd": 2696378286,
+    "backing_x": 1.24,
+    "assets_usd": 2624456506,
     "claims_usd": 2120808000,
     "debt_usd": 0.0,
     "ahead": [
@@ -897,18 +897,18 @@
     "ahead_usd": 1403017600,
     "own_usd": 717790400,
     "break_even_btc_usd": 37836,
-    "below_today_pct": 25.5,
+    "below_today_pct": 23.0,
     "below_record_pct": 70.0,
     "cash_years": 1.5,
     "cash_years_meaning": "cash set aside for dividends and interest, in years of the yearly bill; not the issuer's own years-covered figure, which counts bitcoin too",
     "cash_years_basis": "Strive's own stated dividend reserve, in months / 12",
     "inputs": {
       "btc_usd": {
-        "value": 50786.51,
+        "value": 49168.27,
         "unit": "usd",
         "as_of": "2026-12-31",
         "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-        "fetched_at": "2026-12-31T02:38:21Z",
+        "fetched_at": "2026-12-31T20:15:29Z",
         "reason": null
       },
       "btc_record_usd": {
@@ -916,7 +916,7 @@
         "unit": "usd",
         "as_of": "2026-12-31",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-31T02:38:21Z",
+        "fetched_at": "2026-12-31T20:15:29Z",
         "reason": null
       },
       "btc_held": {
@@ -924,7 +924,7 @@
         "unit": "btc",
         "as_of": "2026-12-24",
         "source": "https://strive.com/treasury/api/dashboard/base-data",
-        "fetched_at": "2026-12-31T02:38:21Z",
+        "fetched_at": "2026-12-31T20:15:29Z",
         "reason": null,
         "filing": "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001920406/000162828026081212/asst-20261228.htm"
       },
@@ -933,7 +933,7 @@
         "unit": "usd",
         "as_of": "2026-12-24",
         "source": "https://strive.com/treasury/api/dashboard/base-data",
-        "fetched_at": "2026-12-31T02:38:21Z",
+        "fetched_at": "2026-12-31T20:15:29Z",
         "reason": null
       }
     }

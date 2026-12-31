@@ -10,7 +10,7 @@
     "unit": "usd",
     "as_of": "2026-12-30",
     "source": "https://api.strategy.com/btc/strdKpiData",
-    "fetched_at": "2026-12-31T02:40:10Z",
+    "fetched_at": "2026-12-31T20:17:15Z",
     "stale": false,
     "reason": null
   },
@@ -41,9 +41,9 @@
   "stated_rate_pct": {
     "value": 10.0,
     "unit": "pct",
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "source": "https://api.strategy.com/btc/strdKpiData",
-    "fetched_at": "2026-12-31T02:40:10Z",
+    "fetched_at": "2026-12-31T20:17:15Z",
     "stale": false,
     "reason": null
   },
@@ -71,7 +71,7 @@
   "trading_days": 252,
   "closes": {
     "source": "https://api.strategy.com/btc/strdKpiData",
-    "fetched_at": "2026-12-31T02:40:10Z",
+    "fetched_at": "2026-12-31T20:17:15Z",
     "from": "2025-12-30",
     "rows": [
       [
@@ -1337,8 +1337,8 @@
       "bought_from": "2025-12-30",
       "bought_to": "2026-12-23",
       "closes_from": "2025-12-30",
-      "tbill_pct": 4.18,
-      "tbill_hold_pct": 0.08,
+      "tbill_pct": 4.25,
+      "tbill_hold_pct": 0.082,
       "beat_tbill": 124,
       "beat_tbill_pct": 50.0,
       "lost": 122,
@@ -1355,8 +1355,8 @@
       "bought_from": "2025-12-30",
       "bought_to": "2026-11-30",
       "closes_from": "2025-12-30",
-      "tbill_pct": 4.18,
-      "tbill_hold_pct": 0.344,
+      "tbill_pct": 4.25,
+      "tbill_hold_pct": 0.349,
       "beat_tbill": 94,
       "beat_tbill_pct": 40.7,
       "lost": 134,
@@ -1373,8 +1373,8 @@
       "bought_from": "2025-12-30",
       "bought_to": "2026-10-01",
       "closes_from": "2025-12-30",
-      "tbill_pct": 4.18,
-      "tbill_hold_pct": 1.031,
+      "tbill_pct": 4.25,
+      "tbill_hold_pct": 1.048,
       "beat_tbill": 83,
       "beat_tbill_pct": 43.7,
       "lost": 100,
@@ -1391,10 +1391,10 @@
       "bought_from": "2025-12-30",
       "bought_to": "2026-07-02",
       "closes_from": "2025-12-30",
-      "tbill_pct": 4.18,
-      "tbill_hold_pct": 2.061,
-      "beat_tbill": 32,
-      "beat_tbill_pct": 25.2,
+      "tbill_pct": 4.25,
+      "tbill_hold_pct": 2.096,
+      "beat_tbill": 31,
+      "beat_tbill_pct": 24.4,
       "lost": 84,
       "lost_pct": 66.1,
       "ahead": 43,
@@ -1590,10 +1590,10 @@
     "returns": 251,
     "from": "2025-12-30",
     "to": "2026-12-30",
-    "tbill_pct": 4.18,
+    "tbill_pct": 4.25,
     "total_return_pct": -1.51,
     "swings_pct": 36.36,
-    "sharpe": 0.03,
+    "sharpe": 0.02,
     "example": {
       "bot_sharpe": 1.0,
       "cash_share": 0.6,
@@ -1608,15 +1608,15 @@
         "10": 0.27,
         "20": 0.56
       },
-      "extra_return_points": -3.42
+      "extra_return_points": -3.46
     }
   },
   "closes_to": "2026-12-30",
   "backing": {
     "issuer": "Strategy",
     "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
-    "backing_x": 2.72,
-    "assets_usd": 48205233802,
+    "backing_x": 2.64,
+    "assets_usd": 46821885865,
     "claims_usd": 17745337000,
     "debt_usd": 6750000000,
     "ahead": [
@@ -1628,18 +1628,18 @@
     "ahead_usd": 9592914900,
     "own_usd": 1402422100,
     "break_even_btc_usd": 15161,
-    "below_today_pct": 70.1,
+    "below_today_pct": 69.2,
     "below_record_pct": 88.0,
     "cash_years": 3.04,
     "cash_years_meaning": "cash set aside for dividends and interest, in years of the yearly bill; not the issuer's own years-covered figure, which counts bitcoin too",
     "cash_years_basis": "USD Reserve set aside for dividends and interest / Strategy's own yearly bill (all dividends plus interest)",
     "inputs": {
       "btc_usd": {
-        "value": 50786.51,
+        "value": 49168.27,
         "unit": "usd",
         "as_of": "2026-12-31",
         "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-        "fetched_at": "2026-12-31T02:38:21Z",
+        "fetched_at": "2026-12-31T20:15:29Z",
         "reason": null
       },
       "btc_record_usd": {
@@ -1647,7 +1647,7 @@
         "unit": "usd",
         "as_of": "2026-12-31",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-31T02:38:21Z",
+        "fetched_at": "2026-12-31T20:15:29Z",
         "reason": null
       },
       "btc_held": {
@@ -1655,15 +1655,15 @@
         "unit": "btc",
         "as_of": "2026-12-31",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-31T02:38:21Z",
+        "fetched_at": "2026-12-31T20:15:29Z",
         "reason": null
       },
       "cash_usd": {
-        "value": 4782757087,
+        "value": 4783004690,
         "unit": "usd",
         "as_of": "2026-12-31",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-31T02:38:21Z",
+        "fetched_at": "2026-12-31T20:15:29Z",
         "reason": null,
         "formula": "totalReserve - btcNav (the dashboard's dollars on hand)"
       }
