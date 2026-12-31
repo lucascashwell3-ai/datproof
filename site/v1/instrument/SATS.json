@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "ticker": "SATS",
   "name": "Strive Series S preferred",
   "issuer": "Strive",
@@ -9,17 +9,17 @@
     "value": 82.01,
     "unit": "usd",
     "as_of": "2026-12-30",
-    "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-29&toDate=2026-12-31",
-    "fetched_at": "2026-12-30T21:30:51Z",
+    "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-30&toDate=2027-01-01",
+    "fetched_at": "2026-12-31T02:40:07Z",
     "stale": false,
     "reason": null
   },
   "avg_volume_30d": {
-    "value": 209723.6,
+    "value": 209721.4,
     "unit": "shares",
     "as_of": "2026-12-30",
-    "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-29&toDate=2026-12-31",
-    "fetched_at": "2026-12-30T21:30:51Z",
+    "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-30&toDate=2027-01-01",
+    "fetched_at": "2026-12-31T02:40:07Z",
     "stale": false,
     "reason": null
   },
@@ -28,9 +28,9 @@
   "stated_rate_pct": {
     "value": 15.0,
     "unit": "pct",
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "source": "https://www.sec.gov/Archives/edgar/data/1920406/000095010326015849/dp255260_8k.htm",
-    "fetched_at": "2026-12-30T21:30:52Z",
+    "fetched_at": "2026-12-31T02:40:09Z",
     "stale": false,
     "reason": null
   },
@@ -57,9 +57,9 @@
   },
   "trading_days": 52,
   "closes": {
-    "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-29&toDate=2026-12-31",
-    "fetched_at": "2026-12-30T21:30:51Z",
-    "from": "2025-12-29",
+    "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2025-12-30&toDate=2027-01-01",
+    "fetched_at": "2026-12-31T02:40:07Z",
+    "from": "2025-12-30",
     "rows": [
       [
         "2026-10-16",
@@ -274,7 +274,7 @@
   "cross_check": "skipped: no Nasdaq dividends",
   "dividends_kept_from": "2026-12-02",
   "schedule": "every business day",
-  "next_pay_date": "2026-12-31",
+  "next_pay_date": "2027-01-04",
   "payments": {
     "paid": 35,
     "in_a_row": 35,
@@ -811,7 +811,7 @@
   ],
   "dividends_source": "https://strive.com/api/treasury",
   "avg_value_30d_usd": {
-    "value": 17199432,
+    "value": 17199252,
     "unit": "usd",
     "formula": "avg_volume_30d * close_usd",
     "inputs": [
@@ -887,8 +887,8 @@
   "backing": {
     "issuer": "Strive",
     "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
-    "backing_x": 1.23,
-    "assets_usd": 2601184505,
+    "backing_x": 1.27,
+    "assets_usd": 2696378286,
     "claims_usd": 2120808000,
     "debt_usd": 0.0,
     "ahead": [
@@ -897,26 +897,26 @@
     "ahead_usd": 1403017600,
     "own_usd": 717790400,
     "break_even_btc_usd": 37836,
-    "below_today_pct": 22.2,
+    "below_today_pct": 25.5,
     "below_record_pct": 70.0,
     "cash_years": 1.5,
     "cash_years_meaning": "cash set aside for dividends and interest, in years of the yearly bill; not the issuer's own years-covered figure, which counts bitcoin too",
     "cash_years_basis": "Strive's own stated dividend reserve, in months / 12",
     "inputs": {
       "btc_usd": {
-        "value": 48644.65,
+        "value": 50786.51,
         "unit": "usd",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-31",
         "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-        "fetched_at": "2026-12-30T21:29:05Z",
+        "fetched_at": "2026-12-31T02:38:21Z",
         "reason": null
       },
       "btc_record_usd": {
         "value": 126080.0,
         "unit": "usd",
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-31",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2026-12-30T21:29:05Z",
+        "fetched_at": "2026-12-31T02:38:21Z",
         "reason": null
       },
       "btc_held": {
@@ -924,7 +924,7 @@
         "unit": "btc",
         "as_of": "2026-12-24",
         "source": "https://strive.com/treasury/api/dashboard/base-data",
-        "fetched_at": "2026-12-30T21:29:05Z",
+        "fetched_at": "2026-12-31T02:38:21Z",
         "reason": null,
         "filing": "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001920406/000162828026081212/asst-20261228.htm"
       },
@@ -933,7 +933,7 @@
         "unit": "usd",
         "as_of": "2026-12-24",
         "source": "https://strive.com/treasury/api/dashboard/base-data",
-        "fetched_at": "2026-12-30T21:29:05Z",
+        "fetched_at": "2026-12-31T02:38:21Z",
         "reason": null
       }
     }

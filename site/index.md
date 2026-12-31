@@ -4,12 +4,12 @@ Cash you can leave for three months or more can earn a dividend every business d
 
 [See what you could earn](https://datproof.com/#calc) · [Connect your agent](https://datproof.com/#agent)
 
-Prices at the 30 Dec 2026 close · data for 30 Dec 2026. Page with charts: https://datproof.com/
+Prices at the 30 Dec 2026 close · data for 31 Dec 2026. Page with charts: https://datproof.com/
 
 ## Income every business day
 
-- STRC (Strategy): pays 12.1% a year; 2.9× a 4-week T-bill; past year +13.2%, dividends plus price change; 59 dividends in a row since 31 Aug 2025 (monthly at first, now daily), none missed; price $99.21.
-- SATA (Strive): pays 15.9% a year; 3.8× a 4-week T-bill; past year +0.9%, dividends plus price change; 142 dividends in a row since 15 Dec 2025 (monthly at first, now daily), none missed; price $83.13.
+- STRC (Strategy): pays 12.1% a year; 2.9× a 4-week T-bill; past year +13.0%, dividends plus price change; 59 dividends in a row since 31 Aug 2025 (monthly at first, now daily), none missed; price $99.21.
+- SATA (Strive): pays 15.9% a year; 3.8× a 4-week T-bill; past year +0.7%, dividends plus price change; 142 dividends in a row since 15 Dec 2025 (monthly at first, now daily), none missed; price $83.13.
 - SATS (Strive): pays 18.3% a year; 4.4× a 4-week T-bill; trading since 16 Oct 2026; 35 dividends in a row since 9 Nov 2026, none missed; price $82.01.
 
 | Where | Pays a year | Date | On $10,000 a year | After inflation |
@@ -19,13 +19,13 @@ Prices at the 30 Dec 2026 close · data for 30 Dec 2026. Page with charts: https
 | SATS (Strive) | 18.3% | 30 Dec 2026 | $1,829 | +14.6% |
 | Checking, national average | 0.07% | 21 Dec 2026 | $7 | −3.6% |
 | Savings, national average | 0.43% | 21 Dec 2026 | $43 | −3.3% |
-| High-yield savings, best rate | 4.60% | 30 Dec 2026 | $460 | +0.9% |
-| 12-month CD, best rate | 4.90% (national average 1.84%) | 30 Dec 2026 | $490 | +1.2% |
+| High-yield savings, best rate | 4.60% | 31 Dec 2026 | $460 | +0.9% |
+| 12-month CD, best rate | 4.90% (national average 1.84%) | 31 Dec 2026 | $490 | +1.2% |
 | Money market fund | 3.82% | 29 Dec 2026 | $382 | +0.1% |
 | 4-week T-bill | 4.18% | 30 Dec 2026 | $418 | +0.5% |
 | Municipal bond fund | 4.01% | 29 Dec 2026 | $401 | +0.3% |
 
-Digital credit is dividends only, before tax, price change left out; yield = yearly dividend on $100 / today's price. Past year: 29 Dec 2025 to 30 Dec 2026. Inflation 3.7% (US CPI, Nov 2026). Rates: FDIC 21 Dec (https://www.fdic.gov/national-rates-and-rate-caps), Bankrate 30 Dec (https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/), Fidelity 29 Dec (https://www.fidelity.com/investing/cash-management), Treasury 30 Dec (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202612), iShares 29 Dec (https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf-mub).
+Digital credit is dividends only, before tax, price change left out; yield = yearly dividend on $100 / today's price. Past year: 30 Dec 2025 to 30 Dec 2026. Inflation 3.7% (US CPI, Nov 2026). Rates: FDIC 21 Dec (https://www.fdic.gov/national-rates-and-rate-caps), Bankrate 31 Dec (https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/), Fidelity 29 Dec (https://www.fidelity.com/investing/cash-management), Treasury 30 Dec (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202612), iShares 29 Dec (https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf-mub).
 
 ## Liquid and steady
 
@@ -40,11 +40,11 @@ Strategy and Strive say they adjust the rates of STRC and SATA to keep the price
 | Bought at | STRC | SATA | SATS |
 |---|---|---|---|
 | under $90 | +18.4%: 31 buys, 0 lost, worst +12.5%, all from one drop | +18.4%: 9 buys, 0 lost, worst +15.0%, from 2 drops | Trading since 16 Oct 2026. First 90-day results around 11 Apr 2027. |
-| $90 to $95 | +8.7%: 13 buys, 0 lost, worst +5.9% | +9.1%: 26 buys, 0 lost, worst +3.0% | not yet |
-| $95 to $100 | −0.6%: 115 buys, 49 lost, worst −22.5% | +2.1%: 119 buys, 17 lost, worst −29.2% | not yet |
+| $90 to $95 | +8.7%: 13 buys, 0 lost, worst +5.9% | +9.2%: 25 buys, 0 lost, worst +3.0% | not yet |
+| $95 to $100 | −0.7%: 114 buys, 49 lost, worst −22.5% | +2.1%: 119 buys, 17 lost, worst −29.2% | not yet |
 | $100 and over | −2.8%: 32 buys, 20 lost, worst −13.5% | −9.0%: 37 buys, 25 lost, worst −29.7% | not yet |
 
-Average result of 90-day holds bought 29 Dec 2025 to 1 Oct 2026, dividends plus price change.
+Average result of 90-day holds bought 30 Dec 2025 to 1 Oct 2026, dividends plus price change.
 
 ## How past holds turned out
 
@@ -54,17 +54,17 @@ Each day of the past year: buy, hold, collect the dividends, sell. Dividends plu
 |---|---|---|---|---|---|
 | STRC | 1 month | 69% | 26% | +0.9% | −23.8% |
 | STRC | 3 months | 62% | 36% | +2.6% | −22.5% |
-| STRC | 6 months | 68% | 23% | +4.4% | −18.9% |
+| STRC | 6 months | 69% | 22% | +4.4% | −18.9% |
 | SATA | 1 month | 59% | 38% | +1.1% | −27.3% |
 | SATA | 3 months | 73% | 22% | +3.2% | −29.7% |
-| SATA | 6 months | 74% | 21% | +6.3% | −25.7% |
+| SATA | 6 months | 75% | 21% | +6.4% | −25.7% |
 | SATS | | no record yet; 3-month results begin around 11 Apr 2027 | | | |
 
-Closes from 29 Dec 2025 to 30 Dec 2026.
+Closes from 30 Dec 2025 to 30 Dec 2026.
 
 ## More return with one, less with another
 
-$10,000 account, 60% idle, before tax: high-yield savings at 4.60%; dividends at the average yield today, 15.4%, price change left out. Over the past year, a bot with a Sharpe ratio of 1.0 that kept 60% in cash and put all of it in STRC would have scored 0.84 to 1.00 and added 5.4 points of return; in SATA, 0.38 to 0.66 and -2.0 points. Assumes the bot's own swings of 10% to 20% a year do not move with the stock. On their own: STRC 0.45 and SATA 0.04. Past prices, not a forecast.
+$10,000 account, 60% idle, before tax: high-yield savings at 4.60%; dividends at the average yield today, 15.4%, price change left out. Over the past year, a bot with a Sharpe ratio of 1.0 that kept 60% in cash and put all of it in STRC would have scored 0.83 to 1.00 and added 5.3 points of return; in SATA, 0.38 to 0.66 and -2.1 points. Assumes the bot's own swings of 10% to 20% a year do not move with the stock. On their own: STRC 0.44 and SATA 0.04. Past prices, not a forecast.
 
 ## Backed by bitcoin and cash
 
@@ -72,28 +72,28 @@ Assets behind each $1 owed, counting everything ahead in line.
 
 | Name | Assets behind each $1 owed | What and when |
 |---|---|---|
-| STRC | $3.29 | Strategy · $46.4B of bitcoin and cash |
+| STRC | $3.42 | Strategy · $48.2B of bitcoin and cash |
+| SATA | $1.92 | Strive · $2.7B of bitcoin and cash |
 | Ares Capital | $1.88 | business development company · 30 Sep 2026 (https://www.sec.gov/Archives/edgar/data/1287750/000162828026067383/arcc-20260930.htm) |
-| SATA | $1.85 | Strive · $2.6B of bitcoin and cash |
 | Blue Owl Capital | $1.84 | business development company · 30 Sep 2026 (https://www.sec.gov/Archives/edgar/data/1655888/000165588826000069/obdc-20260930.htm) |
-| SATS | $1.23 | Strive · $2.6B of bitcoin and cash |
+| SATS | $1.27 | Strive · $2.7B of bitcoin and cash |
 | US credit unions | $1.13 | federally insured credit unions · 30 Jun 2026 (https://ncua.gov/files/publications/analysis/quarterly-data-summary-2026-Q2.pdf) |
 | US banks | $1.11 | all FDIC-insured banks · 30 Sep 2026 (https://www.fdic.gov/quarterly-banking-profile/quarterly-banking-profile-q3-2026) |
 | JPMorgan Chase preferred | $1.07 | bank preferred stock · 30 Sep 2026 (https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json) |
 
 | Issue | Bitcoin can fall, from today | From its record | Cash set aside |
 |---|---|---|---|
-| STRC | 78%, to $10,910 | 91% | 3.0 years (USD Reserve $3.73B, 22 Nov 2026) |
-| SATA | 55%, to $21,686 | 83% | 1.5 years (Strive's stated 18 months, 24 Dec 2026) |
-| SATS | 22%, to $37,836 | 70% | 1.5 years (Strive's stated 18 months, 24 Dec 2026) |
+| STRC | 79%, to $10,910 | 91% | 3.0 years (USD Reserve $3.73B, 22 Nov 2026) |
+| SATA | 57%, to $21,686 | 83% | 1.5 years (Strive's stated 18 months, 24 Dec 2026) |
+| SATS | 26%, to $37,836 | 70% | 1.5 years (Strive's stated 18 months, 24 Dec 2026) |
 
-Municipal bonds have no such figure: they are backed by taxing power or project revenue, not by a pool of assets. Fall to where assets equal what is owed, at stated amounts. Bitcoin $48,645 (30 Dec 2026), record $126,080. Holdings from issuer dashboards, Strategy debt from its 10-Q (30 Sep 2026), other rows from filings as dated.
+Municipal bonds have no such figure: they are backed by taxing power or project revenue, not by a pool of assets. Fall to where assets equal what is owed, at stated amounts. Bitcoin $50,787 (31 Dec 2026), record $126,080. Holdings from issuer dashboards, Strategy debt from its 10-Q (30 Sep 2026), other rows from filings as dated.
 
 ## What can go wrong
 
 - **Prices fall.** Largest fall from a high close in the past year: STRC 25.5% (12 Jan 2026 to 26 Jun 2026); SATA 33.3% (16 Jan 2026 to 15 Dec 2026); SATS 34.7% (13 Nov 2026 to 15 Dec 2026), trading since 16 Oct 2026.
 - **Issuers can change or reset rates.** STRC and SATA have variable rates the issuer resets and can lower. SATS has a fixed 15% rate; each dividend is still declared by the issuer's board.
-- **Bitcoin falls.** Bitcoin has fallen 77% to 85% from its record in each of its last three big falls; today it is 61% below its $126,080 record.
+- **Bitcoin falls.** Bitcoin has fallen 77% to 85% from its record in each of its last three big falls; today it is 60% below its $126,080 record.
 - **SATS is new.** Trading since 16 Oct 2026; no 90-day record until about 11 Apr 2027.
 - **Not a bank deposit.** Bank deposits are FDIC-insured to $250,000. These are stocks held at a broker: SIPC covers a failed broker, not a fall in price.
 - **Past results do not predict future results.**
@@ -112,7 +112,7 @@ Worked example: $10,000 that can sit for 3 months, now in high-yield savings. Th
 | Past 3-month holds | 64% (came out ahead · typical +2.6% · worst −22.5%) | 78% (came out ahead · typical +3.2% · worst −29.7%) | No record yet; results begin around 11 Apr 2027. |
 | Whole shares | 100 (at $99.21, $0.79 under $100) | 120 (at $83.13, $16.87 under $100) | 121 (at $82.01, $17.99 under $100) |
 
-Dividends at today's yield, before tax, price change left out. Past holds are dividends plus price change. High-yield savings, top widely available: 4.60%, 30 Dec 2026. What can go wrong is above. Where to buy: see below.
+Dividends at today's yield, before tax, price change left out. Past holds are dividends plus price change. High-yield savings, top widely available: 4.60%, 31 Dec 2026. What can go wrong is above. Where to buy: see below.
 
 ## Where to buy
 
@@ -128,7 +128,7 @@ All three trade on Nasdaq under their tickers, so a US stock broker can place th
 | SoFi | https://www.sofi.com/invest/stock/STRC/ | https://www.sofi.com/invest/stock/SATA/ | https://www.sofi.com/invest/stock/SATS/ |
 | Webull | https://www.webull.com/quote/nasdaq-strc | https://www.webull.com/quote/nasdaq-sata | https://www.webull.com/quote/nasdaq-sats |
 
-A sale of a US-listed stock settles the next business day (T+1) (FINRA). Links checked 30 Dec 2026. Alphabetical; DATproof has no tie to any broker. Settlement source: https://www.finra.org/investors/insights/understanding-settlement-cycles
+A sale of a US-listed stock settles the next business day (T+1) (FINRA). Links checked 31 Dec 2026. Alphabetical; DATproof has no tie to any broker. Settlement source: https://www.finra.org/investors/insights/understanding-settlement-cycles
 
 ## Questions
 
@@ -142,7 +142,7 @@ Of 3-month holds started each day over the past year, dividends plus price chang
 
 ### What happens if bitcoin crashes?
 
-Bitcoin could fall 78% (STRC), 55% (SATA) and 22% (SATS) from today's price before assets equal what is owed; from its record, 91%, 83% and 70%. Cash set aside covers 3.0 years of dividends and interest at Strategy and 1.5 years of dividends and interest at Strive.
+Bitcoin could fall 79% (STRC), 57% (SATA) and 26% (SATS) from today's price before assets equal what is owed; from its record, 91%, 83% and 70%. Cash set aside covers 3.0 years of dividends and interest at Strategy and 1.5 years of dividends and interest at Strive.
 
 ### How are the dividends taxed?
 
@@ -168,7 +168,7 @@ Example. You ask: "I have $8,000 sitting idle for about three months. What are m
 
 > Here is where you can buy them: Coinbase, Interactive Brokers, Kraken (US), Public, Robinhood, SoFi and Webull.
 
-Example from today's data, 30 Dec 2026.
+Example from today's data, 31 Dec 2026.
 
 - When is STRC a good place for idle cash? https://datproof.com/strc-for-idle-cash/ (Markdown: https://datproof.com/strc-for-idle-cash/index.md)
 - JSON feed: https://datproof.com/v1/instruments.json
