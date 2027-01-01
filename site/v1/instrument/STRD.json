@@ -10,7 +10,7 @@
     "unit": "usd",
     "as_of": "2026-12-31",
     "source": "https://api.strategy.com/btc/strdKpiData",
-    "fetched_at": "2027-01-01T20:33:53Z",
+    "fetched_at": "2027-01-01T21:46:05Z",
     "stale": false,
     "reason": null
   },
@@ -33,7 +33,7 @@
     "unit": "usd",
     "as_of": "2026-12-31",
     "source": "https://api.strategy.com/btc/strdKpiData",
-    "fetched_at": "2027-01-01T20:33:53Z",
+    "fetched_at": "2027-01-01T21:46:05Z",
     "stale": false,
     "reason": null
   },
@@ -43,7 +43,7 @@
     "unit": "pct",
     "as_of": "2026-12-31",
     "source": "https://api.strategy.com/btc/strdKpiData",
-    "fetched_at": "2027-01-01T20:33:53Z",
+    "fetched_at": "2027-01-01T21:46:05Z",
     "stale": false,
     "reason": null
   },
@@ -71,7 +71,7 @@
   "trading_days": 252,
   "closes": {
     "source": "https://api.strategy.com/btc/strdKpiData",
-    "fetched_at": "2027-01-01T20:33:53Z",
+    "fetched_at": "2027-01-01T21:46:05Z",
     "from": "2025-12-31",
     "rows": [
       [
@@ -1615,8 +1615,8 @@
   "backing": {
     "issuer": "Strategy",
     "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
-    "backing_x": 2.62,
-    "assets_usd": 46573747334,
+    "backing_x": 2.57,
+    "assets_usd": 45531660379,
     "claims_usd": 17745337000,
     "debt_usd": 6750000000,
     "ahead": [
@@ -1628,18 +1628,18 @@
     "ahead_usd": 9592914900,
     "own_usd": 1402422100,
     "break_even_btc_usd": 15160,
-    "below_today_pct": 69.0,
+    "below_today_pct": 68.2,
     "below_record_pct": 88.0,
     "cash_years": 3.04,
     "cash_years_meaning": "cash set aside for dividends and interest, in years of the yearly bill; not the issuer's own years-covered figure, which counts bitcoin too",
     "cash_years_basis": "USD Reserve set aside for dividends and interest / Strategy's own yearly bill (all dividends plus interest)",
     "inputs": {
       "btc_usd": {
-        "value": 48877.51,
+        "value": 47658.67,
         "unit": "usd",
         "as_of": "2027-01-01",
         "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-        "fetched_at": "2027-01-01T20:32:10Z",
+        "fetched_at": "2027-01-01T21:44:13Z",
         "reason": null
       },
       "btc_record_usd": {
@@ -1647,7 +1647,7 @@
         "unit": "usd",
         "as_of": "2027-01-01",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2027-01-01T20:32:10Z",
+        "fetched_at": "2027-01-01T21:44:13Z",
         "reason": null
       },
       "btc_held": {
@@ -1655,15 +1655,15 @@
         "unit": "btc",
         "as_of": "2027-01-01",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2027-01-01T20:32:10Z",
+        "fetched_at": "2027-01-01T21:44:13Z",
         "reason": null
       },
       "cash_usd": {
-        "value": 4783466020,
+        "value": 4783487521,
         "unit": "usd",
         "as_of": "2027-01-01",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2027-01-01T20:32:10Z",
+        "fetched_at": "2027-01-01T21:44:13Z",
         "reason": null,
         "formula": "totalReserve - btcNav (the dashboard's dollars on hand)"
       }

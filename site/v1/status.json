@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "built_at": "2027-01-01T20:33:57Z",
+  "built_at": "2027-01-01T21:46:08Z",
   "sources": {
     "nasdaq": "failed",
     "strategy": "ok",
@@ -53,13 +53,13 @@
     "STRD.avg_volume_30d",
     "mmf_vmfxx.yield_pct"
   ],
-  "snapshot": "days/2027-01-01-2033.json",
-  "snapshot_sha256": "cb4d4a91ef6b283b869f188b5bd0dd6257009d0603f1833524b263ca969d99c1",
+  "snapshot": "days/2027-01-01-2146.json",
+  "snapshot_sha256": "d59b20c14023cc9b583295c3231ad66bbc0a83f16ef41af6ec05dffd41b92a41",
   "stamp": "stamped; 28 earlier stamp(s) confirmed in bitcoin",
   "health": {
     "level": "note",
     "red": false,
-    "checked_at": "2027-01-01T20:34:07Z",
+    "checked_at": "2027-01-01T21:46:21Z",
     "broken": [],
     "repair": [],
     "accepted": [],
@@ -70,8 +70,7 @@
       "kept from an earlier day: STRF.avg_volume_30d",
       "kept from an earlier day: STRK.avg_volume_30d",
       "kept from an earlier day: STRD.avg_volume_30d",
-      "kept from an earlier day: mmf_vmfxx.yield_pct",
-      "the hosted plug-in is not the version in this repository, did not answer, or is behind; this run's log says which"
+      "kept from an earlier day: mmf_vmfxx.yield_pct"
     ]
   }
 }
