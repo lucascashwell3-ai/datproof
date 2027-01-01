@@ -21,11 +21,11 @@ Prices at the 31 Dec 2026 close · data for 1 Jan 2027. Page with charts: https:
 | Savings, national average | 0.43% | 21 Dec 2026 | $43 | −3.3% |
 | High-yield savings, best rate | 4.60% | 1 Jan 2027 | $460 | +0.9% |
 | 12-month CD, best rate | 4.90% (national average 1.84%) | 1 Jan 2027 | $490 | +1.2% |
-| Money market fund | 3.83% | 30 Dec 2026 | $383 | +0.1% |
+| Money market fund | 3.83% | 31 Dec 2026 | $383 | +0.1% |
 | 4-week T-bill | 4.25% | 31 Dec 2026 | $425 | +0.6% |
 | Municipal bond fund | 4.00% | 30 Dec 2026 | $400 | +0.3% |
 
-Digital credit is dividends only, before tax, price change left out; yield = yearly dividend on $100 / today's price. Past year: 31 Dec 2025 to 31 Dec 2026. Inflation 3.7% (US CPI, Nov 2026). Rates: FDIC 21 Dec (https://www.fdic.gov/national-rates-and-rate-caps), Bankrate 1 Jan (https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/), Fidelity 30 Dec (https://www.fidelity.com/investing/cash-management), Treasury 31 Dec (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202612), iShares 30 Dec (https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf-mub).
+Digital credit is dividends only, before tax, price change left out; yield = yearly dividend on $100 / today's price. Past year: 31 Dec 2025 to 31 Dec 2026. Inflation 3.7% (US CPI, Nov 2026). Rates: FDIC 21 Dec (https://www.fdic.gov/national-rates-and-rate-caps), Bankrate 1 Jan (https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/), Fidelity 31 Dec (https://www.fidelity.com/investing/cash-management), Treasury 31 Dec (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202612), iShares 30 Dec (https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf-mub).
 
 ## Liquid and steady
 
@@ -72,22 +72,22 @@ Assets behind each $1 owed, counting everything ahead in line.
 
 | Name | Assets behind each $1 owed | What and when |
 |---|---|---|
-| STRC | $3.32 | Strategy · $46.9B of bitcoin and cash |
+| STRC | $3.30 | Strategy · $46.6B of bitcoin and cash |
 | Ares Capital | $1.88 | business development company · 30 Sep 2026 (https://www.sec.gov/Archives/edgar/data/1287750/000162828026067383/arcc-20260930.htm) |
-| SATA | $1.87 | Strive · $2.6B of bitcoin and cash |
+| SATA | $1.86 | Strive · $2.6B of bitcoin and cash |
 | Blue Owl Capital | $1.84 | business development company · 30 Sep 2026 (https://www.sec.gov/Archives/edgar/data/1655888/000165588826000069/obdc-20260930.htm) |
-| SATS | $1.24 | Strive · $2.6B of bitcoin and cash |
+| SATS | $1.23 | Strive · $2.6B of bitcoin and cash |
 | US credit unions | $1.13 | federally insured credit unions · 30 Jun 2026 (https://ncua.gov/files/publications/analysis/quarterly-data-summary-2026-Q2.pdf) |
 | US banks | $1.11 | all FDIC-insured banks · 30 Sep 2026 (https://www.fdic.gov/quarterly-banking-profile/quarterly-banking-profile-q3-2026) |
 | JPMorgan Chase preferred | $1.07 | bank preferred stock · 30 Sep 2026 (https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json) |
 
 | Issue | Bitcoin can fall, from today | From its record | Cash set aside |
 |---|---|---|---|
-| STRC | 78%, to $10,910 | 91% | 3.0 years (USD Reserve $3.73B, 22 Nov 2026) |
+| STRC | 78%, to $10,909 | 91% | 3.0 years (USD Reserve $3.73B, 22 Nov 2026) |
 | SATA | 56%, to $21,686 | 83% | 1.5 years (Strive's stated 18 months, 24 Dec 2026) |
 | SATS | 23%, to $37,836 | 70% | 1.5 years (Strive's stated 18 months, 24 Dec 2026) |
 
-Municipal bonds have no such figure: they are backed by taxing power or project revenue, not by a pool of assets. Fall to where assets equal what is owed, at stated amounts. Bitcoin $49,224 (1 Jan 2027), record $126,080. Holdings from issuer dashboards, Strategy debt from its 10-Q (30 Sep 2026), other rows from filings as dated.
+Municipal bonds have no such figure: they are backed by taxing power or project revenue, not by a pool of assets. Fall to where assets equal what is owed, at stated amounts. Bitcoin $48,878 (1 Jan 2027), record $126,080. Holdings from issuer dashboards, Strategy debt from its 10-Q (30 Sep 2026), other rows from filings as dated.
 
 ## What can go wrong
 
