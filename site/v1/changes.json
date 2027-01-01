@@ -1,5 +1,12 @@
 [
   {
+    "date": "2027-01-01",
+    "ticker": null,
+    "field": "sources.treasury",
+    "from": "ok",
+    "to": "failed"
+  },
+  {
     "date": "2026-12-24",
     "ticker": null,
     "field": "sources.nasdaq",

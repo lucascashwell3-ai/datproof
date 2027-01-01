@@ -1,30 +1,33 @@
 {
-  "date": "2026-12-31",
-  "built_at": "2026-12-31T21:34:58Z",
+  "date": "2027-01-01",
+  "built_at": "2027-01-01T02:44:45Z",
   "sources": {
     "nasdaq": "failed",
     "strategy": "ok",
     "strive": "ok",
     "sec": "ok",
-    "treasury": "ok",
+    "treasury": "failed",
     "llama": "ok",
     "bls": "ok"
   },
   "source_errors": {
     "nasdaq": [
-      "https://api.nasdaq.com/api/quote/STRC/historical?assetclass=stocks&fromdate=2025-12-30&todate=2026-12-31&limit=400: the source did not answer in time",
+      "https://api.nasdaq.com/api/quote/STRC/historical?assetclass=stocks&fromdate=2025-12-31&todate=2027-01-01&limit=400: the source did not answer in time",
       "https://api.nasdaq.com/api/quote/STRC/dividends?assetclass=stocks: the source did not answer in time",
-      "https://api.nasdaq.com/api/quote/SATA/historical?assetclass=stocks&fromdate=2025-12-30&todate=2026-12-31&limit=400: skipped: the source had already failed to answer in this run",
+      "https://api.nasdaq.com/api/quote/SATA/historical?assetclass=stocks&fromdate=2025-12-31&todate=2027-01-01&limit=400: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/SATA/dividends?assetclass=stocks: skipped: the source had already failed to answer in this run",
-      "https://api.nasdaq.com/api/quote/SATS/historical?assetclass=stocks&fromdate=2025-12-30&todate=2026-12-31&limit=400: skipped: the source had already failed to answer in this run",
+      "https://api.nasdaq.com/api/quote/SATS/historical?assetclass=stocks&fromdate=2025-12-31&todate=2027-01-01&limit=400: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/SATS/dividends?assetclass=stocks: skipped: the source had already failed to answer in this run",
-      "https://api.nasdaq.com/api/quote/STRF/historical?assetclass=stocks&fromdate=2025-12-30&todate=2026-12-31&limit=400: skipped: the source had already failed to answer in this run",
+      "https://api.nasdaq.com/api/quote/STRF/historical?assetclass=stocks&fromdate=2025-12-31&todate=2027-01-01&limit=400: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/STRF/dividends?assetclass=stocks: skipped: the source had already failed to answer in this run",
-      "https://api.nasdaq.com/api/quote/STRK/historical?assetclass=stocks&fromdate=2025-12-30&todate=2026-12-31&limit=400: skipped: the source had already failed to answer in this run",
+      "https://api.nasdaq.com/api/quote/STRK/historical?assetclass=stocks&fromdate=2025-12-31&todate=2027-01-01&limit=400: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/STRK/dividends?assetclass=stocks: skipped: the source had already failed to answer in this run",
-      "https://api.nasdaq.com/api/quote/STRD/historical?assetclass=stocks&fromdate=2025-12-30&todate=2026-12-31&limit=400: skipped: the source had already failed to answer in this run",
+      "https://api.nasdaq.com/api/quote/STRD/historical?assetclass=stocks&fromdate=2025-12-31&todate=2027-01-01&limit=400: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/STRD/dividends?assetclass=stocks: skipped: the source had already failed to answer in this run",
       "https://api.nasdaq.com/api/quote/VMFXX/summary?assetclass=mutualfunds: skipped: the source had already failed to answer in this run"
+    ],
+    "treasury": [
+      "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_bill_rates&field_tdr_date_value=2027&page&_format=csv: the source answered with an error (HTTP 404)"
     ]
   },
   "problems": [],
@@ -50,18 +53,19 @@
     "STRD.avg_volume_30d",
     "mmf_vmfxx.yield_pct"
   ],
-  "snapshot": "days/2026-12-31-2134.json",
-  "snapshot_sha256": "86517d07673a38569523be2bd30cbc66421b5dd124ae2d8ed6476bcbe26bb23d",
-  "stamp": "stamped; 26 earlier stamp(s) confirmed in bitcoin",
+  "snapshot": "days/2027-01-01.json",
+  "snapshot_sha256": "41cb929adde81a334ca278ceb421a5075e040a49b362d55903588b9398a7b044",
+  "stamp": "stamped; 27 earlier stamp(s) confirmed in bitcoin",
   "health": {
     "level": "note",
     "red": false,
-    "checked_at": "2026-12-31T21:35:07Z",
+    "checked_at": "2027-01-01T02:44:59Z",
     "broken": [],
     "repair": [],
     "accepted": [],
     "notes": [
       "nasdaq: did not answer; another source or the last figure was used",
+      "treasury: did not answer; another source or the last figure was used",
       "kept from an earlier day: STRC.avg_volume_30d",
       "kept from an earlier day: STRF.avg_volume_30d",
       "kept from an earlier day: STRK.avg_volume_30d",
