@@ -1,0 +1,192 @@
+{
+ "calculated": {
+  "preferredStocks": [
+   {
+    "ticker": "SATA",
+    "notional_value": 1403017600,
+    "dividend_rate": 0.1325,
+    "use_in_calculations": true,
+    "created_at": "2026-12-28T13:03:40.048386+00:00",
+    "updated_at": "2026-12-28T13:03:44.730811+00:00",
+    "stated_range_min": 99,
+    "stated_range_max": 101,
+    "date": "2026-12-24",
+    "shares_outstanding": 14030176
+   }
+  ]
+ },
+ "payments": {
+  "ok": true,
+  "fetchedAt": "2027-01-01T23:38:07.606Z",
+  "treasury": {
+   "dividends": {
+    "source": "live",
+    "SATA": {
+     "paid": 143,
+     "last": "2026-12-31",
+     "next": "2027-01-04"
+    },
+    "SATS": {
+     "paid": 36,
+     "last": "2026-12-31",
+     "next": "2027-01-04"
+    }
+   },
+   "sataDividends": {
+    "source": "live",
+    "paid": [
+     {
+      "payment_date": "2026-12-31",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-30",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-29",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-28",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-24",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-23",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-22",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-21",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-18",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-17",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-16",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-15",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-14",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-11",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-10",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-09",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-08",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-07",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-04",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-03",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-02",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-12-01",
+      "rate": 0.1325,
+      "amount_per_share": 0.0502,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-11-30",
+      "rate": 0.13,
+      "amount_per_share": 0.0571,
+      "status": "paid"
+     },
+     {
+      "payment_date": "2026-11-27",
+      "rate": 0.13,
+      "amount_per_share": 0.0571,
+      "status": "paid"
+     }
+    ],
+    "nextPending": "2027-01-04",
+    "current": {
+     "month": "2027-01",
+     "rate": 0.135,
+     "amount_per_share": 0.0593
+    }
+   }
+  }
+ }
+}

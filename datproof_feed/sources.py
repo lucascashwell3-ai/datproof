@@ -583,7 +583,7 @@ def _instrument(sym: str, old: dict | None, today: dt.date, d0: str, d1: str, ge
     except Exception as e:  # noqa: BLE001
         hist_url, at, rows, pending = _backup_prices(sym, inst, old, _err(e), today, d0, d1, get)
 
-    inst["stated_rate_pct"] = backup.keep(_stated_rate(sym, today, get, d1), (old or {}).get("stated_rate_pct"),
+    inst["stated_rate_pct"] = backup.keep(_stated_rate(sym, today, get, d1, notes), (old or {}).get("stated_rate_pct"),
                                           today.isoformat())
     close, rate = inst["close_usd"], inst["stated_rate_pct"]
     y = (round(current_yield_pct(rate["value"], meta["par_usd"], close["value"]), 3)
@@ -740,7 +740,7 @@ def _backup_dividends(sym: str, old: dict | None, today: dt.date, get, notes: li
         return (backup.add_payments(rows, filled) if rows else rows), None, None
 
 
-def _stated_rate(sym: str, today: dt.date, get, d1: str) -> dict:
+def _stated_rate(sym: str, today: dt.date, get, d1: str, notes: list[str]) -> dict:
     if sym in ("STRC", "STRF", "STRK", "STRD"):
         url = STRATEGY_KPI.format(sym=sym.lower())
         try:
@@ -757,9 +757,24 @@ def _stated_rate(sym: str, today: dt.date, get, d1: str) -> dict:
         try:
             calc, at = get("strive", calc_url)
             s = parse_sata(calc, {}, {"data": {}}, today)  # the rate needs neither the prices nor the payment list
-            return num(s["rate_pct"], "pct", dt.date.fromisoformat(s["shares_as_of"]), calc_url, at, today)
+            record = num(s["rate_pct"], "pct", dt.date.fromisoformat(s["shares_as_of"]), calc_url, at, today)
         except Exception as e:  # noqa: BLE001
-            return missing(_err(e), calc_url, _now())
+            record = missing(_err(e), calc_url, _now())
+        # That record can go on showing last month's rate after a new one has started. The payment list has the rate each
+        # month was declared at, so it decides; the record keeps its own date when it says the same for this month.
+        try:
+            payload, at = get("strive", STRIVE_PAID)
+            rate = backup.strive_month_rate(payload, today)
+        except Exception as e:  # noqa: BLE001 - the record stands alone, as before
+            if record["value"] is not None:
+                notes.append(f"SATA rate: this month's declared rate could not be read ({_err(e)}); Strive's dashboard record stands alone")
+            return record
+        first = today.replace(day=1)
+        if rate is None or (record["value"] == rate and record["as_of"] >= first.isoformat()):
+            return record
+        if record["value"] not in (None, rate):
+            notes.append(f"SATA rate: {rate}% declared for {today:%Y-%m}, {record['value']}% in Strive's dashboard record; used the declared one")
+        return num(rate, "pct", first, STRIVE_PAID, at, today)
     # SATS: the rate set in the SEC filing; as_of is the day the filing was read.
     try:
         payload, at = get("sec", SEC_SATS_8K, headers={"User-Agent": sec_user_agent(),
