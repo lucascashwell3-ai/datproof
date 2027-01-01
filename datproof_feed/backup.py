@@ -139,6 +139,24 @@ def strive_paid(doc: dict) -> tuple[list[tuple[dt.date, float]], dict[str, dict]
     return sorted(paid), counts
 
 
+def strive_month_rate(doc: dict, today: dt.date) -> float | None:
+    """SATA's rate for today's month, in percent a year, from Strive's payment record: the month it lists as declared,
+    or this month's newest payment. `current` turns to the next month when that is declared, about two weeks early, so
+    its month is checked. None when the record says nothing about this month."""
+    s, month = doc["treasury"]["sataDividends"], today.isoformat()[:7]
+    now = s["current"]
+    made = [r for r in s["paid"] if r.get("status") == "paid" and month <= r["payment_date"] <= today.isoformat()]
+    if now["month"] == month:
+        rate = float(now["rate"])
+    elif made:
+        rate = float(max(made, key=lambda r: r["payment_date"])["rate"])
+    else:
+        return None
+    if not 0 < rate < 0.5:  # a share of 1, the same range as the other record
+        raise ValueError(f"rate {rate} out of range")
+    return round(rate * 100, 4)
+
+
 def add_payments(rows: list, more: list) -> list:
     """`rows` of (ex, pay, amount) plus those of `more` whose pay date is not there yet."""
     have = {p for _, p, _ in rows}
