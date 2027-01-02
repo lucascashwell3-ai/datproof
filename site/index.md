@@ -72,22 +72,22 @@ Assets behind each $1 owed, counting everything ahead in line.
 
 | Name | Assets behind each $1 owed | What and when |
 |---|---|---|
-| STRC | $3.20 | Strategy · $45.2B of bitcoin and cash |
+| STRC | $3.18 | Strategy · $44.9B of bitcoin and cash |
 | Ares Capital | $1.88 | business development company · 30 Sep 2026 (https://www.sec.gov/Archives/edgar/data/1287750/000162828026067383/arcc-20260930.htm) |
 | Blue Owl Capital | $1.84 | business development company · 30 Sep 2026 (https://www.sec.gov/Archives/edgar/data/1655888/000165588826000069/obdc-20260930.htm) |
-| SATA | $1.81 | Strive · $2.5B of bitcoin and cash |
-| SATS | $1.20 | Strive · $2.5B of bitcoin and cash |
+| SATA | $1.80 | Strive · $2.5B of bitcoin and cash |
+| SATS | $1.19 | Strive · $2.5B of bitcoin and cash |
 | US credit unions | $1.13 | federally insured credit unions · 30 Jun 2026 (https://ncua.gov/files/publications/analysis/quarterly-data-summary-2026-Q2.pdf) |
 | US banks | $1.11 | all FDIC-insured banks · 30 Sep 2026 (https://www.fdic.gov/quarterly-banking-profile/quarterly-banking-profile-q3-2026) |
 | JPMorgan Chase preferred | $1.07 | bank preferred stock · 30 Sep 2026 (https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json) |
 
 | Issue | Bitcoin can fall, from today | From its record | Cash set aside |
 |---|---|---|---|
-| STRC | 77%, to $10,909 | 91% | 3.0 years (USD Reserve $3.73B, 22 Nov 2026) |
+| STRC | 77%, to $10,910 | 91% | 3.0 years (USD Reserve $3.73B, 22 Nov 2026) |
 | SATA | 54%, to $21,686 | 83% | 1.5 years (Strive's stated 18 months, 24 Dec 2026) |
-| SATS | 20%, to $37,836 | 70% | 1.5 years (Strive's stated 18 months, 24 Dec 2026) |
+| SATS | 19%, to $37,836 | 70% | 1.5 years (Strive's stated 18 months, 24 Dec 2026) |
 
-Municipal bonds have no such figure: they are backed by taxing power or project revenue, not by a pool of assets. Fall to where assets equal what is owed, at stated amounts. Bitcoin $47,215 (2 Jan 2027), record $126,080. Holdings from issuer dashboards, Strategy debt from its 10-Q (30 Sep 2026), other rows from filings as dated.
+Municipal bonds have no such figure: they are backed by taxing power or project revenue, not by a pool of assets. Fall to where assets equal what is owed, at stated amounts. Bitcoin $46,896 (2 Jan 2027), record $126,080. Holdings from issuer dashboards, Strategy debt from its 10-Q (30 Sep 2026), other rows from filings as dated.
 
 ## What can go wrong
 
@@ -142,7 +142,7 @@ Of 3-month holds started each day over the past year, dividends plus price chang
 
 ### What happens if bitcoin crashes?
 
-Bitcoin could fall 77% (STRC), 54% (SATA) and 20% (SATS) from today's price before assets equal what is owed; from its record, 91%, 83% and 70%. Cash set aside covers 3.0 years of dividends and interest at Strategy and 1.5 years of dividends and interest at Strive.
+Bitcoin could fall 77% (STRC), 54% (SATA) and 19% (SATS) from today's price before assets equal what is owed; from its record, 91%, 83% and 70%. Cash set aside covers 3.0 years of dividends and interest at Strategy and 1.5 years of dividends and interest at Strive.
 
 ### How are the dividends taxed?
 

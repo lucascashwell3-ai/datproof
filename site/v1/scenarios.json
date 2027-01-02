@@ -1161,8 +1161,8 @@
             "id": "usdc_aave_v3",
             "kind": "usdc_lending",
             "name": "USDC lending on Aave v3 (Ethereum)",
-            "yield_pct": 4.971,
-            "est_income_usd": 122.57,
+            "yield_pct": 4.913,
+            "est_income_usd": 121.14,
             "holdable": true,
             "flags": [
               "smart_contract_risk"
@@ -1732,8 +1732,8 @@
             "id": "usdc_aave_v3",
             "kind": "usdc_lending",
             "name": "USDC lending on Aave v3 (Ethereum)",
-            "yield_pct": 4.971,
-            "est_income_usd": 6128.63,
+            "yield_pct": 4.913,
+            "est_income_usd": 6057.12,
             "holdable": true,
             "flags": [
               "smart_contract_risk"
@@ -2214,8 +2214,8 @@
             "id": "usdc_aave_v3",
             "kind": "usdc_lending",
             "name": "USDC lending on Aave v3 (Ethereum)",
-            "yield_pct": 4.971,
-            "est_income_usd": 4971.0,
+            "yield_pct": 4.913,
+            "est_income_usd": 4913.0,
             "holdable": true,
             "flags": [
               "smart_contract_risk"

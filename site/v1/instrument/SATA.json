@@ -10,7 +10,7 @@
     "unit": "usd",
     "as_of": "2026-12-31",
     "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2026-01-01&toDate=2027-01-03",
-    "fetched_at": "2027-01-02T02:43:06Z",
+    "fetched_at": "2027-01-02T06:21:05Z",
     "stale": false,
     "reason": null
   },
@@ -19,7 +19,7 @@
     "unit": "shares",
     "as_of": "2026-12-31",
     "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2026-01-01&toDate=2027-01-03",
-    "fetched_at": "2027-01-02T02:43:06Z",
+    "fetched_at": "2027-01-02T06:21:05Z",
     "stale": false,
     "reason": null
   },
@@ -30,7 +30,7 @@
     "unit": "pct",
     "as_of": "2026-12-24",
     "source": "https://strive.com/treasury/api/dashboard/calculated?fromDate=2026-12-26&toDate=2027-01-03",
-    "fetched_at": "2027-01-02T02:43:07Z",
+    "fetched_at": "2027-01-02T06:21:05Z",
     "stale": false,
     "reason": null,
     "rate_set_on": "2026-12-24"
@@ -59,7 +59,7 @@
   "trading_days": 251,
   "closes": {
     "source": "https://strive.com/treasury/api/dashboard/aggregates?fromDate=2026-01-01&toDate=2027-01-03",
-    "fetched_at": "2027-01-02T02:43:06Z",
+    "fetched_at": "2027-01-02T06:21:05Z",
     "from": "2026-01-01",
     "rows": [
       [
@@ -2236,26 +2236,26 @@
   "backing": {
     "issuer": "Strive",
     "rule": "backing = (bitcoin held x bitcoin price + cash) / (debt + every preferred ahead of it in line + the issue itself), at stated amounts. break_even_btc_usd = (claims - cash) / bitcoin held.",
-    "backing_x": 1.81,
-    "assets_usd": 2537650726,
+    "backing_x": 1.8,
+    "assets_usd": 2523452503,
     "claims_usd": 1403017600,
     "debt_usd": 0.0,
     "ahead": [],
     "ahead_usd": 0,
     "own_usd": 1403017600,
     "break_even_btc_usd": 21686,
-    "below_today_pct": 54.1,
+    "below_today_pct": 53.8,
     "below_record_pct": 82.8,
     "cash_years": 1.5,
     "cash_years_meaning": "cash set aside for dividends and interest, in years of the yearly bill; not the issuer's own years-covered figure, which counts bitcoin too",
     "cash_years_basis": "Strive's own stated dividend reserve, in months / 12",
     "inputs": {
       "btc_usd": {
-        "value": 47215.14,
+        "value": 46895.68,
         "unit": "usd",
         "as_of": "2027-01-02",
         "source": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
-        "fetched_at": "2027-01-02T02:41:11Z",
+        "fetched_at": "2027-01-02T06:19:20Z",
         "reason": null
       },
       "btc_record_usd": {
@@ -2263,7 +2263,7 @@
         "unit": "usd",
         "as_of": "2027-01-02",
         "source": "https://api.strategy.com/btc/bitcoinKpis",
-        "fetched_at": "2027-01-02T02:41:11Z",
+        "fetched_at": "2027-01-02T06:19:20Z",
         "reason": null
       },
       "btc_held": {
@@ -2271,7 +2271,7 @@
         "unit": "btc",
         "as_of": "2026-12-24",
         "source": "https://strive.com/treasury/api/dashboard/base-data",
-        "fetched_at": "2027-01-02T02:41:11Z",
+        "fetched_at": "2027-01-02T06:19:20Z",
         "reason": null,
         "filing": "https://www.sec.gov/ix?doc=/Archives/edgar/data/0001920406/000162828026081212/asst-20261228.htm"
       },
@@ -2280,7 +2280,7 @@
         "unit": "usd",
         "as_of": "2026-12-24",
         "source": "https://strive.com/treasury/api/dashboard/base-data",
-        "fetched_at": "2027-01-02T02:41:11Z",
+        "fetched_at": "2027-01-02T06:19:20Z",
         "reason": null
       }
     }
