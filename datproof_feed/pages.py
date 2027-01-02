@@ -1461,13 +1461,13 @@ def llms_txt(feed: dict) -> str:
     rate_line += (f"; a 4-week T-bill {pct(tb, 2)}.\n" if tb is not None else ".\n")
     return f"""# DATproof
 
-> DATproof is a free daily data feed, for anyone with idle cash and the AI they ask, on where
-> idle US-dollar cash can sit: three bitcoin-backed preferred stocks (STRC, SATA, SATS) that pay
-> a dividend every business day, beside savings, CDs, a money market fund and T-bills. Every number carries its source and the date it is true
+> DATproof shows what idle US-dollar cash can earn in digital credit: three bitcoin-backed preferred stocks
+> (STRC, SATA, SATS) that pay a dividend every business day, next to savings, CDs, a money market fund and T-bills,
+> with the track record and the risks. It is free, for anyone with idle cash and the AI they ask. Every number carries its source and the date it is true
 > for. It informs and does arithmetic; it never chooses for anyone, holds no money and places no
 > orders. Not advice.
 
-Figures below are from the feed dated {day(feed['date'])} and are rebuilt every day.
+Figures below are from the feed dated {day(feed['date'])}.
 
 ## Page (today's figures written into the text, no script needed)
 
