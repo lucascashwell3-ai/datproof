@@ -1,8 +1,8 @@
 # When is STRC a good place for idle cash?
 
-Updated 1 Jan 2027. Page: https://datproof.com/strc-for-idle-cash/
+Updated 2 Jan 2027. Page: https://datproof.com/strc-for-idle-cash/
 
-Going by the past year, when it was bought on a dip and given time. Of 44 three-month holds bought under $95, none lost money. Of 146 bought at $95 or more, 69 did. STRC last closed at $99.30, and yields 12.1% a year at that price against 4.6% in a top high-yield savings account.
+Going by the past year, when it was bought on a dip and given time. Of 44 three-month holds bought under $95, none lost money. Of 145 bought at $95 or more, 69 did. STRC last closed at $99.30, and yields 12.1% a year at that price against 4.6% in a top high-yield savings account.
 
 ## Results by the price you pay
 
@@ -10,16 +10,16 @@ Going by the past year, when it was bought on a dip and given time. Of 44 three-
 | --- | --- | --- | --- |
 | Under $90 | 4 of 31 lost, +8.7% | 0 of 31 lost, +18.4% | 0 of 11 lost, +21.8% |
 | $90 to $95 | 4 of 15 lost, +2.1% | 0 of 13 lost, +8.7% | 0 of 5 lost, +7.8% |
-| $95 to $100 (today) | 47 of 153 lost, −1.2% | 49 of 114 lost, −0.7% | 21 of 78 lost, +1.8% |
+| $95 to $100 (today) | 47 of 152 lost, −1.3% | 49 of 113 lost, −0.7% | 20 of 77 lost, +1.9% |
 | $100 and over | 5 of 32 lost, +0.4% | 20 of 32 lost, −2.8% | 6 of 32 lost, +2.3% |
 
-Holds that lost money, then the average result. Dividends plus price change, bought on each trading day. Daily closes, 31 Dec 2025 to 31 Dec 2026. The holds overlap, and 36 of the 44 three-month holds under $95 began in the same dip. This is one year's record, not a rule.
+Holds that lost money, then the average result. Dividends plus price change, bought on each trading day. Daily closes, 2 Jan 2026 to 31 Dec 2026. The holds overlap, and 36 of the 44 three-month holds under $95 began in the same dip. This is one year's record, not a rule.
 
 Three months of dividends come to about $2.96 a share. If the price falls by more than that while you hold, you end with less than you put in.
 
 ## How often it trades under $95
 
-STRC closed under $95 on 57 of 252 trading days, in 9 separate dips. The lowest close was $74.57 on 26 Jun 2026.
+STRC closed under $95 on 57 of 251 trading days, in 9 separate dips. The lowest close was $74.57 on 26 Jun 2026.
 
 ## How long it takes to get back to $100
 
@@ -49,9 +49,9 @@ Dividends or interest only, before tax, at today's rates.
 
 | Held for | Ended ahead | Beat a T-bill | Typical | Worst |
 | --- | --- | --- | --- | --- |
-| 1 month | 74.0% | 69.3% | +1.0% | −23.8% |
-| 3 months | 63.7% | 61.6% | +2.5% | −22.5% |
-| 6 months | 78.6% | 68.3% | +4.4% | −9.6% |
+| 1 month | 73.9% | 69.1% | +0.9% | −23.8% |
+| 3 months | 63.5% | 61.4% | +2.4% | −22.5% |
+| 6 months | 79.2% | 68.8% | +4.4% | −8.2% |
 
 Every price together, dividends plus price change, over the same closes.
 
@@ -62,7 +62,7 @@ Every price together, dividends plus price change, over the same closes.
 
 ## What stands behind it
 
-Strategy holds $3.23 of bitcoin and cash for each $1 it owes on STRC and everything ahead of it in line.
+Strategy holds $3.20 of bitcoin and cash for each $1 it owes on STRC and everything ahead of it in line.
 
 ## Common questions
 
@@ -78,7 +78,7 @@ Strategy holds $3.23 of bitcoin and cash for each $1 it owes on STRC and everyth
 
 - [STRC price, 31 Dec 2026](https://api.strategy.com/btc/strcKpiData)
 - [STRC rate, 31 Dec 2026](https://api.strategy.com/btc/strcKpiData)
-- [Top high-yield savings, 1 Jan 2027](https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/)
+- [Top high-yield savings, 2 Jan 2027](https://www.bankrate.com/banking/savings/best-high-yield-interests-savings-accounts/)
 - [4-week T-bill, 31 Dec 2026](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value_month=202612)
 - [Money market fund (SPAXX), 31 Dec 2026](https://www.fidelity.com/investing/cash-management)
 - [Strategy's filing on the rate and the $100 price](https://www.sec.gov/Archives/edgar/data/1050446/000119312525165531/d852456d424b5.htm)
